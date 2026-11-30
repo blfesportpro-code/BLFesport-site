@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="assets/blflogo.png">
 
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261130-countdown2">
+  <link rel="stylesheet" href="css/style.css?v=20261130-recovery2">
 
   <script defer src="js/data.js"></script>
   <script defer src="js/airtable.js?v=3"></script>
@@ -133,19 +133,38 @@
           <div id="predictionMatches" class="prediction-matches">
             <div class="empty-state">Chargement des prochains matchs…</div>
           </div>
-                      <div class="prediction-profile-recovery">
-              <small>TON PROFIL BLF · GARDE CE CODE POUR RETROUVER TON PSEUDO ET TES POINTS SUR UN AUTRE APPAREIL</small>
-              <div class="prediction-recovery-row">
-                <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
-                <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
+          <section class="prediction-profile-recovery" aria-label="Profil et récupération">
+            <div class="recovery-heading">
+              <span class="recovery-icon" aria-hidden="true">✦</span>
+              <div>
+                <span class="recovery-eyebrow">ESPACE PERSONNEL</span>
+                <h3>Ton profil BLF</h3>
+                <p>Retrouve tes pronostics et tes points sur un autre appareil.</p>
               </div>
-              <label for="predictionRestoreCode">Déjà un code ? Récupérer mon profil</label>
-              <div class="prediction-recovery-row">
-                <input id="predictionRestoreCode" autocomplete="off" placeholder="Colle ton code de récupération">
-                <button type="button" class="button button-ghost" id="predictionRestoreProfile">RÉCUPÉRER</button>
-              </div>
-              <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
             </div>
+            <div class="recovery-content">
+              <div class="recovery-code-card">
+                <div class="recovery-card-top">
+                  <span>TON CODE DE RÉCUPÉRATION</span>
+                  <span class="recovery-secure-mark">PRIVÉ</span>
+                </div>
+                <div class="recovery-code-line">
+                  <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
+                  <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
+                </div>
+                <small>Conserve ce code : il permet de retrouver ton profil.</small>
+              </div>
+              <div class="recovery-restore-card">
+                <label for="predictionRestoreCode">DÉJÀ UN PROFIL ?</label>
+                <p>Saisis ton code pour le récupérer ici.</p>
+                <div class="recovery-code-line">
+                  <input id="predictionRestoreCode" autocomplete="off" placeholder="BLF-xxxxxxxx…" spellcheck="false">
+                  <button type="button" class="button button-primary" id="predictionRestoreProfile">RÉCUPÉRER</button>
+                </div>
+              </div>
+            </div>
+            <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
+          </section>
           <form id="predictionForm" class="prediction-form" hidden>
             <input type="hidden" id="predictionMatchId">
             <div class="prediction-selected" id="predictionSelected"></div>
