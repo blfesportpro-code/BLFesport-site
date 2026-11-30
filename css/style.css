@@ -2935,3 +2935,19 @@ main p {
   .prediction-score-fields { gap: 7px; }
   .prediction-score-fields label { font-size: 7px; }
 }
+
+
+/* Countdown — mise en avant du prochain match */
+.next-match .countdown-wrap { min-width: 280px; }
+.next-match .countdown-label { font-size: 10px; letter-spacing: 2px; }
+.next-match .countdown { gap: 10px; margin: 16px 0; }
+.next-match .countdown-unit { min-width: 62px; padding: 13px 8px; }
+.next-match .countdown-unit strong { font-size: 36px; line-height: 1; }
+.next-match .countdown-unit small { font-size: 9px; letter-spacing: .8px; }
+@media (max-width: 760px) {
+  .next-match .countdown-wrap { min-width: 0; width: 100%; }
+  .next-match .countdown { gap: 8px; }
+  .next-match .countdown-unit { min-width: 0; flex: 1; padding: 12px 5px; }
+  .next-match .countdown-unit strong { font-size: 32px; }
+  .next-match .countdown-unit small { font-size: 8px; }
+}
