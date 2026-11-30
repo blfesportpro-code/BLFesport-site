@@ -14,7 +14,7 @@
         hour: "2-digit", minute: "2-digit"
       }).format(date);
   };
-  const participantId = (() => {
+  let participantId = (() => {
     try {
       let id = localStorage.getItem("blfesport_prediction_participant");
       if (!id || !/^[a-zA-Z0-9-]{20,64}$/.test(id)) {
@@ -26,6 +26,37 @@
       return crypto.randomUUID().replace(/-/g, "");
     }
   })();
+  const recoveryField = $("#predictionRecoveryCode");
+  const recoveryMessage = $("#predictionRecoveryMessage");
+  const refreshRecoveryCode = () => {
+    if (recoveryField) recoveryField.value = "BLF-" + participantId;
+  };
+  refreshRecoveryCode();
+
+  $("#predictionCopyRecovery")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(recoveryField.value);
+      if (recoveryMessage) recoveryMessage.textContent = "Code copié. Conserve-le dans un endroit privé.";
+    } catch {
+      recoveryField?.select();
+      if (recoveryMessage) recoveryMessage.textContent = "Sélectionne le code puis copie-le manuellement.";
+    }
+  });
+
+  $("#predictionRestoreProfile")?.addEventListener("click", async () => {
+    const raw = ($("#predictionRestoreCode")?.value || "").trim().toUpperCase();
+    const restored = raw.replace(/^BLF-/, "");
+    if (!/^[a-f0-9]{32}$/.test(restored)) {
+      if (recoveryMessage) recoveryMessage.textContent = "Code invalide. Vérifie les 32 caractères après BLF-.";
+      return;
+    }
+    participantId = restored;
+    try { localStorage.setItem("blfesport_prediction_participant", participantId); } catch {}
+    refreshRecoveryCode();
+    if (recoveryMessage) recoveryMessage.textContent = "Profil retrouvé. Chargement de tes points…";
+    await loadPredictions();
+  });
+
   const matchesHost = $("#predictionMatches");
   const leaderboardHost = $("#predictionLeaderboard");
   const form = $("#predictionForm");
