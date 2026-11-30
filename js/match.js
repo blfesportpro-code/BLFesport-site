@@ -78,6 +78,7 @@
   };
 
  let discordMatches = [];
+  let discordScheduledEvents = [];
   let airtableMatches = [];
   let selectedMatchDetails = null;
 let showAllMatches = false;
