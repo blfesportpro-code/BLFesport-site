@@ -2951,3 +2951,13 @@ main p {
   .next-match .countdown-unit strong { font-size: 32px; }
   .next-match .countdown-unit small { font-size: 8px; }
 }
+
+/* BLF Predictions — profil et récupération */
+.prediction-profile-recovery{margin:18px 0 24px;padding:18px;border:1px solid #9c51c64a;background:linear-gradient(135deg,#1b1225,#100d15);border-radius:8px}
+.prediction-profile-recovery>small{display:block;color:#bda0d0;font-size:9px;line-height:1.7;letter-spacing:1px;margin-bottom:12px}
+.prediction-recovery-row{display:flex;gap:8px;align-items:center;margin:8px 0 14px}
+.prediction-recovery-row input{min-width:0;flex:1;background:#0b0810;border:1px solid #ffffff20;color:#eee;padding:12px;border-radius:4px;font:inherit}
+.prediction-profile-recovery label{display:block;color:#c9b9d5;font-size:11px;margin:12px 0 7px}
+.prediction-recovery-row .button{white-space:nowrap;cursor:pointer}
+.prediction-profile-recovery .prediction-message{font-size:11px;color:#caa5e8;min-height:1em;margin:8px 0 0}
+@media(max-width:480px){.prediction-profile-recovery{padding:14px}.prediction-recovery-row{flex-wrap:wrap}.prediction-recovery-row input{flex-basis:100%}.prediction-recovery-row .button{width:100%}}
