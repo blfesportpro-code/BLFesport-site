@@ -142,7 +142,12 @@ function activeMatches() {
   const local = (data.matches || [])
     .filter(match => !match.example);
 
-  const externalMatches = [...airtableMatches, ...discordMatches];
+  const scheduledEvents = discordScheduledEvents
+    .filter(event => {
+      const start = new Date(event.date).getTime();
+      return Number.isFinite(start) && start > 0 && ![3, 4].includes(Number(event.discordStatus));
+    });
+  const externalMatches = [...airtableMatches, ...discordMatches, ...scheduledEvents];
   const localWithoutExternalDuplicate = local.filter(localMatch => {
     return !externalMatches.some(externalMatch => {
       const sameOpponent =
@@ -670,6 +675,23 @@ toggle.style.display = filteredRows.length > 3 ? "" : "none";
     updateCountdown,
     setDiscordMatches(matches) {
       discordMatches = Array.isArray(matches) ? matches : [];
+      render();
+    },
+    setDiscordEvents(events) {
+      discordScheduledEvents = (Array.isArray(events) ? events : [])
+        .map(event => ({
+          id: "discord-event-" + String(event.id || event.guild_scheduled_event_id || event.name || ""),
+          opponent: event.name || event.title || "Événement BLFesport",
+          date: event.scheduled_start_time || event.scheduledStartTime || event.date || "",
+          roster: "BLFesport",
+          competition: "Événement Discord",
+          format: "Événement",
+          status: "upcoming",
+          result: "",
+          isDiscordEvent: true,
+          discordStatus: event.status
+        }))
+        .filter(event => event.date);
       render();
     },
     setAirtableMatches(matches) {
