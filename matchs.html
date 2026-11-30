@@ -32,6 +32,7 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/airtable.js?v=3"></script>
   <script defer src="js/match.js?v=20261121-airtable1"></script>
+  <script defer src="js/predictions.js?v=1"></script>
   <script defer src="js/main.js"></script>
 
   <link rel="manifest" href="manifest.json">
@@ -104,6 +105,67 @@
       </div>
     </section>
 
+
+
+    <!-- BLF PREDICTIONS CENTER -->
+    <section class="section section-wrap predictions-section" id="predictionCenter">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BLF COMMUNITY · PRONOSTICS</span>
+          <h2>BLF <span>Predictions Center</span></h2>
+          <p>Prédit le score des prochaines rencontres et grimpe dans le classement.</p>
+        </div>
+        <span class="section-index">PREDICTIONS / 01</span>
+      </div>
+
+      <div class="prediction-rules">
+        <span><strong>05 PTS</strong> Score exact</span>
+        <span><strong>03 PTS</strong> Bon vainqueur</span>
+        <span><strong>00 PT</strong> Mauvais pronostic</span>
+      </div>
+
+      <div class="prediction-layout">
+        <div class="prediction-main">
+          <div class="prediction-panel-heading">
+            <div><small>À TOI DE JOUER</small><h3>Pronostiquer un match</h3></div>
+            <span class="prediction-live-mark"><i></i> OUVERT</span>
+          </div>
+          <div id="predictionMatches" class="prediction-matches">
+            <div class="empty-state">Chargement des prochains matchs…</div>
+          </div>
+          <form id="predictionForm" class="prediction-form" hidden>
+            <input type="hidden" id="predictionMatchId">
+            <div class="prediction-selected" id="predictionSelected"></div>
+            <label for="predictionPseudo">Ton pseudo</label>
+            <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
+            <div class="prediction-score-fields">
+              <label>Score BLFesport
+                <select id="predictionBlfScore" required></select>
+              </label>
+              <span class="prediction-score-separator">—</span>
+              <label id="predictionOpponentLabel">Score adverse
+                <select id="predictionOpponentScore" required></select>
+              </label>
+            </div>
+            <button class="button button-primary" type="submit" id="predictionSubmit">VALIDER MON PRONOSTIC <span>↗</span></button>
+            <p class="prediction-message" id="predictionMessage" role="status" aria-live="polite"></p>
+            <small class="prediction-privacy">Une participation par appareil et par match. Aucun argent en jeu.</small>
+          </form>
+        </div>
+
+        <aside class="prediction-side">
+          <div class="prediction-panel-heading">
+            <div><small>TOP PARTICIPANTS</small><h3>Classement</h3></div>
+            <span class="prediction-trophy">✦</span>
+          </div>
+          <div id="predictionLeaderboard" class="prediction-leaderboard">
+            <div class="empty-state">Chargement du classement…</div>
+          </div>
+          <div class="prediction-totals" id="predictionTotals"></div>
+        </aside>
+      </div>
+      <p class="prediction-footnote">Les pronostics ferment automatiquement au coup d’envoi. Les points sont calculés après l’enregistrement du résultat officiel.</p>
+    </section>
 
     <!-- CALENDRIER DES MATCHS -->
     <section class="section section-wrap">
