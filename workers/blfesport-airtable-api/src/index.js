@@ -949,6 +949,203 @@ export class DiscordGateway extends DurableObject {
   }
 }
 
+
+const PREDICTIONS = {
+  table: "tblBLMNZadNPxPCXn",
+  fields: {
+    id: "fldprOHEKYj3Suap0", matchId: "fldznuPPjkZhRhf7G",
+    date: "fldK6TioLvfgVCSAp", roster: "fld8nRe9phOMUywE6",
+    opponent: "fldxr9NX1alT2GDRG", pseudo: "fld0ianffzqvA5P9p",
+    participant: "fld8vJ2pFBrLw5CaH", blfScore: "fldkqXw2WIlyybLCu",
+    opponentScore: "fldiNGZHwZm8H1uNh", points: "fldW66PmbZI0jEvb0",
+    status: "fldpuIHfZG86WOdcN", submittedAt: "fldSdR5l7S3xdNXJR"
+  }
+};
+function predictionText(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function parisDateTime(value) {
+  const raw = String(value || "");
+  if (/[zZ]$|[+-]\d{2}:\d{2}$/.test(raw)) return Date.parse(raw);
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (!match) return Date.parse(raw);
+  const parts = match.slice(1).map((part, index) => Number(part || (index >= 3 ? 0 : 1)));
+  const [year, month, day, hour, minute, second] = parts;
+  const utcGuess = Date.UTC(year, month - 1, day, hour, minute, second);
+  const zone = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Paris", timeZoneName: "shortOffset"
+  }).formatToParts(new Date(utcGuess)).find(part => part.type === "timeZoneName")?.value || "GMT+1";
+  const offset = zone.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  const minutes = offset ? (offset[1] === "-" ? -1 : 1) *
+    (Number(offset[2]) * 60 + Number(offset[3] || 0)) : 60;
+  return utcGuess - minutes * 60000;
+}
+async function getPredictionMatches() {
+  const response = await fetch(SITE_DATA_URL, { headers: { "cache-control": "no-cache" } });
+  if (!response.ok) throw new Error("Données des matchs indisponibles.");
+  const source = await response.text();
+  const matches = extractArray(source, "matches:");
+  const now = Date.now();
+  return matches.filter(match => {
+    const status = String(match.status || "scheduled").toLowerCase();
+    const start = parisDateTime(match.date);
+    return status !== "finished" && status !== "cancelled" &&
+      Number.isFinite(start) && start > now && match.opponent;
+  }).map(match => ({
+    id: String(match.id || [match.date, match.opponent, match.roster].join("|")),
+    date: match.date,
+    timestamp: parisDateTime(match.date),
+    roster: match.roster || "Roster BLFesport",
+    opponent: match.opponent,
+    format: ["BO3", "BO5", "BO7"].includes(String(match.format || "").toUpperCase())
+      ? String(match.format).toUpperCase() : "BO5",
+    competition: match.competition || match.type || "Compétition"
+  })).sort((a, b) => a.timestamp - b.timestamp);
+}
+async function createPrediction(env, payload) {
+  const matches = await getPredictionMatches();
+  const match = matches.find(item => item.id === payload.matchId);
+  if (!match) return { error: "Ce match n’est plus disponible pour les pronostics.", status: 409 };
+  if (match.timestamp <= Date.now()) return { error: "Les pronostics sont fermés pour ce match.", status: 409 };
+  const pseudo = String(payload.pseudo || "").trim();
+  const participant = String(payload.participant || "").trim();
+  if (pseudo.length < 2 || pseudo.length > 18 || !/^[\p{L}\p{N}_ .-]+$/u.test(pseudo)) {
+    return { error: "Choisis un pseudo de 2 à 18 caractères (lettres, chiffres, espaces, _ . -).", status: 400 };
+  }
+  if (!/^[a-zA-Z0-9-]{20,64}$/.test(participant)) {
+    return { error: "Identifiant de participation invalide.", status: 400 };
+  }
+  const blfScore = Number(payload.blfScore);
+  const opponentScore = Number(payload.opponentScore);
+  if (!Number.isInteger(blfScore) || !Number.isInteger(opponentScore) ||
+      blfScore < 0 || opponentScore < 0 || blfScore > 4 || opponentScore > 4 ||
+      blfScore === opponentScore) {
+    return { error: "Score invalide.", status: 400 };
+  }
+  const target = match.format === "BO3" ? 2 : match.format === "BO7" ? 4 : 3;
+  if (Math.max(blfScore, opponentScore) !== target || Math.min(blfScore, opponentScore) >= target) {
+    return { error: "Pour un " + match.format + ", le vainqueur doit atteindre " + target + " manches.", status: 400 };
+  }
+  const existing = await listRecords(env, PREDICTIONS.table);
+  if (existing.some(row =>
+    val(row.fields, PREDICTIONS.fields.matchId) === match.id &&
+    val(row.fields, PREDICTIONS.fields.participant) === participant
+  )) return { error: "Tu as déjà pronostiqué ce match depuis cet appareil.", status: 409 };
+
+  const fields = PREDICTIONS.fields;
+  const recordFields = {
+    [fields.id]: crypto.randomUUID(),
+    [fields.matchId]: match.id,
+    [fields.date]: String(match.date),
+    [fields.roster]: match.roster,
+    [fields.opponent]: match.opponent,
+    [fields.pseudo]: pseudo,
+    [fields.participant]: participant,
+    [fields.blfScore]: blfScore,
+    [fields.opponentScore]: opponentScore,
+    [fields.points]: 0,
+    [fields.status]: "En attente",
+    [fields.submittedAt]: new Date().toISOString()
+  };
+  const response = await fetch("https://api.airtable.com/v0/" + env.AIRTABLE_BASE_ID + "/" + PREDICTIONS.table, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.AIRTABLE_TOKEN, "content-type": "application/json" },
+    body: JSON.stringify({ records: [{ fields: recordFields }] })
+  });
+  if (!response.ok) throw new Error("Enregistrement Airtable " + response.status + ": " + (await response.text()).slice(0, 250));
+  return { ok: true, matchId: match.id, pseudo, blfScore, opponentScore };
+}
+async function getPredictionData(env, participant) {
+  const [matches, predictionRows, matchRows] = await Promise.all([
+    getPredictionMatches(),
+    listRecords(env, PREDICTIONS.table),
+    listRecords(env, TABLES.matches)
+  ]);
+  const fields = PREDICTIONS.fields;
+  const matchResults = matchRows.map(row => {
+    const f = row.fields || {};
+    const a = val(f, F.match.blfScore), b = val(f, F.match.opponentScore);
+    if (a == null || b == null || Number(a) === Number(b)) return null;
+    return {
+      date: String(val(f, F.match.date) || "").slice(0, 10),
+      opponent: predictionText(val(f, F.match.opponent)),
+      roster: predictionText(val(f, F.match.roster)),
+      blfScore: Number(a), opponentScore: Number(b)
+    };
+  }).filter(Boolean);
+  const updates = [];
+  for (const row of predictionRows) {
+    const f = row.fields || {};
+    if (val(f, fields.status) !== "En attente") continue;
+    const matchDate = String(val(f, fields.date) || "").slice(0, 10);
+    const result = matchResults.find(item =>
+      item.date === matchDate &&
+      item.opponent === predictionText(val(f, fields.opponent)) &&
+      item.roster === predictionText(val(f, fields.roster))
+    );
+    if (!result) continue;
+    const predictedA = Number(val(f, fields.blfScore));
+    const predictedB = Number(val(f, fields.opponentScore));
+    const actualWinner = Math.sign(result.blfScore - result.opponentScore);
+    const predictedWinner = Math.sign(predictedA - predictedB);
+    const points = predictedA === result.blfScore && predictedB === result.opponentScore
+      ? 5 : predictedWinner === actualWinner ? 3 : 0;
+    updates.push({ id: row.id, fields: {
+      [fields.points]: points,
+      [fields.status]: points > 0 ? "Gagné" : "Perdu"
+    }});
+    f[fields.points] = points;
+    f[fields.status] = points > 0 ? "Gagné" : "Perdu";
+  }
+  for (let i = 0; i < updates.length; i += 10) {
+    const response = await fetch("https://api.airtable.com/v0/" + env.AIRTABLE_BASE_ID + "/" + PREDICTIONS.table, {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + env.AIRTABLE_TOKEN, "content-type": "application/json" },
+      body: JSON.stringify({ records: updates.slice(i, i + 10) })
+    });
+    if (!response.ok) throw new Error("Mise à jour des points " + response.status + ": " + (await response.text()).slice(0, 250));
+  }
+  const scores = new Map();
+  for (const row of predictionRows) {
+    const f = row.fields || {};
+    const participantId = val(f, fields.participant);
+    if (!participantId) continue;
+    const current = scores.get(participantId) || {
+      pseudo: val(f, fields.pseudo) || "Joueur", points: 0, pronostics: 0, exacts: 0
+    };
+    const status = val(f, fields.status);
+    if (status === "Gagné" || status === "Perdu") {
+      current.points += Number(val(f, fields.points)) || 0;
+      current.pronostics++;
+      if (Number(val(f, fields.points)) === 5) current.exacts++;
+    }
+    scores.set(participantId, current);
+  }
+  const leaderboard = [...scores.values()]
+    .sort((a, b) => b.points - a.points || b.exacts - a.exacts || a.pseudo.localeCompare(b.pseudo))
+    .slice(0, 20)
+    .map((item, index) => ({ rank: index + 1, ...item }));
+  return {
+    updatedAt: new Date().toISOString(),
+    matches,
+    myPredictions: participant
+      ? predictionRows.filter(row => val(row.fields, fields.participant) === participant).map(row => ({
+          matchId: val(row.fields, fields.matchId),
+          pseudo: val(row.fields, fields.pseudo),
+          blfScore: val(row.fields, fields.blfScore),
+          opponentScore: val(row.fields, fields.opponentScore),
+          points: val(row.fields, fields.points) || 0,
+          status: val(row.fields, fields.status)
+        })) : [],
+    leaderboard,
+    totals: {
+      predictions: predictionRows.length,
+      participants: new Set(predictionRows.map(row => val(row.fields, fields.participant)).filter(Boolean)).size
+    }
+  };
+}
+
 async function handle(request, env) {
   const allowedOrigin = env.ALLOWED_ORIGIN || "https://blfesportpro-code.github.io";
   const origin = request.headers.get("Origin") || "";
@@ -980,6 +1177,27 @@ async function handle(request, env) {
     }
   }
   if (!env.AIRTABLE_TOKEN || !env.AIRTABLE_BASE_ID) return json({ error: "Airtable non configuré" }, 503, corsOrigin);
+
+  if (path === "/api/predictions" && request.method === "GET") {
+    try {
+      const participant = new URL(request.url).searchParams.get("participant") || "";
+      return json(await getPredictionData(env, participant), 200, corsOrigin);
+    } catch (error) {
+      return json({ error: "Chargement des pronostics impossible", detail: error.message }, 502, corsOrigin);
+    }
+  }
+  if (path === "/api/predictions" && request.method === "POST") {
+    try {
+      const raw = await request.text();
+      if (raw.length > 3000) return json({ error: "Requête trop volumineuse." }, 413, corsOrigin);
+      const payload = JSON.parse(raw);
+      const result = await createPrediction(env, payload);
+      return json(result, result.status || 201, corsOrigin);
+    } catch (error) {
+      return json({ error: "Enregistrement du pronostic impossible", detail: error.message }, 502, corsOrigin);
+    }
+  }
+
   if (request.method === "POST" && path === "/admin/discord/start") {
     if (!env.SYNC_SECRET || request.headers.get("Authorization") !== `Bearer ${env.SYNC_SECRET}`) {
       return json({ error: "Non autorisé" }, 401, corsOrigin);
