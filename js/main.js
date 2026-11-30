@@ -275,6 +275,9 @@ let discordEvents = [];
 
       discordEvents = events;
 
+      // Transmet aussi les événements futurs au compte à rebours des compétitions.
+      window.BLF_MATCH?.setDiscordEvents(events);
+
       const now = Date.now();
 
      
