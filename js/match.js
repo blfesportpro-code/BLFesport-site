@@ -48,6 +48,11 @@
         }).format(date);
   };
 
+  const extractOpponentName = value => {
+    const title = String(value || "").trim();
+    const match = title.match(/\bBLFesport\s*VS\s*(.+)$/i);
+    return match ? match[1].trim() : title;
+  };
   const normalizeOpponentName = value =>
     String(value || "")
       .normalize("NFD")
@@ -380,9 +385,7 @@ function renderMatchDetails(match) {
             </span>
             <h3 class="match-title">
               ${
-                next.isDiscordEvent
-                  ? esc(next.opponent)
-                  : `BLF <span style="color:#c77aff">VS</span> ${esc(next.opponent || "Adversaire à confirmer")}`
+                `BLFesport <span style="color:#c77aff">VS</span> ${esc(next.opponent || "Adversaire à confirmer")}`
               }
             </h3>
             <div class="match-detail">
@@ -682,7 +685,7 @@ toggle.style.display = filteredRows.length > 3 ? "" : "none";
       discordScheduledEvents = (Array.isArray(events) ? events : [])
         .map(event => ({
           id: "discord-event-" + String(event.id || event.guild_scheduled_event_id || event.name || ""),
-          opponent: event.name || event.title || "Événement BLFesport",
+          opponent: extractOpponentName(event.name || event.title || "Adversaire à confirmer"),
           date: event.scheduled_start_time || event.scheduledStartTime || event.date || "",
           roster: "BLFesport",
           competition: "Événement Discord",
