@@ -133,12 +133,7 @@
           <div id="predictionMatches" class="prediction-matches">
             <div class="empty-state">Chargement des prochains matchs…</div>
           </div>
-          <form id="predictionForm" class="prediction-form" hidden>
-            <input type="hidden" id="predictionMatchId">
-            <div class="prediction-selected" id="predictionSelected"></div>
-            <label for="predictionPseudo">Ton pseudo</label>
-            <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
-            <div class="prediction-profile-recovery">
+                      <div class="prediction-profile-recovery">
               <small>TON PROFIL BLF · GARDE CE CODE POUR RETROUVER TON PSEUDO ET TES POINTS SUR UN AUTRE APPAREIL</small>
               <div class="prediction-recovery-row">
                 <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
@@ -151,6 +146,12 @@
               </div>
               <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
             </div>
+          <form id="predictionForm" class="prediction-form" hidden>
+            <input type="hidden" id="predictionMatchId">
+            <div class="prediction-selected" id="predictionSelected"></div>
+            <label for="predictionPseudo">Ton pseudo</label>
+            <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
+
             <div class="prediction-score-fields">
               <label>Score BLFesport
                 <select id="predictionBlfScore" required></select>
