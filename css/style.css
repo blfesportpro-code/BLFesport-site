@@ -3027,3 +3027,29 @@ main p {
   .recovery-code-line input{flex-basis:100%}
   .recovery-code-line .button{width:100%}
 }
+
+
+/* BLF Predictions Center — vote du vainqueur et pourcentages */
+.prediction-identity{display:grid;gap:7px;margin:0 0 14px;padding:13px;border:1px solid #9c51c64a;background:#17101f;border-radius:7px}
+.prediction-identity label{color:#c9b9d5;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.prediction-identity input{width:100%;padding:11px 12px;border:1px solid #ffffff20;border-radius:4px;background:#0b0810;color:#f5edf9;font:inherit;font-size:12px}
+.prediction-vote-status{color:#c9a5e5;font-size:8px;font-weight:800;letter-spacing:1px}
+.prediction-vote-results{display:grid;gap:6px;margin:14px 0 10px}
+.prediction-vote-label{display:flex;justify-content:space-between;gap:12px;color:#cfc1d8;font-size:10px}
+.prediction-vote-label b{color:#e6c9ff;font-size:11px}
+.prediction-vote-track{height:7px;overflow:hidden;border-radius:20px;background:#ffffff12}
+.prediction-vote-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7134a0,#c58aff);transition:width .25s ease}
+.prediction-vote-track.opponent span{background:linear-gradient(90deg,#58677e,#a9b5c8)}
+.prediction-vote-results small{color:#8f8498;font-size:8px}
+.prediction-vote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.prediction-vote-button{min-width:0;padding:12px 9px;border:1px solid #a45bd2;background:#261533;color:#f4e8ff;border-radius:5px;font:700 10px Inter,sans-serif;cursor:pointer}
+.prediction-vote-button.opponent{border-color:#718096;background:#18202c;color:#e3eaf3}
+.prediction-vote-button.is-selected{outline:2px solid #d5a5f2;outline-offset:2px;background:#542b70}
+.prediction-vote-button:disabled{opacity:.55;cursor:wait}
+.prediction-vote-closed{margin-top:12px;padding:9px;border-radius:4px;background:#ffffff0b;color:#a99bb3;text-align:center;font-size:10px}
+.prediction-vote-confirmation{margin:10px 0 0;color:#bda4cf;font-size:9px;line-height:1.6}
+.prediction-card-message{min-height:0;margin:6px 0 0;font-size:10px}
+.prediction-card-message:empty{display:none}
+.prediction-card-message.is-success{color:#9fe2b8}
+.prediction-card-message.is-error{color:#ffaaa9}
+@media(max-width:480px){.prediction-vote-actions{grid-template-columns:1fr}.prediction-identity{padding:11px}}
