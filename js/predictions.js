@@ -100,7 +100,7 @@
       const isSelected = selectedMatch?.id === match.id;
       return '<article class="prediction-match-card' + (isSelected ? ' is-selected' : '') + '">' +
         '<div class="prediction-match-meta"><span>' + esc(match.roster) + '</span><span>' + esc(match.format) + '</span></div>' +
-        '<div class="prediction-match-versus"><strong>BLF</strong><span>VS</span><strong>' + esc(match.opponent) + '</strong></div>' +
+        '<div class="prediction-match-versus"><strong>BLFesport</strong><span>VS</span><strong>' + esc(match.opponent) + '</strong></div>' +
         '<div class="prediction-match-bottom"><time>' + esc(dateLabel(match.date)) + '</time>' +
         (previous
           ? '<span class="prediction-already">Pronostic : ' + esc(previous.blfScore) + '–' + esc(previous.opponentScore) + '</span>'
