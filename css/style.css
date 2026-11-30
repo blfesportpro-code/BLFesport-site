@@ -2961,3 +2961,69 @@ main p {
 .prediction-recovery-row .button{white-space:nowrap;cursor:pointer}
 .prediction-profile-recovery .prediction-message{font-size:11px;color:#caa5e8;min-height:1em;margin:8px 0 0}
 @media(max-width:480px){.prediction-profile-recovery{padding:14px}.prediction-recovery-row{flex-wrap:wrap}.prediction-recovery-row input{flex-basis:100%}.prediction-recovery-row .button{width:100%}}
+
+
+/* BLF Predictions — espace profil / récupération */
+.prediction-profile-recovery{
+  position:relative;
+  overflow:hidden;
+  margin:26px 0 24px;
+  padding:22px;
+  border:1px solid rgba(177,111,255,.25);
+  border-radius:14px;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(139,67,211,.16),transparent 48%),
+    linear-gradient(145deg,#191321 0%,#100d16 72%);
+  box-shadow:0 14px 38px rgba(0,0,0,.18);
+}
+.prediction-profile-recovery:before{
+  content:"";
+  position:absolute;
+  top:0;left:22px;right:22px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,135,255,.7),transparent);
+}
+.recovery-heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.recovery-icon{
+  display:grid;place-items:center;flex:0 0 44px;height:44px;
+  border:1px solid rgba(190,130,255,.35);border-radius:12px;
+  color:#d5aaff;background:rgba(151,82,220,.13);font-size:21px;
+}
+.recovery-eyebrow{display:block;color:#bd8df0;font-size:9px;font-weight:800;letter-spacing:1.8px;margin-bottom:4px}
+.recovery-heading h3{margin:0;color:#fff;font-size:20px;letter-spacing:.2px}
+.recovery-heading p{margin:5px 0 0;color:#a99daf;font-size:12px;line-height:1.5}
+.recovery-content{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.recovery-code-card,.recovery-restore-card{
+  min-width:0;padding:16px;border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;background:rgba(7,6,11,.42);
+}
+.recovery-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.recovery-card-top>span:first-child,.recovery-restore-card>label{
+  color:#c8b9d1;font-size:9px;font-weight:800;letter-spacing:1.1px
+}
+.recovery-secure-mark{padding:4px 7px;border-radius:4px;background:rgba(161,108,211,.13);color:#c99af1;font-size:8px;font-weight:800;letter-spacing:1px}
+.recovery-code-line{display:flex;align-items:stretch;gap:8px;min-width:0}
+.recovery-code-line input{
+  min-width:0;width:100%;flex:1;padding:12px 11px;
+  border:1px solid rgba(183,132,226,.25);border-radius:7px;
+  outline:none;background:#09070d;color:#f1e7fa;
+  font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.35px;
+}
+.recovery-code-line input:focus{border-color:#b77ae8;box-shadow:0 0 0 3px rgba(166,100,220,.12)}
+.recovery-code-line .button{flex:0 0 auto;min-height:42px;padding:0 13px;border-radius:7px;font-size:10px;letter-spacing:.5px}
+.recovery-code-card>small{display:block;margin-top:9px;color:#8f8498;font-size:10px;line-height:1.45}
+.recovery-restore-card>label{display:block;margin:0 0 7px}
+.recovery-restore-card>p{margin:0 0 13px;color:#a99daf;font-size:11px;line-height:1.4}
+.recovery-profile-recovery .prediction-message{min-height:1em}
+.prediction-profile-recovery>.prediction-message{margin:12px 0 0;color:#d0a6f2;font-size:11px;line-height:1.5}
+@media(max-width:620px){
+  .prediction-profile-recovery{padding:16px;margin:22px 0}
+  .recovery-content{grid-template-columns:1fr}
+  .recovery-heading{align-items:flex-start}
+  .recovery-code-line .button{padding:0 11px}
+}
+@media(max-width:380px){
+  .recovery-code-line{flex-wrap:wrap}
+  .recovery-code-line input{flex-basis:100%}
+  .recovery-code-line .button{width:100%}
+}
