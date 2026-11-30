@@ -27,12 +27,12 @@
   <meta name="twitter:image" content="assets/blflogo.png">
 
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261130-recovery2">
+  <link rel="stylesheet" href="css/style.css?v=20261130-winner-vote1">
 
   <script defer src="js/data.js"></script>
   <script defer src="js/airtable.js?v=3"></script>
   <script defer src="js/match.js?v=20261130-predictions-sync1"></script>
-  <script defer src="js/predictions.js?v=2"></script>
+  <script defer src="js/predictions.js?v=3"></script>
   <script defer src="js/main.js?v=20261130-countdownfix2"></script>
 
   <link rel="manifest" href="manifest.json">
@@ -113,21 +113,21 @@
         <div>
           <span class="eyebrow">BLF COMMUNITY · PRONOSTICS</span>
           <h2>BLF <span>Predictions Center</span></h2>
-          <p>Prédit le score des prochaines rencontres et grimpe dans le classement.</p>
+          <p>Choisis le vainqueur des prochaines rencontres et suis les votes de la communauté.</p>
         </div>
         <span class="section-index">PREDICTIONS / 01</span>
       </div>
 
       <div class="prediction-rules">
-        <span><strong>05 PTS</strong> Score exact</span>
-        <span><strong>03 PTS</strong> Bon vainqueur</span>
-        <span><strong>00 PT</strong> Mauvais pronostic</span>
+        <span><strong>01 PT</strong> Bon vainqueur</span>
+        <span><strong>00 PT</strong> Mauvais choix</span>
+        <span><strong>LIVE</strong> Pourcentages des votes</span>
       </div>
 
       <div class="prediction-layout">
         <div class="prediction-main">
           <div class="prediction-panel-heading">
-            <div><small>À TOI DE JOUER</small><h3>Pronostiquer un match</h3></div>
+            <div><small>À TOI DE JOUER</small><h3>Choisir le vainqueur</h3></div>
             <span class="prediction-live-mark"><i></i> OUVERT</span>
           </div>
           <div id="predictionMatches" class="prediction-matches">
@@ -165,25 +165,11 @@
             </div>
             <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
           </section>
-          <form id="predictionForm" class="prediction-form" hidden>
-            <input type="hidden" id="predictionMatchId">
-            <div class="prediction-selected" id="predictionSelected"></div>
+          <div class="prediction-identity">
             <label for="predictionPseudo">Ton pseudo</label>
             <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
-
-            <div class="prediction-score-fields">
-              <label>Score BLFesport
-                <select id="predictionBlfScore" required></select>
-              </label>
-              <span class="prediction-score-separator">—</span>
-              <label id="predictionOpponentLabel">Score adverse
-                <select id="predictionOpponentScore" required></select>
-              </label>
-            </div>
-            <button class="button button-primary" type="submit" id="predictionSubmit">VALIDER MON PRONOSTIC <span>↗</span></button>
-            <p class="prediction-message" id="predictionMessage" role="status" aria-live="polite"></p>
-            <small class="prediction-privacy">Une participation par appareil et par match. Aucun argent en jeu.</small>
-          </form>
+          </div>
+          <p class="prediction-privacy">Un vote par profil et par match. Tu peux modifier ton choix avant le coup d’envoi. Aucun argent en jeu.</p>
         </div>
 
         <aside class="prediction-side">
