@@ -138,6 +138,19 @@
             <div class="prediction-selected" id="predictionSelected"></div>
             <label for="predictionPseudo">Ton pseudo</label>
             <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
+            <div class="prediction-profile-recovery">
+              <small>TON PROFIL BLF · GARDE CE CODE POUR RETROUVER TON PSEUDO ET TES POINTS SUR UN AUTRE APPAREIL</small>
+              <div class="prediction-recovery-row">
+                <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
+                <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
+              </div>
+              <label for="predictionRestoreCode">Déjà un code ? Récupérer mon profil</label>
+              <div class="prediction-recovery-row">
+                <input id="predictionRestoreCode" autocomplete="off" placeholder="Colle ton code de récupération">
+                <button type="button" class="button button-ghost" id="predictionRestoreProfile">RÉCUPÉRER</button>
+              </div>
+              <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
+            </div>
             <div class="prediction-score-fields">
               <label>Score BLFesport
                 <select id="predictionBlfScore" required></select>
