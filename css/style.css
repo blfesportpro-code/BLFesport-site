@@ -3651,3 +3651,24 @@ main p {
     display:block;
   }
 }
+
+
+/* Pronostics : couleur bien visible pour les votes en faveur de l'adversaire */
+.prediction-vote-track.opponent span {
+  background:linear-gradient(90deg,#087eaa,#38c8ed) !important;
+  box-shadow:0 0 9px rgba(56,200,237,.28);
+}
+.prediction-vote-button.opponent {
+  border-color:#249bc0;
+  background:linear-gradient(135deg,rgba(8,126,170,.24),rgba(56,200,237,.10));
+  color:#d8f7ff;
+}
+.prediction-vote-button.opponent.is-selected {
+  border-color:#48d2f3;
+  background:linear-gradient(135deg,#086f95,#159fc2);
+  color:#fff;
+  outline:2px solid rgba(72,210,243,.45);
+  outline-offset:2px;
+}
+.prediction-vote-label b.opponent,
+.prediction-vote-percentages .opponent { color:#62d8f5; }
