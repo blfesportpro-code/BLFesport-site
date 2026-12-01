@@ -472,7 +472,7 @@ list.innerHTML = filteredRows.length
 
   <div class="match-teams">
   <div class="match-team-logo">
-    <img src="assets/blflogo.png" alt="BLFesport">
+    <img src="assets/blflogonew.svg" alt="BLFesport">
   </div>
 
   <div class="match-team-name">
@@ -636,7 +636,7 @@ toggle.style.display = filteredRows.length > 3 ? "" : "none";
             <article class="home-result-card">
               <div class="home-result-teams">
                 <div class="home-result-team home-result-team--blf">
-                  <img src="assets/blflogo.webp" alt="Logo BLFesport">
+                  <img src="assets/blflogonew.svg" alt="Logo BLFesport">
                   <strong>BLFesport</strong>
                 </div>
 
