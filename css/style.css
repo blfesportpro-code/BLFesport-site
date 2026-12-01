@@ -3216,3 +3216,95 @@ main p {
 @media(max-width:760px){
   .prediction-leaderboard-content{padding-right:11px;padding-left:11px}
 }
+
+
+/* BLF Predictions — profil personnel, finition assortie au classement */
+.prediction-profile-open{
+  position:relative;
+  width:100%;
+  min-height:46px;
+  margin-top:12px;
+  padding:0 44px 0 16px;
+  border:1px solid rgba(183,132,226,.32);
+  border-radius:5px;
+  background:linear-gradient(110deg,rgba(117,48,158,.18),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px rgba(255,255,255,.035);
+  color:#e7d5f3;
+  font:800 10px Inter,sans-serif;
+  letter-spacing:1.15px;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.prediction-profile-open:hover{
+  transform:none;
+  border-color:rgba(195,133,239,.7);
+  background:linear-gradient(110deg,rgba(117,48,158,.3),rgba(255,255,255,.04));
+  box-shadow:0 0 22px rgba(147,69,190,.1);
+}
+.prediction-profile-dashboard{
+  margin-top:12px;
+  padding:20px;
+  border:1px solid rgba(183,132,226,.2);
+  border-top:1px solid rgba(183,132,226,.4);
+  border-radius:5px;
+  background:linear-gradient(155deg,rgba(20,15,27,.82),rgba(9,8,13,.48));
+  box-shadow:inset 0 1px rgba(255,255,255,.025);
+}
+.prediction-profile-title{
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.075);
+}
+.prediction-profile-title h3{
+  font:700 23px/1.1 "Barlow Condensed",sans-serif;
+  letter-spacing:.2px;
+}
+.prediction-profile-connected{
+  border-color:rgba(115,190,145,.28);
+  border-radius:3px;
+  background:rgba(89,166,119,.07);
+  color:#a6d9b8;
+}
+.prediction-profile-stats{
+  gap:9px;
+}
+.prediction-profile-stats>div{
+  min-height:82px;
+  justify-content:center;
+  gap:6px;
+  padding:13px 8px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:3px;
+  background:rgba(255,255,255,.025);
+}
+.prediction-profile-stats strong{
+  color:#ead5fa;
+  font:700 27px/1 "Barlow Condensed",sans-serif;
+}
+.prediction-profile-stats small{
+  color:#a99caf;
+  font-size:8px;
+  letter-spacing:1px;
+}
+.prediction-profile-history{
+  margin-top:20px;
+}
+.prediction-profile-history h4{
+  margin-bottom:12px;
+  color:#d9c8e5;
+  font:700 15px "Barlow Condensed",sans-serif;
+  letter-spacing:.35px;
+}
+.prediction-history-row{
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:12px;
+  padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.065);
+}
+.prediction-history-row strong{font-size:11px}
+.prediction-history-row small{font-size:9px}
+.prediction-history-choice{font-size:10px}
+.prediction-history-result{font-size:9px}
+@media(max-width:520px){
+  .prediction-profile-dashboard{padding:15px}
+  .prediction-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prediction-history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+}
