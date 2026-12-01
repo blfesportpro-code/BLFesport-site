@@ -3634,10 +3634,10 @@ main p {
 
 
 /* Réalignement du classement à côté des pronostics et du profil */
-@media (min-width:761px) {
+@media (min-width:601px) {
   #predictionCenter .prediction-layout {
     display:grid !important;
-    grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr) !important;
+    grid-template-columns:minmax(0,1.65fr) minmax(235px,.8fr) !important;
     align-items:start !important;
     gap:20px !important;
   }
