@@ -88,11 +88,18 @@
     if (error) throw error;
     return data.session?.access_token || null;
   };
+  const loginFields = $("#predictionLoginFields");
+  const identitySection = $("#predictionIdentitySection");
+  const pseudoInput = $("#predictionPseudo");
   const updateAuthUI = session => {
     const connected = Boolean(session?.user);
-    if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
+    if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
+    if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
     if (signOutButton) signOutButton.hidden = !connected;
+    if (identitySection) {
+      identitySection.hidden = connected && Boolean((pseudoInput?.value || "").trim());
+    }
     if (authStatus && connected) {
       authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
     }
@@ -245,6 +252,8 @@
       } else if (pseudoInput && !pseudoInput.value) {
         try { pseudoInput.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
       }
+      const activeSession = (await supabaseClient.auth.getSession()).data?.session || null;
+      updateAuthUI(activeSession);
 
       renderMatches();
       renderProfile();
