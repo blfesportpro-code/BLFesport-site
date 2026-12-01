@@ -3631,3 +3631,23 @@ main p {
  .prediction-account-toggle{padding:14px}
  .prediction-account-toggle-copy strong{font-size:17px}
 }
+
+
+/* Réalignement du classement à côté des pronostics et du profil */
+@media (min-width:761px) {
+  #predictionCenter .prediction-layout {
+    display:grid !important;
+    grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr) !important;
+    align-items:start !important;
+    gap:20px !important;
+  }
+  #predictionCenter .prediction-main,
+  #predictionCenter .prediction-side {
+    min-width:0;
+    align-self:start;
+  }
+  #predictionCenter .prediction-side {
+    position:relative;
+    display:block;
+  }
+}
