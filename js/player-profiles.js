@@ -5,11 +5,7 @@
 
   const esc = value =>
     String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
 
   const validUrl = value => {
@@ -31,9 +27,7 @@
           return response.json();
         })
         .then(data => {
-          if (!Array.isArray(data.players)) {
-            throw new Error("Réponse du Worker invalide.");
-          }
+          if (!Array.isArray(data.players)) throw new Error("Réponse Worker invalide.");
           return data.players;
         })
         .catch(error => {
@@ -41,17 +35,19 @@
           throw error;
         });
     }
-
     return rosterRequest;
   }
 
   function closeProfile() {
-    document.getElementById("blfPlayerProfile")?.remove();
+    const modal = document.getElementById("blfPlayerProfile");
+    if (modal) {
+      modal.classList.remove("is-visible");
+      window.setTimeout(() => modal.remove(), 180);
+    }
   }
 
   async function openProfile(id, cardName) {
     if (!id) return;
-
     closeProfile();
 
     const overlay = document.createElement("div");
@@ -60,57 +56,69 @@
     overlay.innerHTML =
       '<section class="blf-profile-modal" role="dialog" aria-modal="true" aria-labelledby="blfProfileTitle">' +
         '<button class="blf-profile-close" type="button" aria-label="Fermer">×</button>' +
-        '<span class="eyebrow">BLFESPORT · PLAYER PROFILE</span>' +
-        '<h2 id="blfProfileTitle"></h2>' +
-        '<div class="blf-profile-content"><p class="blf-profile-loading">Chargement du profil joueur…</p></div>' +
+        '<div class="blf-profile-loading"><span class="blf-profile-loader"></span><p>Chargement du profil</p></div>' +
       '</section>';
 
-    overlay.querySelector("h2").textContent = cardName || "Joueur BLFesport";
-    overlay.querySelector(".blf-profile-close").addEventListener("click", closeProfile);
     overlay.addEventListener("click", event => {
       if (event.target === overlay) closeProfile();
     });
-
+    overlay.querySelector(".blf-profile-close").addEventListener("click", closeProfile);
     document.body.appendChild(overlay);
-    overlay.querySelector(".blf-profile-close").focus();
+    document.body.classList.add("blf-profile-open");
+    requestAnimationFrame(() => overlay.classList.add("is-visible"));
 
     try {
       const players = await loadRosters();
       const player = players.find(item => String(item.id) === String(id));
-
-      if (!player) throw new Error("Joueur introuvable dans les rosters.");
+      if (!player) throw new Error("Joueur introuvable.");
 
       const profile = player.profile || {};
-      const preferredName = profile.preferredName || player.displayName || cardName || "Joueur BLFesport";
-      overlay.querySelector("#blfProfileTitle").textContent = preferredName;
+      const displayName = profile.preferredName || player.displayName || cardName || player.username || "Joueur";
+      const avatar = validUrl(player.avatar);
+      const tracker = validUrl(profile.trackerUrl);
+      const roster = player.roster || "BLFESPORT";
 
       const fields = [
-        ["Pseudo en jeu", profile.pseudo],
-        ["Nom d'affichage", profile.preferredName],
-        ["Jeu principal", profile.game],
-        ["Rang actuel", profile.rank]
+        ["PSEUDO EN JEU", profile.pseudo, "⌁"],
+        ["JEU PRINCIPAL", profile.game, "◈"],
+        ["RANG ACTUEL", profile.rank, "✦"]
       ].filter(([, value]) => value && String(value).trim());
 
-      const tracker = validUrl(profile.trackerUrl);
-      const host = overlay.querySelector(".blf-profile-content");
+      const modal = overlay.querySelector(".blf-profile-modal");
+      modal.innerHTML =
+        '<button class="blf-profile-close" type="button" aria-label="Fermer">×</button>' +
+        '<div class="blf-profile-cover"><span class="blf-profile-cover-mark">BLF</span><span class="blf-profile-kicker">PLAYER IDENTITY</span></div>' +
+        '<div class="blf-profile-heading">' +
+          '<div class="blf-profile-avatar">' +
+            (avatar ? '<img src="' + esc(avatar) + '" alt="Avatar de ' + esc(displayName) + '">' : '<span>' + esc(displayName.slice(0, 2).toUpperCase()) + '</span>') +
+          '</div>' +
+          '<div class="blf-profile-heading-copy"><span class="blf-profile-roster">' + esc(roster) + '</span>' +
+            '<h2 id="blfProfileTitle">' + esc(displayName) + '</h2>' +
+            '<span class="blf-profile-handle">@' + esc(player.username || "") + '</span></div>' +
+        '</div>' +
+        '<div class="blf-profile-divider"><span>INFORMATIONS JOUEUR</span><i></i></div>' +
+        '<div class="blf-profile-fields">' +
+          (fields.length
+            ? fields.map(([label, value, icon]) =>
+                '<article class="blf-profile-field"><span class="blf-profile-field-icon">' + icon + '</span><div><small>' + esc(label) + '</small><p>' + esc(value) + '</p></div></article>'
+              ).join("")
+            : '<p class="blf-profile-empty">La présentation de ce joueur sera bientôt disponible.</p>') +
+        '</div>' +
+        '<div class="blf-profile-actions">' +
+          (tracker
+            ? '<a class="blf-profile-tracker" href="' + esc(tracker) + '" target="_blank" rel="noopener noreferrer"><span>CONSULTER LE TRACKER</span><b>↗</b></a>'
+            : '<span class="blf-profile-no-tracker">Profil Tracker.gg non renseigné</span>') +
+          '<span class="blf-profile-footer-mark">BLFESPORT <i>·</i> GAGNER. PROGRESSER. S’AMUSER.</span>' +
+        '</div>';
 
-      if (!fields.length && !tracker) {
-        host.innerHTML = '<p class="blf-profile-empty">La présentation de ce joueur n’est pas encore disponible.</p>';
-        return;
-      }
-
-      host.innerHTML = fields.map(([label, value]) =>
-        '<article class="blf-profile-field"><span>' + esc(label) +
-        '</span><p>' + esc(value) + '</p></article>'
-      ).join("") +
-      (tracker
-        ? '<a class="blf-profile-tracker" href="' + esc(tracker) +
-          '" target="_blank" rel="noopener noreferrer">Voir le profil Tracker.gg ↗</a>'
-        : "");
+      modal.querySelector(".blf-profile-close").addEventListener("click", closeProfile);
     } catch (error) {
       console.warn("Profil joueur indisponible :", error);
-      overlay.querySelector(".blf-profile-content").innerHTML =
-        '<p class="blf-profile-empty">Impossible de charger ce profil pour le moment. Réessaie dans quelques instants.</p>';
+      const modal = overlay.querySelector(".blf-profile-modal");
+      modal.innerHTML =
+        '<button class="blf-profile-close" type="button" aria-label="Fermer">×</button>' +
+        '<div class="blf-profile-error"><span>BLF</span><h2>Profil indisponible</h2><p>Impossible de charger ce profil pour le moment.</p></div>';
+      modal.querySelector(".blf-profile-close").addEventListener("click", closeProfile);
     }
   }
 
@@ -121,12 +129,10 @@
 
   document.addEventListener("keydown", event => {
     const card = event.target.closest && event.target.closest(".player-chip-clickable");
-
     if (card && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       openProfile(card.dataset.playerId, card.dataset.playerName);
     }
-
     if (event.key === "Escape") closeProfile();
   });
 })();
