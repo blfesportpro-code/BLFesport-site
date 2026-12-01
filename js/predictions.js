@@ -75,6 +75,7 @@
     profileOpen = !profileOpen;
     if (profileDashboard) profileDashboard.hidden = !profileOpen;
     if (profileButton) profileButton.textContent = profileOpen ? "MASQUER MON PROFIL" : "VOIR MON PROFIL";
+    renderProfile();
   });
   const renderProfile = () => {
     const hasIdentity = Boolean(participantId);
