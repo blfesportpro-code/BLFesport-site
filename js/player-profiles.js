@@ -44,6 +44,7 @@
       modal.classList.remove("is-visible");
       window.setTimeout(() => modal.remove(), 180);
     }
+    document.body.classList.remove("blf-profile-open");
   }
 
   async function openProfile(id, cardName) {
@@ -80,7 +81,7 @@
 
       const fields = [
         ["PSEUDO EN JEU", profile.pseudo, "⌁"],
-        ["JEU PRINCIPAL", profile.game, "◈"],
+        ["JEU PRINCIPAL", "Rocket League", "◈"],
         ["RANG ACTUEL", profile.rank, "✦"]
       ].filter(([, value]) => value && String(value).trim());
 
