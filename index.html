@@ -230,16 +230,18 @@
                   </div>
                 </div>
                 <div class="recovery-restore-card">
-                  <label for="predictionEmail">TON ADRESSE E-MAIL</label>
-                  <p>Nous t'enverrons un lien de connexion à usage unique.</p>
-                  <div class="recovery-code-line">
-                    <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
-                    <button type="button" class="button button-primary" id="predictionSendMagicLink">ENVOYER LE LIEN</button>
+                  <div id="predictionLoginFields">
+                    <label for="predictionEmail">TON ADRESSE E-MAIL</label>
+                    <p>Nous t'enverrons un lien de connexion à usage unique.</p>
+                    <div class="recovery-code-line">
+                      <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
+                      <button type="button" class="button button-primary" id="predictionSendMagicLink">ENVOYER LE LIEN</button>
+                    </div>
                   </div>
                   <button type="button" class="button button-ghost" id="predictionSignOut" hidden>SE DÉCONNECTER</button>
                   <p class="prediction-message" id="predictionAuthStatus" role="status" aria-live="polite">Connecte-toi par e-mail pour accéder à tes pronostics.</p>
                 </div>
-                <div class="prediction-identity">
+                <div class="prediction-identity" id="predictionIdentitySection">
                   <label for="predictionPseudo">Ton pseudo</label>
                   <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_">
                   <small>Choisis un pseudo de 2 à 18 caractères. Il apparaîtra dans le classement.</small>
