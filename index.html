@@ -32,11 +32,12 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
   
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261201-predictions-home2">
 
   <script defer src="js/data.js"></script>
   <script defer src="js/match.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/predictions.js?v=3"></script>
 
   <link rel="manifest" href="manifest.json">
   
@@ -184,6 +185,85 @@
         <span>BLFESPORT</span><b>✦</b>
         <span>LE COME BACK</span><b>✦</b>
       </div>
+    </section>
+
+    <!-- BLF PREDICTIONS CENTER -->
+    <section class="section section-wrap predictions-section" id="predictionCenter">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BLF COMMUNITY · PRONOSTICS</span>
+          <h2>BLF <span>Predictions Center</span></h2>
+          <p>Choisis le vainqueur des prochaines rencontres et suis les votes de la communauté.</p>
+        </div>
+        <span class="section-index">PREDICTIONS / 01</span>
+      </div>
+
+      <div class="prediction-rules">
+        <span><strong>01 PT</strong> Bon vainqueur</span>
+        <span><strong>00 PT</strong> Mauvais choix</span>
+        <span><strong>LIVE</strong> Pourcentages des votes</span>
+      </div>
+
+      <div class="prediction-layout">
+        <div class="prediction-main">
+          <div class="prediction-panel-heading">
+            <div><small>À TOI DE JOUER</small><h3>Choisir le vainqueur</h3></div>
+            <span class="prediction-live-mark"><i></i> OUVERT</span>
+          </div>
+          <div id="predictionMatches" class="prediction-matches">
+            <div class="empty-state">Chargement des prochains matchs…</div>
+          </div>
+          <section class="prediction-profile-recovery" aria-label="Profil et récupération">
+            <div class="recovery-heading">
+              <span class="recovery-icon" aria-hidden="true">✦</span>
+              <div>
+                <span class="recovery-eyebrow">ESPACE PERSONNEL</span>
+                <h3>Ton profil BLF</h3>
+                <p>Retrouve tes pronostics et tes points sur un autre appareil.</p>
+              </div>
+            </div>
+            <div class="recovery-content">
+              <div class="recovery-code-card">
+                <div class="recovery-card-top">
+                  <span>TON CODE DE RÉCUPÉRATION</span>
+                  <span class="recovery-secure-mark">PRIVÉ</span>
+                </div>
+                <div class="recovery-code-line">
+                  <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
+                  <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
+                </div>
+                <small>Conserve ce code : il permet de retrouver ton profil.</small>
+              </div>
+              <div class="recovery-restore-card">
+                <label for="predictionRestoreCode">DÉJÀ UN PROFIL ?</label>
+                <p>Saisis ton code pour le récupérer ici.</p>
+                <div class="recovery-code-line">
+                  <input id="predictionRestoreCode" autocomplete="off" placeholder="BLF-xxxxxxxx…" spellcheck="false">
+                  <button type="button" class="button button-primary" id="predictionRestoreProfile">RÉCUPÉRER</button>
+                </div>
+              </div>
+            </div>
+            <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
+          </section>
+          <div class="prediction-identity">
+            <label for="predictionPseudo">Ton pseudo</label>
+            <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
+          </div>
+          <p class="prediction-privacy">Un vote par profil et par match. Tu peux modifier ton choix avant le coup d’envoi. Aucun argent en jeu.</p>
+        </div>
+
+        <aside class="prediction-side">
+          <div class="prediction-panel-heading">
+            <div><small>TOP PARTICIPANTS</small><h3>Classement</h3></div>
+            <span class="prediction-trophy">✦</span>
+          </div>
+          <div id="predictionLeaderboard" class="prediction-leaderboard">
+            <div class="empty-state">Chargement du classement…</div>
+          </div>
+          <div class="prediction-totals" id="predictionTotals"></div>
+        </aside>
+      </div>
+      <p class="prediction-footnote">Les pronostics ferment automatiquement au coup d’envoi. Les points sont calculés après l’enregistrement du résultat officiel.</p>
     </section>
 
     <!-- PRÉSENTATION -->
