@@ -103,7 +103,7 @@
 
   sendMagicLinkButton?.addEventListener("click", async () => {
     const email = (emailInput?.value || "").trim();
-    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setAuthStatus("Entre une adresse e-mail valide.");
       return;
     }
