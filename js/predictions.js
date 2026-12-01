@@ -57,7 +57,10 @@
     participantId = restored;
     try { localStorage.setItem("blfesport_prediction_participant",participantId); } catch {}
     refreshRecoveryCode();
-    if (recoveryMessage) recoveryMessage.textContent = "Profil retrouvé. Chargement de tes points…";
+    if (recoveryMessage) recoveryMessage.textContent = "Profil retrouvé. Tu es connecté à ton espace personnel.";
+    profileOpen = true;
+    if (profileDashboard) profileDashboard.hidden = false;
+    if (profileButton) { profileButton.hidden = false; profileButton.textContent = "MASQUER MON PROFIL"; }
     await loadPredictions();
   });
   const matchesHost = $("#predictionMatches");
@@ -65,6 +68,40 @@
   if (!matchesHost || !leaderboardHost) return;
   let currentMatches = [];
   let myPredictions = [];
+  let profileOpen = false;
+  const profileButton = $("#predictionViewProfile");
+  const profileDashboard = $("#predictionProfileDashboard");
+  profileButton?.addEventListener("click", () => {
+    profileOpen = !profileOpen;
+    if (profileDashboard) profileDashboard.hidden = !profileOpen;
+    if (profileButton) profileButton.textContent = profileOpen ? "MASQUER MON PROFIL" : "VOIR MON PROFIL";
+  });
+  const renderProfile = () => {
+    const hasIdentity = Boolean(participantId);
+    if (profileButton) profileButton.hidden = !hasIdentity;
+    if (!profileDashboard || !profileOpen) return;
+    const points = myPredictions.reduce((sum,item) => sum + (Number(item.points) || 0),0);
+    const wins = myPredictions.filter(item => String(item.status || "").toLowerCase() === "gagné").length;
+    const losses = myPredictions.filter(item => String(item.status || "").toLowerCase() === "perdu").length;
+    const el = id => document.getElementById(id);
+    if (el("predictionProfileName")) el("predictionProfileName").textContent =
+      ($("#predictionPseudo")?.value || "Mon profil").trim();
+    if (el("predictionProfilePoints")) el("predictionProfilePoints").textContent = points;
+    if (el("predictionProfileCount")) el("predictionProfileCount").textContent = myPredictions.length;
+    if (el("predictionProfileWins")) el("predictionProfileWins").textContent = wins;
+    if (el("predictionProfileLosses")) el("predictionProfileLosses").textContent = losses;
+    const history = el("predictionProfileHistory");
+    if (history) history.innerHTML = myPredictions.length ? myPredictions.map(item =>
+      '<div class="prediction-history-row"><span><strong>' + esc(item.opponent || item.matchId || "Match") +
+      '</strong><small>' + esc(item.date ? dateLabel(item.date) : "Date non renseignée") +
+      '</small></span><span class="prediction-history-choice">' +
+      (item.winner === "blf" ? "BLFesport" : esc(item.opponent || "Adversaire")) +
+      '</span><b class="prediction-history-result ' +
+      (String(item.status || "").toLowerCase() === "gagné" ? "is-win" :
+       String(item.status || "").toLowerCase() === "perdu" ? "is-loss" : "") + '">' +
+      esc(item.status || "En attente") + ' · ' + (Number(item.points) || 0) + ' pt</b></div>'
+    ).join("") : '<p>Aucun pronostic enregistré pour le moment.</p>';
+  };
   let busyMatchId = "";
   async function loadPredictions() {
     try {
@@ -74,6 +111,7 @@
       currentMatches = Array.isArray(payload.matches) ? payload.matches : [];
       myPredictions = Array.isArray(payload.myPredictions) ? payload.myPredictions : [];
       renderMatches();
+      renderProfile();
       renderLeaderboard(payload.leaderboard || []);
       const totals = $("#predictionTotals");
       if (totals) totals.textContent = (payload.totals?.participants || 0) + " participants · " +
