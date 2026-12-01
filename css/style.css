@@ -3346,3 +3346,45 @@ main p {
  .prediction-account-menu .recovery-content{grid-template-columns:1fr}
  .prediction-account-tutorial{padding:14px}
 }
+
+
+/* BLF Predictions — bouton de reconnexion */
+.recovery-restore-card .recovery-code-line{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+.recovery-restore-card .recovery-code-line input{
+  width:100%;
+  min-height:46px;
+  box-sizing:border-box;
+  font-size:12px;
+}
+.recovery-restore-card #predictionRestoreProfile{
+  width:100%;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(202,151,255,.55);
+  border-radius:7px;
+  background:linear-gradient(105deg,#8b35c9,#aa55e8);
+  color:#fff;
+  font:800 11px/1 "Inter",sans-serif;
+  letter-spacing:1.15px;
+  box-shadow:0 5px 16px rgba(133,55,190,.2);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.recovery-restore-card #predictionRestoreProfile:hover{
+  filter:brightness(1.12);
+  box-shadow:0 7px 20px rgba(153,76,210,.32);
+  transform:translateY(-1px);
+}
+.recovery-restore-card #predictionRestoreProfile:active{
+  transform:translateY(0);
+}
+.recovery-restore-card #predictionRestoreProfile:focus-visible{
+  outline:2px solid #d6a5ff;
+  outline-offset:3px;
+}
