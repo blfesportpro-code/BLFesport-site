@@ -3761,3 +3761,36 @@ main p {
     width: 100% !important;
   }
 }
+
+
+/* Disposition stable au zoom : le classement garde une colonne latérale */
+#predictionCenter.section-wrap {
+  width: min(1180px, calc(100% - 48px)) !important;
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#predictionCenter .prediction-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) !important;
+  gap: clamp(10px, 1.5vw, 18px) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+#predictionCenter .prediction-layout > .prediction-main,
+#predictionCenter .prediction-layout > .prediction-side {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  flex: none !important;
+}
+@media (max-width: 560px) {
+  #predictionCenter.section-wrap {
+    width: calc(100% - 28px) !important;
+  }
+  #predictionCenter .prediction-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
