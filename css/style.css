@@ -3011,6 +3011,7 @@ main p {
 }
 .recovery-code-line input:focus{border-color:#b77ae8;box-shadow:0 0 0 3px rgba(166,100,220,.12)}
 .recovery-code-line .button{flex:0 0 auto;min-height:42px;padding:0 13px;border-radius:7px;font-size:10px;letter-spacing:.5px}
+.recovery-code-line #predictionSendMagicLink{min-height:46px;padding:0 18px;border-radius:3px;font-size:11px;letter-spacing:normal}
 .recovery-code-card>small{display:block;margin-top:9px;color:#8f8498;font-size:10px;line-height:1.45}
 .recovery-restore-card>label{display:block;margin:0 0 7px}
 .recovery-restore-card>p{margin:0 0 13px;color:#a99daf;font-size:11px;line-height:1.4}
