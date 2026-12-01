@@ -362,7 +362,7 @@ let discordEventsRequestInFlight = false;
               ${
                 players.length
                   ? players.map(player => `
-                      <div class="player-chip">
+                      <div class="player-chip player-chip-clickable" data-player-id="${esc(player.id || "")}" data-player-name="${esc(player.displayName || player.username)}" role="button" tabindex="0" aria-label="Voir le profil de ${esc(player.displayName || player.username)}">
                         <div class="player-avatar">
                           ${
                             validUrl(player.avatar)
