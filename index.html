@@ -268,10 +268,13 @@
             <div><small>TOP PARTICIPANTS</small><h3>Classement</h3></div>
             <span class="prediction-trophy">✦</span>
           </div>
-          <div id="predictionLeaderboard" class="prediction-leaderboard">
-            <div class="empty-state">Chargement du classement…</div>
+          <button type="button" class="button button-primary prediction-leaderboard-toggle" id="predictionViewLeaderboard" aria-expanded="false" aria-controls="predictionLeaderboardContent">VOIR LE CLASSEMENT</button>
+          <div id="predictionLeaderboardContent" class="prediction-leaderboard-content" hidden>
+            <div id="predictionLeaderboard" class="prediction-leaderboard">
+              <div class="empty-state">Chargement du classement…</div>
+            </div>
+            <div class="prediction-totals" id="predictionTotals"></div>
           </div>
-          <div class="prediction-totals" id="predictionTotals"></div>
         </aside>
       </div>
       <p class="prediction-footnote">Les pronostics ferment automatiquement au coup d’envoi. Les points sont calculés après l’enregistrement du résultat officiel.</p>
