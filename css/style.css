@@ -3711,3 +3711,53 @@ main p {
     flex: 0 0 auto !important;
   }
 }
+
+
+/* Correction propre du layout pronostics : largeur contenue dans la page */
+#predictionCenter {
+  box-sizing: border-box !important;
+  width: min(var(--max), calc(100% - 48px)) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: clip !important;
+}
+#predictionCenter > .prediction-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px) !important;
+  gap: 18px !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#predictionCenter > .prediction-layout > .prediction-main,
+#predictionCenter > .prediction-layout > .prediction-side {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: initial !important;
+  margin: 0 !important;
+}
+#predictionCenter .prediction-main *,
+#predictionCenter .prediction-side * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  #predictionCenter > .prediction-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 760px) {
+  #predictionCenter {
+    width: calc(100% - 32px) !important;
+  }
+  #predictionCenter > .prediction-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+}
