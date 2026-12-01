@@ -3389,3 +3389,56 @@ main p {
   outline:2px solid #d6a5ff;
   outline-offset:3px;
 }
+
+
+/* BLFesport — logos légèrement agrandis sur tout le site */
+.brand img {
+  width: 56px;
+  height: 56px;
+}
+.community-panel {
+  grid-template-columns: 116px 1fr auto;
+}
+.community-sigil {
+  width: 106px;
+  height: 106px;
+}
+.staff-intro-mark,
+.shop-coming-icon {
+  flex-basis: 88px;
+  width: 88px;
+  height: 88px;
+}
+.match-team-logo {
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 1000px) {
+  .community-panel {
+    grid-template-columns: 88px 1fr;
+  }
+  .community-sigil {
+    width: 82px;
+    height: 82px;
+  }
+}
+@media (max-width: 760px) {
+  .brand img {
+    width: 49px;
+    height: 49px;
+  }
+  .community-sigil {
+    width: 66px;
+    height: 66px;
+  }
+  .staff-intro-mark,
+  .shop-coming-icon {
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
+  }
+  .match-team-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
