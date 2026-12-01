@@ -71,6 +71,17 @@
   let profileOpen = false;
   const profileButton = $("#predictionViewProfile");
   const profileDashboard = $("#predictionProfileDashboard");
+  const leaderboardButton = $("#predictionViewLeaderboard");
+  const leaderboardContent = $("#predictionLeaderboardContent");
+  let leaderboardOpen = false;
+  leaderboardButton?.addEventListener("click", () => {
+    leaderboardOpen = !leaderboardOpen;
+    if (leaderboardContent) leaderboardContent.hidden = !leaderboardOpen;
+    if (leaderboardButton) {
+      leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
+      leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
+    }
+  });
   profileButton?.addEventListener("click", () => {
     profileOpen = !profileOpen;
     if (profileDashboard) profileDashboard.hidden = !profileOpen;
