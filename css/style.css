@@ -3583,3 +3583,51 @@ main p {
     width: 48px; height: 48px; flex-basis: 48px;
   }
 }
+
+
+/* Espace profil pronostics — présentation allégée */
+.prediction-account{margin-top:14px}
+.prediction-account-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;padding:17px 19px;border:1px solid rgba(185,119,226,.25);
+  border-radius:11px;background:linear-gradient(110deg,rgba(130,66,167,.18),rgba(255,255,255,.025));
+  transition:border-color .2s,background .2s
+}
+.prediction-account-toggle:hover{border-color:rgba(197,138,255,.65);background:linear-gradient(110deg,rgba(130,66,167,.25),rgba(255,255,255,.04))}
+.prediction-account-toggle-copy{display:grid;gap:4px;text-align:left}
+.prediction-account-toggle-copy small{font-size:9px;letter-spacing:1.5px;color:#c69be4}
+.prediction-account-toggle-copy strong{font-size:19px;color:#fff}
+.prediction-account-toggle-copy em{font-size:11px;font-style:normal;color:#a99bad;line-height:1.5}
+.prediction-account-menu{margin-top:10px;padding:20px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:linear-gradient(145deg,rgba(29,21,36,.98),rgba(15,13,20,.98))}
+.prediction-profile-recovery{display:grid;gap:17px}
+.recovery-heading{display:flex;align-items:center;gap:13px}
+.recovery-heading h3{margin:3px 0;font-size:23px}
+.recovery-heading p{margin:0;color:#a99bad;font-size:11px;line-height:1.6}
+.recovery-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:10px;background:rgba(171,105,213,.16);color:#e0bdff;font-size:21px}
+.recovery-restore-card{padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.025)}
+.recovery-restore-card label,.prediction-identity label{display:block;margin-bottom:7px;font-size:10px;letter-spacing:.8px;color:#c9b5d7}
+.recovery-restore-card>div>p{margin:0 0 10px;color:#9e91a4;font-size:11px}
+.recovery-code-line{display:flex;gap:9px}
+.recovery-code-line input,.prediction-identity input{min-width:0;flex:1}
+.recovery-code-line .button{white-space:nowrap}
+.prediction-identity{display:grid;gap:7px}
+.prediction-identity small,.prediction-account-hint{font-size:10px;line-height:1.6;color:#96899f}
+.prediction-identity input{width:100%}
+.prediction-account-hint{margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.prediction-profile-dashboard{padding:16px;border:1px solid rgba(177,113,220,.2);border-radius:10px;background:rgba(129,72,165,.07)}
+.prediction-profile-title h3{margin:4px 0;font-size:22px}
+.prediction-profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.prediction-profile-stats>div{padding:12px 8px;border-radius:8px;background:rgba(255,255,255,.045);text-align:center}
+.prediction-profile-stats strong{display:block;font-size:23px;color:#e3c2ff}
+.prediction-profile-stats small{font-size:9px;color:#a99bad;letter-spacing:.6px}
+.prediction-profile-history{margin-top:12px}
+.prediction-profile-history h4{font-size:13px}
+.prediction-account-hint{margin-top:0}
+@media(max-width:600px){
+ .prediction-account-menu{padding:13px}
+ .recovery-code-line{flex-direction:column}
+ .recovery-code-line .button{width:100%}
+ .prediction-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prediction-account-toggle{padding:14px}
+ .prediction-account-toggle-copy strong{font-size:17px}
+}
