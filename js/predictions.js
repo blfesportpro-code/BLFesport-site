@@ -243,7 +243,7 @@
       const buttons = closed
         ? '<div class="prediction-vote-closed">Pronostics fermés</div>'
         : '<div class="prediction-team-choices">' +
-          logoButton("BLFesport","blf","assets/blflogo.webp","blf",blfPercent) +
+          logoButton("BLFesport","blf","assets/blflogoneww.png","blf",blfPercent) +
           logoButton(match.opponent,"opponent",teamLogo(match.opponent),"opponent",opponentPercent) +
           '</div>';
       return '<article class="prediction-match-card">' +
