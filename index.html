@@ -213,52 +213,69 @@
           <div id="predictionMatches" class="prediction-matches">
             <div class="empty-state">Chargement des prochains matchs…</div>
           </div>
-          <section class="prediction-profile-recovery" aria-label="Profil et récupération">
-            <div class="recovery-heading">
-              <span class="recovery-icon" aria-hidden="true">✦</span>
-              <div>
-                <span class="recovery-eyebrow">ESPACE PERSONNEL</span>
-                <h3>Ton profil BLF</h3>
-                <p>Retrouve tes pronostics et tes points sur un autre appareil.</p>
-              </div>
+          <div class="prediction-account">
+            <button type="button" class="prediction-account-toggle" id="predictionManageProfile" aria-expanded="false" aria-controls="predictionAccountMenu">
+              <span class="prediction-account-toggle-copy"><small>ESPACE PERSONNEL</small><strong>Gérer mon profil</strong><em>Créer ou retrouver ton compte et consulter tes statistiques</em></span>
+              <span class="prediction-account-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="prediction-account-menu" id="predictionAccountMenu" hidden>
+              <section class="prediction-profile-recovery" aria-label="Gestion du profil">
+                <div class="recovery-heading">
+                  <span class="recovery-icon" aria-hidden="true">✦</span>
+                  <div>
+                    <span class="recovery-eyebrow">TON ESPACE PERSONNEL</span>
+                    <h3>Créer ou retrouver ton compte</h3>
+                    <p>Ton profil conserve tes pronostics et tes points.</p>
+                  </div>
+                </div>
+                <div class="prediction-identity">
+                  <label for="predictionPseudo">Ton pseudo</label>
+                  <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_">
+                  <small>Choisis un pseudo de 2 à 18 caractères. Il apparaîtra dans le classement.</small>
+                </div>
+                <div class="recovery-content">
+                  <div class="recovery-code-card">
+                    <div class="recovery-card-top">
+                      <span>TON CODE DE RÉCUPÉRATION</span>
+                      <span class="recovery-secure-mark">PRIVÉ</span>
+                    </div>
+                    <div class="recovery-code-line">
+                      <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
+                      <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
+                    </div>
+                    <small>Garde ce code privé pour retrouver ton profil sur un autre appareil.</small>
+                  </div>
+                  <div class="recovery-restore-card">
+                    <label for="predictionRestoreCode">DÉJÀ UN COMPTE ?</label>
+                    <p>Entre ton code de récupération pour retrouver tes statistiques.</p>
+                    <div class="recovery-code-line">
+                      <input id="predictionRestoreCode" autocomplete="off" placeholder="BLF-xxxxxxxx…" spellcheck="false">
+                      <button type="button" class="button button-primary" id="predictionRestoreProfile">RECONNECTER</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
+                <button type="button" class="button button-ghost prediction-profile-open" id="predictionViewProfile" hidden>VOIR MON PROFIL</button>
+                <section class="prediction-profile-dashboard" id="predictionProfileDashboard" hidden aria-label="Mon profil de pronostics">
+                  <div class="prediction-profile-title"><div><span class="recovery-eyebrow">ESPACE PERSONNEL</span><h3 id="predictionProfileName">Mon profil</h3></div><span class="prediction-profile-connected">CONNECTÉ</span></div>
+                  <div class="prediction-profile-stats">
+                    <div><strong id="predictionProfilePoints">0</strong><small>POINTS</small></div>
+                    <div><strong id="predictionProfileCount">0</strong><small>PRONOSTICS</small></div>
+                    <div><strong id="predictionProfileWins">0</strong><small>VICTOIRES</small></div>
+                    <div><strong id="predictionProfileLosses">0</strong><small>DÉFAITES</small></div>
+                  </div>
+                  <div class="prediction-profile-history"><h4>Historique de mes pronostics</h4><div id="predictionProfileHistory"><p>Aucun pronostic enregistré pour le moment.</p></div></div>
+                </section>
+                <div class="prediction-account-tutorial">
+                  <span class="recovery-eyebrow">GUIDE RAPIDE</span>
+                  <h4>Comment créer ou retrouver ton compte ?</h4>
+                  <div class="prediction-tutorial-step"><b>01</b><p><strong>Créer ton profil</strong><span>Choisis ton pseudo ci-dessus. Ton profil est créé automatiquement sur cet appareil lorsque tu votes.</span></p></div>
+                  <div class="prediction-tutorial-step"><b>02</b><p><strong>Conserver ton accès</strong><span>Copie ton code de récupération et garde-le dans un endroit sûr. Il est personnel.</span></p></div>
+                  <div class="prediction-tutorial-step"><b>03</b><p><strong>Te reconnecter</strong><span>Sur un autre appareil, ouvre « Gérer mon profil », colle ton code dans « Déjà un compte ? » puis appuie sur « Reconnecter ».</span></p></div>
+                  <p class="prediction-tutorial-note">Sans code, ton profil reste accessible sur le navigateur où tu l'as créé. Le code est nécessaire pour le retrouver ailleurs.</p>
+                </div>
+              </section>
             </div>
-            <div class="recovery-content">
-              <div class="recovery-code-card">
-                <div class="recovery-card-top">
-                  <span>TON CODE DE RÉCUPÉRATION</span>
-                  <span class="recovery-secure-mark">PRIVÉ</span>
-                </div>
-                <div class="recovery-code-line">
-                  <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
-                  <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
-                </div>
-                <small>Conserve ce code : il permet de retrouver ton profil.</small>
-              </div>
-              <div class="recovery-restore-card">
-                <label for="predictionRestoreCode">DÉJÀ UN PROFIL ?</label>
-                <p>Saisis ton code pour le récupérer ici.</p>
-                <div class="recovery-code-line">
-                  <input id="predictionRestoreCode" autocomplete="off" placeholder="BLF-xxxxxxxx…" spellcheck="false">
-                  <button type="button" class="button button-primary" id="predictionRestoreProfile">RÉCUPÉRER</button>
-                </div>
-              </div>
-            </div>
-            <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
-            <button type="button" class="button button-primary prediction-profile-open" id="predictionViewProfile" hidden>VOIR MON PROFIL</button>
-            <section class="prediction-profile-dashboard" id="predictionProfileDashboard" hidden aria-label="Mon profil de pronostics">
-              <div class="prediction-profile-title"><div><span class="recovery-eyebrow">ESPACE PERSONNEL</span><h3 id="predictionProfileName">Mon profil</h3></div><span class="prediction-profile-connected">CONNECTÉ</span></div>
-              <div class="prediction-profile-stats">
-                <div><strong id="predictionProfilePoints">0</strong><small>POINTS</small></div>
-                <div><strong id="predictionProfileCount">0</strong><small>PRONOSTICS</small></div>
-                <div><strong id="predictionProfileWins">0</strong><small>VICTOIRES</small></div>
-                <div><strong id="predictionProfileLosses">0</strong><small>DÉFAITES</small></div>
-              </div>
-              <div class="prediction-profile-history"><h4>Historique de mes pronostics</h4><div id="predictionProfileHistory"><p>Aucun pronostic enregistré pour le moment.</p></div></div>
-            </section>
-          </section>
-          <div class="prediction-identity">
-            <label for="predictionPseudo">Ton pseudo</label>
-            <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_" required>
           </div>
           <p class="prediction-privacy">Un vote par profil et par match. Tu peux modifier ton choix avant le coup d’envoi. Aucun argent en jeu.</p>
         </div>
