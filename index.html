@@ -37,7 +37,8 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/match.js"></script>
   <script defer src="js/main.js?v=20261201-discord-refresh1"></script>
-  <script defer src="js/predictions.js?v=6"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/predictions.js?v=7"></script>
 
   <link rel="manifest" href="manifest.json">
   
@@ -224,9 +225,19 @@
                   <span class="recovery-icon" aria-hidden="true">✦</span>
                   <div>
                     <span class="recovery-eyebrow">TON ESPACE PERSONNEL</span>
-                    <h3>Créer ou retrouver ton compte</h3>
-                    <p>Ton profil conserve tes pronostics et tes points.</p>
+                    <h3>Connexion à ton compte</h3>
+                    <p>Connecte-toi par e-mail pour retrouver tes pronostics et tes points.</p>
                   </div>
+                </div>
+                <div class="recovery-restore-card">
+                  <label for="predictionEmail">TON ADRESSE E-MAIL</label>
+                  <p>Nous t'enverrons un lien de connexion à usage unique.</p>
+                  <div class="recovery-code-line">
+                    <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
+                    <button type="button" class="button button-primary" id="predictionSendMagicLink">ENVOYER LE LIEN</button>
+                  </div>
+                  <button type="button" class="button button-ghost" id="predictionSignOut" hidden>SE DÉCONNECTER</button>
+                  <p class="prediction-message" id="predictionAuthStatus" role="status" aria-live="polite">Connecte-toi par e-mail pour accéder à tes pronostics.</p>
                 </div>
                 <div class="prediction-identity">
                   <label for="predictionPseudo">Ton pseudo</label>
@@ -234,23 +245,12 @@
                   <small>Choisis un pseudo de 2 à 18 caractères. Il apparaîtra dans le classement.</small>
                 </div>
                 <div class="recovery-content">
-                  <div class="recovery-code-card">
-                    <div class="recovery-card-top">
-                      <span>TON CODE DE RÉCUPÉRATION</span>
-                      <span class="recovery-secure-mark">PRIVÉ</span>
-                    </div>
-                    <div class="recovery-code-line">
-                      <input id="predictionRecoveryCode" aria-label="Code de récupération du profil" readonly>
-                      <button type="button" class="button button-ghost" id="predictionCopyRecovery">COPIER</button>
-                    </div>
-                    <small>Garde ce code privé pour retrouver ton profil sur un autre appareil.</small>
-                  </div>
                   <div class="recovery-restore-card">
-                    <label for="predictionRestoreCode">DÉJÀ UN COMPTE ?</label>
-                    <p>Entre ton code de récupération pour retrouver tes statistiques.</p>
+                    <label for="predictionRestoreCode">ANCIEN COMPTE BLF ?</label>
+                    <p>Après connexion par e-mail, saisis ton ancien code BLF pour rattacher tes pronostics et tes points.</p>
                     <div class="recovery-code-line">
                       <input id="predictionRestoreCode" autocomplete="off" placeholder="BLF-xxxxxxxx…" spellcheck="false">
-                      <button type="button" class="button button-primary" id="predictionRestoreProfile">RECONNECTER</button>
+                      <button type="button" class="button button-primary" id="predictionRestoreProfile">RÉCUPÉRER</button>
                     </div>
                   </div>
                 </div>
@@ -269,10 +269,10 @@
                 <div class="prediction-account-tutorial">
                   <span class="recovery-eyebrow">GUIDE RAPIDE</span>
                   <h4>Comment créer ou retrouver ton compte ?</h4>
-                  <div class="prediction-tutorial-step"><b>01</b><p><strong>Créer ton profil</strong><span>Choisis ton pseudo ci-dessus. Ton profil est créé automatiquement sur cet appareil lorsque tu votes.</span></p></div>
-                  <div class="prediction-tutorial-step"><b>02</b><p><strong>Conserver ton accès</strong><span>Copie ton code de récupération et garde-le dans un endroit sûr. Il est personnel.</span></p></div>
-                  <div class="prediction-tutorial-step"><b>03</b><p><strong>Te reconnecter</strong><span>Sur un autre appareil, ouvre « Gérer mon profil », colle ton code dans « Déjà un compte ? » puis appuie sur « Reconnecter ».</span></p></div>
-                  <p class="prediction-tutorial-note">Sans code, ton profil reste accessible sur le navigateur où tu l'as créé. Le code est nécessaire pour le retrouver ailleurs.</p>
+                  <div class="prediction-tutorial-step"><b>01</b><p><strong>Te connecter</strong><span>Entre ton adresse e-mail et ouvre le lien reçu pour accéder à ton compte.</span></p></div>
+                  <div class="prediction-tutorial-step"><b>02</b><p><strong>Choisir ton pseudo</strong><span>Ton pseudo apparaîtra dans le classement de la communauté.</span></p></div>
+                  <div class="prediction-tutorial-step"><b>03</b><p><strong>Retrouver tes anciens points</strong><span>Si tu avais un ancien profil BLF, utilise son code de récupération après connexion.</span></p></div>
+                  <p class="prediction-tutorial-note">Le lien magique envoyé par e-mail remplace l'ancien code pour les prochaines connexions.</p>
                 </div>
               </section>
             </div>
