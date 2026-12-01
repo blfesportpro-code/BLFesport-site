@@ -3308,3 +3308,41 @@ main p {
   .prediction-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prediction-history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}
 }
+
+
+/* BLF Predictions — menu de gestion du profil */
+.prediction-account{margin:22px 0 12px}
+.prediction-account-toggle{
+  width:100%;min-height:76px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  border:1px solid rgba(183,132,226,.25);border-radius:5px;text-align:left;cursor:pointer;
+  background:linear-gradient(110deg,rgba(117,48,158,.13),rgba(255,255,255,.018));
+  color:#eee8f4;transition:border-color .2s,background .2s;
+}
+.prediction-account-toggle:hover{border-color:rgba(195,133,239,.65);background:linear-gradient(110deg,rgba(117,48,158,.22),rgba(255,255,255,.03))}
+.prediction-account-toggle-copy{display:grid;gap:4px}
+.prediction-account-toggle-copy small{color:#bd8df0;font-size:8px;font-weight:800;letter-spacing:1.6px}
+.prediction-account-toggle-copy strong{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.3px}
+.prediction-account-toggle-copy em{color:#a99daf;font-size:10px;font-style:normal;line-height:1.5}
+.prediction-account-chevron{flex:0 0 10px;width:10px;height:10px;border-right:1.5px solid #c99be8;border-bottom:1.5px solid #c99be8;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.prediction-account-toggle[aria-expanded="true"] .prediction-account-chevron{transform:rotate(225deg) translate(-2px,-1px)}
+.prediction-account-menu{margin-top:10px}
+.prediction-account-menu[hidden]{display:none}
+.prediction-account-menu .prediction-profile-recovery{margin:0}
+.prediction-account-menu .prediction-identity{margin:0 0 14px}
+.prediction-account-menu .prediction-profile-open{margin-top:14px}
+.prediction-account-menu .prediction-profile-dashboard{margin-top:12px}
+.prediction-account-tutorial{margin-top:18px;padding:18px;border:1px solid rgba(255,255,255,.075);border-radius:5px;background:rgba(255,255,255,.018)}
+.prediction-account-tutorial h4{margin:5px 0 15px;color:#eee4f5;font:700 17px "Barlow Condensed",sans-serif}
+.prediction-tutorial-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.06)}
+.prediction-tutorial-step>b{color:#c99be8;font:700 15px "Barlow Condensed",sans-serif}
+.prediction-tutorial-step p{display:grid;gap:4px;margin:0}
+.prediction-tutorial-step strong{color:#e9dcef;font-size:10px}
+.prediction-tutorial-step span{color:#a99daf;font-size:10px;line-height:1.6}
+.prediction-tutorial-note{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);color:#8f8498;font-size:9px;line-height:1.6}
+.prediction-account-menu .prediction-identity>small{color:#91859b;font-size:9px;line-height:1.5}
+@media(max-width:520px){
+ .prediction-account-toggle{min-height:70px;padding:13px 15px}
+ .prediction-account-toggle-copy strong{font-size:19px}
+ .prediction-account-menu .recovery-content{grid-template-columns:1fr}
+ .prediction-account-tutorial{padding:14px}
+}
