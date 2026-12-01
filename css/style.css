@@ -3505,3 +3505,63 @@ main p {
     height: 50px;
   }
 }
+
+
+/* BLF Predictions — interface simplifiée et plus lisible */
+.predictions-section{padding-top:64px}
+.predictions-section>.section-heading{align-items:end;margin-bottom:24px}
+.predictions-section>.section-heading h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+.predictions-section>.section-heading p{max-width:560px;font-size:13px;line-height:1.7;color:#b9adbf}
+.prediction-rules{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+.prediction-rules>span{flex:1 1 180px;display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid rgba(193,122,255,.16);border-radius:9px;background:linear-gradient(120deg,rgba(132,65,177,.13),rgba(255,255,255,.025));font-size:11px;color:#c9bdcf}
+.prediction-rules strong{display:grid;place-items:center;min-width:28px;height:28px;margin:0;border-radius:7px;background:rgba(181,113,232,.16);color:#e2c2ff;font-size:12px}
+.prediction-layout{grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:18px;align-items:start}
+.prediction-main,.prediction-side{padding:22px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,rgba(31,22,39,.96),rgba(16,13,22,.98));box-shadow:0 14px 35px rgba(0,0,0,.16)}
+.prediction-panel-heading{margin-bottom:18px}
+.prediction-panel-heading small{font-size:9px;letter-spacing:1.5px;color:#b68bd2}
+.prediction-panel-heading h3{font-size:25px;letter-spacing:.1px}
+.prediction-live-mark{padding:7px 10px;border-radius:20px;background:rgba(95,190,135,.1);font-size:9px}
+.prediction-matches{gap:14px}
+.prediction-match-card{padding:17px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.025);transition:border-color .2s,transform .2s}
+.prediction-match-card:hover{border-color:rgba(184,123,226,.38);transform:translateY(-2px)}
+.prediction-match-meta{font-size:10px;color:#b8a9c2}
+.prediction-match-meta span:first-child{padding:5px 8px;border-radius:5px;background:rgba(168,101,207,.12);color:#d8b8ec}
+.prediction-match-bottom{margin:9px 0 14px;font-size:11px}
+.prediction-vote-status{font-size:9px;letter-spacing:.7px}
+.prediction-team-choices{gap:12px}
+.prediction-team-choice{min-height:145px;padding:16px 10px;border-radius:9px;background:linear-gradient(145deg,rgba(122,62,158,.15),rgba(255,255,255,.025));border-color:rgba(183,125,222,.3);transition:all .18s}
+.prediction-team-choice.opponent{background:linear-gradient(145deg,rgba(90,112,143,.16),rgba(255,255,255,.025));border-color:rgba(132,155,190,.3)}
+.prediction-team-choice:hover:not(:disabled){transform:translateY(-2px);border-color:#c58aff;background:rgba(139,76,180,.2)}
+.prediction-team-choice img{width:72px;height:72px;object-fit:contain}
+.prediction-team-choice strong{font-size:13px}
+.prediction-team-choice small{font-size:9px;letter-spacing:1px}
+.prediction-vote-results{padding:12px;border-radius:8px;background:rgba(255,255,255,.025)}
+.prediction-vote-label{font-size:11px}
+.prediction-vote-track{height:8px}
+.prediction-vote-percentages{font-size:10px}
+.prediction-card-message{font-size:11px}
+.prediction-account{margin-top:16px}
+.prediction-account-toggle{width:100%;padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.025)}
+.prediction-account-toggle-copy strong{font-size:18px}
+.prediction-account-toggle-copy em{font-size:10px}
+.prediction-side .prediction-panel-heading{margin-bottom:14px}
+.prediction-leaderboard-toggle{width:100%;min-height:44px;border-radius:7px}
+.prediction-leaderboard-content{margin-top:12px}
+.prediction-rank-row{padding:12px 8px}
+.prediction-totals{font-size:10px}
+.prediction-privacy,.prediction-footnote{font-size:10px;line-height:1.7;color:#96899f}
+@media(max-width:760px){
+ .predictions-section{padding-top:44px}
+ .predictions-section>.section-heading{margin-bottom:18px}
+ .predictions-section>.section-heading h2{font-size:36px}
+ .prediction-layout{grid-template-columns:1fr;gap:14px}
+ .prediction-main,.prediction-side{padding:15px;border-radius:10px}
+ .prediction-rules{gap:7px}
+ .prediction-rules>span{flex-basis:100%;padding:9px 11px}
+ .prediction-match-card{padding:13px}
+ .prediction-team-choices{grid-template-columns:1fr 1fr;gap:8px}
+ .prediction-team-choice{min-height:126px;padding:12px 6px}
+ .prediction-team-choice img{width:60px;height:60px}
+ .prediction-team-choice strong{font-size:11px}
+ .prediction-vote-results{padding:10px}
+}
