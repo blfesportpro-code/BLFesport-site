@@ -196,6 +196,7 @@ const validUrl = value => {
   ========================= */
 
 let discordEvents = [];
+let discordEventsRequestInFlight = false;
 
   function isEventCurrentlyActive(event) {
     const now = Date.now();
@@ -257,6 +258,9 @@ let discordEvents = [];
   }
 
   async function loadDiscordEvents() {
+    if (discordEventsRequestInFlight) return;
+    discordEventsRequestInFlight = true;
+
     try {
       const response = await fetch(
         "https://blfesport-discord.enzo-reuziault.workers.dev/",
@@ -275,18 +279,15 @@ let discordEvents = [];
 
       discordEvents = events;
 
-      // Transmet aussi les événements futurs au compte à rebours des compétitions.
+      // Met à jour le calendrier, le compte à rebours et les autres affichages.
       window.BLF_MATCH?.setDiscordEvents(events);
-
-      const now = Date.now();
-
-     
-
       renderLiveEvent();
 
     } catch (error) {
       console.error("Synchronisation Discord impossible :", error);
       renderLiveEvent();
+    } finally {
+      discordEventsRequestInFlight = false;
     }
   }
 
@@ -746,6 +747,8 @@ function renderStaff() {
     window.BLF_MATCH?.render();
     renderLiveEvent();
     loadDiscordEvents();
+    // Synchronisation des événements Discord toutes les 20 secondes.
+    window.setInterval(loadDiscordEvents, 20000);
     renderRosters();
     renderVideos();
     renderStaff();
