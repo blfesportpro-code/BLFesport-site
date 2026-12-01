@@ -216,7 +216,7 @@
           </div>
           <div class="prediction-account">
             <button type="button" class="prediction-account-toggle" id="predictionManageProfile" aria-expanded="false" aria-controls="predictionAccountMenu">
-              <span class="prediction-account-toggle-copy"><small>ESPACE PERSONNEL</small><strong>Gérer mon profil</strong><em>Créer ou retrouver ton compte et consulter tes statistiques</em></span>
+              <span class="prediction-account-toggle-copy"><small>ESPACE PERSONNEL</small><strong>Mon espace pronostics</strong><em>Ton compte, tes points et ton historique au même endroit.</em></span>
               <span class="prediction-account-chevron" aria-hidden="true"></span>
             </button>
             <div class="prediction-account-menu" id="predictionAccountMenu" hidden>
@@ -225,17 +225,17 @@
                   <span class="recovery-icon" aria-hidden="true">✦</span>
                   <div>
                     <span class="recovery-eyebrow">TON ESPACE PERSONNEL</span>
-                    <h3>Connexion à ton compte</h3>
-                    <p>Connecte-toi par e-mail pour retrouver tes pronostics et tes points.</p>
+                    <h3>Bienvenue dans ton espace</h3>
+                    <p>Connecte-toi pour retrouver tes votes et suivre ta progression.</p>
                   </div>
                 </div>
                 <div class="recovery-restore-card">
                   <div id="predictionLoginFields">
-                    <label for="predictionEmail">TON ADRESSE E-MAIL</label>
-                    <p>Nous t'enverrons un lien de connexion à usage unique.</p>
+                    <label for="predictionEmail">TON E-MAIL</label>
+                    <p>Reçois un lien sécurisé pour te connecter.</p>
                     <div class="recovery-code-line">
                       <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
-                      <button type="button" class="button button-primary" id="predictionSendMagicLink">ENVOYER LE LIEN</button>
+                      <button type="button" class="button button-primary" id="predictionSendMagicLink">RECEVOIR MON LIEN</button>
                     </div>
                   </div>
                   <button type="button" class="button button-ghost" id="predictionSignOut" hidden>SE DÉCONNECTER</button>
@@ -244,7 +244,7 @@
                 <div class="prediction-identity" id="predictionIdentitySection">
                   <label for="predictionPseudo">Ton pseudo</label>
                   <input id="predictionPseudo" name="pseudo" maxlength="18" minlength="2" autocomplete="nickname" placeholder="Ex. Bifyud_">
-                  <small>Choisis un pseudo de 2 à 18 caractères. Il apparaîtra dans le classement.</small>
+                  <small>Ton pseudo sera affiché dans le classement (2 à 18 caractères).</small>
                 </div>
                 <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
                 <button type="button" class="button button-ghost prediction-profile-open" id="predictionViewProfile" hidden>VOIR MON PROFIL</button>
@@ -256,15 +256,9 @@
                     <div><strong id="predictionProfileWins">0</strong><small>VICTOIRES</small></div>
                     <div><strong id="predictionProfileLosses">0</strong><small>DÉFAITES</small></div>
                   </div>
-                  <div class="prediction-profile-history"><h4>Historique de mes pronostics</h4><div id="predictionProfileHistory"><p>Aucun pronostic enregistré pour le moment.</p></div></div>
+                  <div class="prediction-profile-history"><h4>Mes derniers pronostics</h4><div id="predictionProfileHistory"><p>Aucun pronostic enregistré pour le moment.</p></div></div>
                 </section>
-                <div class="prediction-account-tutorial">
-                  <span class="recovery-eyebrow">GUIDE RAPIDE</span>
-                  <h4>Comment créer ou retrouver ton compte ?</h4>
-                  <div class="prediction-tutorial-step"><b>01</b><p><strong>Te connecter</strong><span>Entre ton adresse e-mail et ouvre le lien reçu pour accéder à ton compte.</span></p></div>
-                  <div class="prediction-tutorial-step"><b>02</b><p><strong>Choisir ton pseudo</strong><span>Ton pseudo apparaîtra dans le classement de la communauté.</span></p></div>
-                  <div class="prediction-tutorial-step"><b>03</b><p><strong>Participer au classement</strong><span>Vote pour les rencontres ouvertes et retrouve tes points dans ton espace personnel.</span></p></div>
-                  <p class="prediction-tutorial-note">Ton compte est associé à ton adresse e-mail grâce au lien de connexion.</p>
+                <p class="prediction-account-hint">Un lien sécurisé par e-mail suffit pour retrouver ton compte sur tous tes appareils.</p>
                 </div>
               </section>
             </div>
