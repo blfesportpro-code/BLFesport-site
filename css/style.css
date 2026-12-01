@@ -3565,3 +3565,21 @@ main p {
  .prediction-team-choice strong{font-size:11px}
  .prediction-vote-results{padding:10px}
 }
+
+
+/* Agrandir uniquement le logo BLF dans les pronostics et l'historique */
+.prediction-team-choice.blf img {
+  width: 96px;
+  height: 96px;
+}
+#homeResultsSection .home-result-team--blf img {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+}
+@media (max-width:760px) {
+  .prediction-team-choice.blf img { width: 78px; height: 78px; }
+  #homeResultsSection .home-result-team--blf img {
+    width: 48px; height: 48px; flex-basis: 48px;
+  }
+}
