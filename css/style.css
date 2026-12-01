@@ -3672,3 +3672,42 @@ main p {
 }
 .prediction-vote-label b.opponent,
 .prediction-vote-percentages .opponent { color:#62d8f5; }
+
+
+/* FIX définitif : deux colonnes pour le bloc pronostics sur ordinateur */
+@media screen and (min-width: 761px) {
+  #predictionCenter > .prediction-layout {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+  #predictionCenter > .prediction-layout > .prediction-main {
+    display: block !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+  }
+  #predictionCenter > .prediction-layout > .prediction-side {
+    display: block !important;
+    flex: 0 0 31% !important;
+    width: 31% !important;
+    min-width: 235px !important;
+    max-width: 360px !important;
+    margin: 0 !important;
+  }
+}
+@media screen and (max-width: 760px) {
+  #predictionCenter > .prediction-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  #predictionCenter > .prediction-layout > .prediction-main,
+  #predictionCenter > .prediction-layout > .prediction-side {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+  }
+}
