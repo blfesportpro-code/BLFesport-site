@@ -58,6 +58,7 @@
     try { localStorage.setItem("blfesport_prediction_participant",participantId); } catch {}
     refreshRecoveryCode();
     if (recoveryMessage) recoveryMessage.textContent = "Profil retrouvé. Tu es connecté à ton espace personnel.";
+    openAccountMenu();
     profileOpen = true;
     if (profileDashboard) profileDashboard.hidden = false;
     if (profileButton) { profileButton.hidden = false; profileButton.textContent = "MASQUER MON PROFIL"; }
@@ -71,6 +72,19 @@
   let profileOpen = false;
   const profileButton = $("#predictionViewProfile");
   const profileDashboard = $("#predictionProfileDashboard");
+  const accountToggle = $("#predictionManageProfile");
+  const accountMenu = $("#predictionAccountMenu");
+  let accountMenuOpen = false;
+  const openAccountMenu = () => {
+    accountMenuOpen = true;
+    if (accountMenu) accountMenu.hidden = false;
+    if (accountToggle) accountToggle.setAttribute("aria-expanded","true");
+  };
+  accountToggle?.addEventListener("click", () => {
+    accountMenuOpen = !accountMenuOpen;
+    if (accountMenu) accountMenu.hidden = !accountMenuOpen;
+    if (accountToggle) accountToggle.setAttribute("aria-expanded",String(accountMenuOpen));
+  });
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
   let leaderboardOpen = false;
@@ -191,11 +205,13 @@
     const pseudo = ($("#predictionPseudo")?.value || "").trim();
     const message = matchesHost.querySelector('[data-message-for="' + CSS.escape(matchId) + '"]');
     if (pseudo.length < 2 || pseudo.length > 18) {
+      openAccountMenu();
+      if (recoveryMessage) recoveryMessage.textContent = "Pour voter, commence par choisir ton pseudo (2 à 18 caractères) dans ton espace personnel.";
       if (message) {
-        message.textContent = "Indique ton pseudo (2 à 18 caractères) avant de voter.";
+        message.textContent = "Ouvre « Gérer mon profil » et indique ton pseudo pour voter.";
         message.className = "prediction-card-message is-error";
       }
-      $("#predictionPseudo")?.focus();
+      window.setTimeout(() => $("#predictionPseudo")?.focus(),80);
       return;
     }
     busyMatchId = matchId;
