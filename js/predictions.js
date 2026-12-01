@@ -27,31 +27,7 @@
         weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
       }).format(date);
   };
-  let participantId = (() => {
-    try {
-      let id = localStorage.getItem("blfesport_prediction_participant");
-      if (!id || !/^[a-zA-Z0-9-]{20,64}$/.test(id)) {
-        id = crypto.randomUUID().replace(/-/g,"");
-        localStorage.setItem("blfesport_prediction_participant",id);
-      }
-      return id;
-    } catch { return crypto.randomUUID().replace(/-/g,""); }
-  })();
-  const recoveryField = $("#predictionRecoveryCode");
   const recoveryMessage = $("#predictionRecoveryMessage");
-  const refreshRecoveryCode = () => {
-    if (recoveryField) recoveryField.value = "BLF-" + participantId;
-  };
-  refreshRecoveryCode();
-  $("#predictionCopyRecovery")?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(recoveryField.value);
-      if (recoveryMessage) recoveryMessage.textContent = "Code copié. Conserve-le dans un endroit privé.";
-    } catch {
-      recoveryField?.select();
-      if (recoveryMessage) recoveryMessage.textContent = "Sélectionne le code puis copie-le manuellement.";
-    }
-  });
 
   const matchesHost = $("#predictionMatches");
   const leaderboardHost = $("#predictionLeaderboard");
@@ -145,38 +121,6 @@
     }
   });
 
-  const legacyRecoveryInput = $("#predictionRestoreCode");
-  if (legacyRecoveryInput && !legacyRecoveryInput.value) {
-    legacyRecoveryInput.value = "BLF-" + participantId;
-  }
-  $("#predictionRestoreProfile")?.addEventListener("click", async () => {
-    const recoveryCode = (legacyRecoveryInput?.value || "").trim().toUpperCase();
-    if (!/^BLF-[a-zA-Z0-9-]{20,64}$/.test(recoveryCode)) {
-      setAuthStatus("Entre ton ancien code BLF complet pour récupérer tes pronostics.");
-      return;
-    }
-    try {
-      const token = await getAccessToken();
-      if (!token) {
-        setAuthStatus("Connecte-toi d'abord avec le lien reçu par e-mail.");
-        return;
-      }
-      const response = await fetch(API + "/migrate", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "authorization": "Bearer " + token
-        },
-        body: JSON.stringify({ recoveryCode })
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Récupération du profil impossible.");
-      setAuthStatus(result.message || "Récupération du profil terminée. Actualisation de tes pronostics…");
-      await loadPredictions();
-    } catch (error) {
-      setAuthStatus(error.message || "Récupération du profil impossible.");
-    }
-  });
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
   let leaderboardOpen = false;
@@ -195,7 +139,7 @@
     renderProfile();
   });
   const renderProfile = () => {
-    const hasIdentity = Boolean(participantId);
+    const hasIdentity = Boolean(supabaseClient);
     if (profileButton) profileButton.hidden = !hasIdentity;
     if (!profileDashboard || !profileOpen) return;
     const recoveredPseudo = myPredictions
@@ -337,7 +281,7 @@
       const response = await fetch(API,{
         method:"POST",
         headers:{"content-type":"application/json","authorization":"Bearer " + token},
-        body:JSON.stringify({matchId,pseudo,participant:participantId,winner})
+        body:JSON.stringify({matchId,pseudo,winner})
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Impossible d’enregistrer le vote.");
