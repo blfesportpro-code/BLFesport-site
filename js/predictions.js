@@ -2,6 +2,11 @@
 (() => {
   "use strict";
   const API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
+  const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
+  const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -47,23 +52,7 @@
       if (recoveryMessage) recoveryMessage.textContent = "Sélectionne le code puis copie-le manuellement.";
     }
   });
-  $("#predictionRestoreProfile")?.addEventListener("click", async () => {
-    const raw = ($("#predictionRestoreCode")?.value || "").trim().toUpperCase();
-    const restored = raw.replace(/^BLF-/,"");
-    if (!/^[a-f0-9]{32}$/.test(restored)) {
-      if (recoveryMessage) recoveryMessage.textContent = "Code invalide. Vérifie les 32 caractères après BLF-.";
-      return;
-    }
-    participantId = restored;
-    try { localStorage.setItem("blfesport_prediction_participant",participantId); } catch {}
-    refreshRecoveryCode();
-    if (recoveryMessage) recoveryMessage.textContent = "Profil retrouvé. Tu es connecté à ton espace personnel.";
-    openAccountMenu();
-    profileOpen = true;
-    if (profileDashboard) profileDashboard.hidden = false;
-    if (profileButton) { profileButton.hidden = false; profileButton.textContent = "MASQUER MON PROFIL"; }
-    await loadPredictions();
-  });
+
   const matchesHost = $("#predictionMatches");
   const leaderboardHost = $("#predictionLeaderboard");
   if (!matchesHost || !leaderboardHost) return;
@@ -84,6 +73,102 @@
     accountMenuOpen = !accountMenuOpen;
     if (accountMenu) accountMenu.hidden = !accountMenuOpen;
     if (accountToggle) accountToggle.setAttribute("aria-expanded",String(accountMenuOpen));
+  });
+
+  const authStatus = $("#predictionAuthStatus");
+  const emailInput = $("#predictionEmail");
+  const sendMagicLinkButton = $("#predictionSendMagicLink");
+  const signOutButton = $("#predictionSignOut");
+  const setAuthStatus = message => {
+    if (authStatus) authStatus.textContent = message;
+  };
+  const getAccessToken = async () => {
+    if (!supabaseClient) throw new Error("Le service de connexion n'a pas pu être chargé. Actualise la page.");
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    return data.session?.access_token || null;
+  };
+  const updateAuthUI = session => {
+    const connected = Boolean(session?.user);
+    if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
+    if (emailInput) emailInput.hidden = connected;
+    if (signOutButton) signOutButton.hidden = !connected;
+    if (authStatus && connected) {
+      authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
+    }
+    if (!connected && authStatus && !authStatus.textContent) {
+      authStatus.textContent = "Connecte-toi par e-mail pour accéder à tes pronostics.";
+    }
+  };
+
+  sendMagicLinkButton?.addEventListener("click", async () => {
+    const email = (emailInput?.value || "").trim();
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      setAuthStatus("Entre une adresse e-mail valide.");
+      return;
+    }
+    if (!supabaseClient) {
+      setAuthStatus("Le service de connexion n'a pas pu être chargé. Actualise la page.");
+      return;
+    }
+    sendMagicLinkButton.disabled = true;
+    try {
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: window.location.href.split("#")[0] }
+      });
+      if (error) throw error;
+      setAuthStatus("Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
+    } catch (error) {
+      setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
+    } finally {
+      sendMagicLinkButton.disabled = false;
+    }
+  });
+
+  signOutButton?.addEventListener("click", async () => {
+    if (!supabaseClient) return;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) setAuthStatus(error.message);
+    else {
+      updateAuthUI(null);
+      setAuthStatus("Tu es déconnecté.");
+      matchesHost.innerHTML = '<div class="empty-state">Connecte-toi pour consulter les pronostics.</div>';
+      leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
+    }
+  });
+
+  const legacyRecoveryInput = $("#predictionRestoreCode");
+  if (legacyRecoveryInput && !legacyRecoveryInput.value) {
+    legacyRecoveryInput.value = "BLF-" + participantId;
+  }
+  $("#predictionRestoreProfile")?.addEventListener("click", async () => {
+    const recoveryCode = (legacyRecoveryInput?.value || "").trim().toUpperCase();
+    if (!/^BLF-[a-zA-Z0-9-]{20,64}$/.test(recoveryCode)) {
+      setAuthStatus("Entre ton ancien code BLF complet pour récupérer tes pronostics.");
+      return;
+    }
+    try {
+      const token = await getAccessToken();
+      if (!token) {
+        setAuthStatus("Connecte-toi d'abord avec le lien reçu par e-mail.");
+        return;
+      }
+      const response = await fetch(API + "/migrate", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ recoveryCode })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Récupération du profil impossible.");
+      setAuthStatus(result.message || "Récupération du profil terminée. Actualisation de tes pronostics…");
+      await loadPredictions();
+    } catch (error) {
+      setAuthStatus(error.message || "Récupération du profil impossible.");
+    }
   });
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
@@ -131,7 +216,13 @@
   let busyMatchId = "";
   async function loadPredictions() {
     try {
-      const response = await fetch(API + "?participant=" + encodeURIComponent(participantId),{cache:"no-store"});
+      const token = await getAccessToken();
+      if (!token) {
+        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
+        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
+        return;
+      }
+      const response = await fetch(API,{cache:"no-store",headers:{authorization:"Bearer " + token}});
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Service temporairement indisponible.");
       currentMatches = Array.isArray(payload.matches) ? payload.matches : [];
@@ -217,9 +308,11 @@
     busyMatchId = matchId;
     renderMatches();
     try {
+      const token = await getAccessToken();
+      if (!token) throw new Error("Connecte-toi avec le lien reçu par e-mail avant de voter.");
       const response = await fetch(API,{
         method:"POST",
-        headers:{"content-type":"application/json"},
+        headers:{"content-type":"application/json","authorization":"Bearer " + token},
         body:JSON.stringify({matchId,pseudo,participant:participantId,winner})
       });
       const result = await response.json();
@@ -254,6 +347,28 @@
       '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>'
     ).join("");
   }
-  loadPredictions();
-  window.setInterval(loadPredictions,20000);
+  if (supabaseClient) {
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) setAuthStatus(error.message);
+      updateAuthUI(data?.session || null);
+      if (data?.session) loadPredictions();
+      else {
+        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
+        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
+      }
+    });
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      updateAuthUI(session);
+      if (session) loadPredictions();
+      else {
+        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
+        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
+      }
+    });
+  } else {
+    setAuthStatus("Le service de connexion n'a pas pu être chargé. Actualise la page.");
+  }
+  window.setInterval(() => {
+    if (supabaseClient) loadPredictions();
+  },20000);
 })();
