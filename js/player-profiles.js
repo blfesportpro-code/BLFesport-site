@@ -81,9 +81,16 @@
 
       const fields = [
         ["PSEUDO EN JEU", profile.pseudo, "⌁"],
-        ["JEU PRINCIPAL", "Rocket League", "◈"],
-        ["RANG ACTUEL", profile.rank, "✦"]
+        ["JEU PRINCIPAL", "Rocket League", "◈"]
       ].filter(([, value]) => value && String(value).trim());
+
+      const rankField =
+        '<article class="blf-profile-field blf-profile-rank-field">' +
+          '<span class="blf-profile-field-icon">✦</span><div><small>RANG ACTUEL</small>' +
+          (tracker
+            ? '<a class="blf-profile-tracker" href="' + esc(tracker) + '" target="_blank" rel="noopener noreferrer"><span>CONSULTER LE TRACKER</span><b>↗</b></a>'
+            : '<p class="blf-profile-no-tracker">Profil Tracker.gg non renseigné</p>') +
+          '</div></article>';
 
       const modal = overlay.querySelector(".blf-profile-modal");
       modal.innerHTML =
@@ -104,11 +111,9 @@
                 '<article class="blf-profile-field"><span class="blf-profile-field-icon">' + icon + '</span><div><small>' + esc(label) + '</small><p>' + esc(value) + '</p></div></article>'
               ).join("")
             : '<p class="blf-profile-empty">La présentation de ce joueur sera bientôt disponible.</p>') +
+          rankField +
         '</div>' +
         '<div class="blf-profile-actions">' +
-          (tracker
-            ? '<a class="blf-profile-tracker" href="' + esc(tracker) + '" target="_blank" rel="noopener noreferrer"><span>CONSULTER LE TRACKER</span><b>↗</b></a>'
-            : '<span class="blf-profile-no-tracker">Profil Tracker.gg non renseigné</span>') +
           '<span class="blf-profile-footer-mark">BLFESPORT <i>·</i> GAGNER. PROGRESSER. S’AMUSER.</span>' +
         '</div>';
 
