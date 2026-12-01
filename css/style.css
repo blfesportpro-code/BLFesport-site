@@ -3053,3 +3053,45 @@ main p {
 .prediction-card-message.is-success{color:#9fe2b8}
 .prediction-card-message.is-error{color:#ffaaa9}
 @media(max-width:480px){.prediction-vote-actions{grid-template-columns:1fr}.prediction-identity{padding:11px}}
+
+
+/* BLF Predictions — interface simplifiée par logos */
+.prediction-team-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 12px;
+}
+.prediction-team-choice{
+  min-width:0;min-height:150px;padding:17px 10px 13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  border:1px solid rgba(255,255,255,.13);border-radius:10px;
+  background:rgba(255,255,255,.035);color:var(--white);cursor:pointer;
+  transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;
+}
+.prediction-team-choice:hover:not(:disabled){
+  border-color:#b34bff;background:rgba(179,75,255,.09);transform:translateY(-2px);
+}
+.prediction-team-choice img{
+  width:76px;height:76px;object-fit:contain;display:block;
+}
+.prediction-team-choice strong{
+  max-width:100%;font-size:12px;text-align:center;overflow-wrap:anywhere;
+}
+.prediction-team-choice small{
+  color:#9f91aa;font-size:8px;font-weight:800;letter-spacing:1.2px;
+}
+.prediction-team-choice.is-selected{
+  border:2px solid #bd75f0;background:rgba(151,65,205,.17);
+  box-shadow:0 0 0 3px rgba(179,75,255,.1);
+}
+.prediction-team-choice.is-selected small{color:#d8a8ff}
+.prediction-team-choice:disabled{cursor:default;opacity:.72}
+.prediction-vote-percentages{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:#b9adbf;font-size:9px;font-weight:700;
+}
+.prediction-vote-results{margin:12px 0 8px}
+.prediction-vote-results .prediction-vote-label{font-size:10px}
+@media(max-width:380px){
+  .prediction-team-choices{gap:8px}
+  .prediction-team-choice{min-height:130px;padding:12px 6px}
+  .prediction-team-choice img{width:62px;height:62px}
+}
