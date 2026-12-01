@@ -6,6 +6,15 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
+  const normalizeTeamName = value => String(value || "").normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+  const teamLogo = name => {
+    const logos = window.BLF_DATA?.opponentLogos || {};
+    const wanted = normalizeTeamName(name);
+    const entry = Object.entries(logos).find(([team]) => normalizeTeamName(team) === wanted);
+    return entry?.[1] || "assets/nologo.png";
+  };
   const dateLabel = value => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "Date à confirmer" :
@@ -97,21 +106,27 @@
       const disabled = closed || busyMatchId === match.id;
       const selected = previous?.winner || "";
       const resultLine = '<div class="prediction-vote-results">' +
-        '<div class="prediction-vote-label"><strong>BLFesport</strong><b>' + blfPercent + '%</b></div>' +
+        '<div class="prediction-vote-label"><strong>Votes de la communauté</strong><b>' + total + '</b></div>' +
         '<div class="prediction-vote-track"><span style="width:' + blfPercent + '%"></span></div>' +
-        '<div class="prediction-vote-label"><strong>' + esc(match.opponent) + '</strong><b>' + opponentPercent + '%</b></div>' +
-        '<div class="prediction-vote-track opponent"><span style="width:' + opponentPercent + '%"></span></div>' +
-        '<small>' + total + ' vote' + (total > 1 ? 's' : '') + ' au total</small></div>';
+        '<div class="prediction-vote-percentages"><span>BLF ' + blfPercent + '%</span><span>' + esc(match.opponent) + ' ' + opponentPercent + '%</span></div>' +
+        '</div>';
+      const logoButton = (team, winner, logo, extraClass, percent) =>
+        '<button type="button" class="prediction-team-choice ' + extraClass +
+        (selected === winner ? ' is-selected' : '') + '" data-match-id="' + esc(match.id) +
+        '" data-winner="' + winner + '" aria-label="Voter pour ' + esc(team) + '" ' +
+        (disabled ? 'disabled' : '') + '>' +
+        '<img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'assets/nologo.png\'">' +
+        '<strong>' + esc(team) + '</strong><small>' + (selected === winner ? 'TON CHOIX' : 'VOTER') + '</small></button>';
       const buttons = closed
         ? '<div class="prediction-vote-closed">Pronostics fermés</div>'
-        : '<div class="prediction-vote-actions">' +
-          '<button type="button" class="prediction-vote-button' + (selected === "blf" ? ' is-selected' : '') + '" data-match-id="' + esc(match.id) + '" data-winner="blf" ' + (disabled ? 'disabled' : '') + '>BLFesport</button>' +
-          '<button type="button" class="prediction-vote-button opponent' + (selected === "opponent" ? ' is-selected' : '') + '" data-match-id="' + esc(match.id) + '" data-winner="opponent" ' + (disabled ? 'disabled' : '') + '>' + esc(match.opponent) + '</button></div>';
+        : '<div class="prediction-team-choices">' +
+          logoButton("BLFesport","blf","assets/blflogo.webp","blf",blfPercent) +
+          logoButton(match.opponent,"opponent",teamLogo(match.opponent),"opponent",opponentPercent) +
+          '</div>';
       return '<article class="prediction-match-card">' +
         '<div class="prediction-match-meta"><span>' + esc(match.roster || "BLFesport") + '</span><span>' + esc(match.format || "BO5") + '</span></div>' +
-        '<div class="prediction-match-versus"><strong>BLFesport</strong><span>VS</span><strong>' + esc(match.opponent) + '</strong></div>' +
         '<div class="prediction-match-bottom"><time>' + esc(dateLabel(match.date)) + '</time><span class="prediction-vote-status">' + (closed ? "FERMÉ" : "VOTE OUVERT") + '</span></div>' +
-        resultLine + buttons +
+        buttons + resultLine +
         (selected ? '<p class="prediction-vote-confirmation">Ton choix actuel : <strong>' + (selected === "blf" ? "BLFesport" : esc(match.opponent)) + '</strong>. Tu peux le modifier avant le début du match.</p>' : '') +
         '<p class="prediction-card-message" data-message-for="' + esc(match.id) + '" aria-live="polite"></p>' +
         '</article>';
