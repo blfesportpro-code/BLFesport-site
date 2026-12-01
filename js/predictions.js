@@ -191,12 +191,18 @@
     const hasIdentity = Boolean(participantId);
     if (profileButton) profileButton.hidden = !hasIdentity;
     if (!profileDashboard || !profileOpen) return;
+    const recoveredPseudo = myPredictions
+      .map(item => String(item.pseudo || "").trim())
+      .find(Boolean);
+    const profilePseudo = recoveredPseudo ||
+      ($("#predictionPseudo")?.value || "").trim() ||
+      (() => { try { return localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch { return ""; } })() ||
+      "Mon profil";
     const points = myPredictions.reduce((sum,item) => sum + (Number(item.points) || 0),0);
     const wins = myPredictions.filter(item => String(item.status || "").toLowerCase() === "gagné").length;
     const losses = myPredictions.filter(item => String(item.status || "").toLowerCase() === "perdu").length;
     const el = id => document.getElementById(id);
-    if (el("predictionProfileName")) el("predictionProfileName").textContent =
-      ($("#predictionPseudo")?.value || "Mon profil").trim();
+    if (el("predictionProfileName")) el("predictionProfileName").textContent = profilePseudo;
     if (el("predictionProfilePoints")) el("predictionProfilePoints").textContent = points;
     if (el("predictionProfileCount")) el("predictionProfileCount").textContent = myPredictions.length;
     if (el("predictionProfileWins")) el("predictionProfileWins").textContent = wins;
@@ -227,16 +233,25 @@
       if (!response.ok) throw new Error(payload.error || "Service temporairement indisponible.");
       currentMatches = Array.isArray(payload.matches) ? payload.matches : [];
       myPredictions = Array.isArray(payload.myPredictions) ? payload.myPredictions : [];
+
+      // Après migration, récupère le pseudo historique depuis les anciens pronostics.
+      const recoveredPseudo = myPredictions
+        .map(item => String(item.pseudo || "").trim())
+        .find(Boolean);
+      const pseudoInput = $("#predictionPseudo");
+      if (pseudoInput && recoveredPseudo) {
+        pseudoInput.value = recoveredPseudo;
+        try { localStorage.setItem("blfesport_prediction_pseudo", recoveredPseudo); } catch {}
+      } else if (pseudoInput && !pseudoInput.value) {
+        try { pseudoInput.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
+      }
+
       renderMatches();
       renderProfile();
       renderLeaderboard(payload.leaderboard || []);
       const totals = $("#predictionTotals");
       if (totals) totals.textContent = (payload.totals?.participants || 0) + " participants · " +
         (payload.totals?.predictions || 0) + " votes enregistrés";
-      const pseudo = $("#predictionPseudo");
-      if (pseudo && !pseudo.value) {
-        try { pseudo.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
-      }
     } catch (error) {
       matchesHost.innerHTML = '<div class="empty-state">Le centre de pronostics est momentanément indisponible. Réessaie dans quelques instants.</div>';
       leaderboardHost.innerHTML = '<div class="empty-state">Classement indisponible pour le moment.</div>';
