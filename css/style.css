@@ -3633,164 +3633,48 @@ main p {
 }
 
 
-/* Réalignement du classement à côté des pronostics et du profil */
-@media (min-width:601px) {
-  #predictionCenter .prediction-layout {
-    display:grid !important;
-    grid-template-columns:minmax(0,1.65fr) minmax(235px,.8fr) !important;
-    align-items:start !important;
-    gap:20px !important;
-  }
-  #predictionCenter .prediction-main,
-  #predictionCenter .prediction-side {
-    min-width:0;
-    align-self:start;
-  }
-  #predictionCenter .prediction-side {
-    position:relative;
-    display:block;
-  }
-}
-
-
-/* Pronostics : couleur bien visible pour les votes en faveur de l'adversaire */
-.prediction-vote-track.opponent span {
-  background:linear-gradient(90deg,#087eaa,#38c8ed) !important;
-  box-shadow:0 0 9px rgba(56,200,237,.28);
-}
-.prediction-vote-button.opponent {
-  border-color:#249bc0;
-  background:linear-gradient(135deg,rgba(8,126,170,.24),rgba(56,200,237,.10));
-  color:#d8f7ff;
-}
-.prediction-vote-button.opponent.is-selected {
-  border-color:#48d2f3;
-  background:linear-gradient(135deg,#086f95,#159fc2);
-  color:#fff;
-  outline:2px solid rgba(72,210,243,.45);
-  outline-offset:2px;
-}
-.prediction-vote-label b.opponent,
-.prediction-vote-percentages .opponent { color:#62d8f5; }
-
-
-/* FIX définitif : deux colonnes pour le bloc pronostics sur ordinateur */
-@media screen and (min-width: 761px) {
-  #predictionCenter > .prediction-layout {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: flex-start !important;
-    gap: 20px !important;
-    width: 100% !important;
-  }
-  #predictionCenter > .prediction-layout > .prediction-main {
-    display: block !important;
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    min-width: 0 !important;
-  }
-  #predictionCenter > .prediction-layout > .prediction-side {
-    display: block !important;
-    flex: 0 0 31% !important;
-    width: 31% !important;
-    min-width: 235px !important;
-    max-width: 360px !important;
-    margin: 0 !important;
-  }
-}
-@media screen and (max-width: 760px) {
-  #predictionCenter > .prediction-layout {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-  }
-  #predictionCenter > .prediction-layout > .prediction-main,
-  #predictionCenter > .prediction-layout > .prediction-side {
-    width: 100% !important;
-    max-width: none !important;
-    flex: 0 0 auto !important;
-  }
-}
-
-
-/* Correction propre du layout pronostics : largeur contenue dans la page */
-#predictionCenter {
-  box-sizing: border-box !important;
-  width: min(var(--max), calc(100% - 48px)) !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: clip !important;
-}
-#predictionCenter > .prediction-layout {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px) !important;
-  gap: 18px !important;
-  align-items: start !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-#predictionCenter > .prediction-layout > .prediction-main,
-#predictionCenter > .prediction-layout > .prediction-side {
-  display: block !important;
-  box-sizing: border-box !important;
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  flex: initial !important;
-  margin: 0 !important;
-}
-#predictionCenter .prediction-main *,
-#predictionCenter .prediction-side * {
-  min-width: 0;
-  box-sizing: border-box;
-}
-@media (max-width: 900px) and (min-width: 761px) {
-  #predictionCenter > .prediction-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 260px) !important;
-    gap: 12px !important;
-  }
-}
-@media (max-width: 760px) {
-  #predictionCenter {
-    width: calc(100% - 32px) !important;
-  }
-  #predictionCenter > .prediction-layout {
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-  }
-}
-
-
-/* Disposition stable au zoom : le classement garde une colonne latérale */
+/* BLFesport — grille pronostics stable, sans débordement au zoom */
 #predictionCenter.section-wrap {
+  box-sizing: border-box !important;
   width: min(1180px, calc(100% - 48px)) !important;
   max-width: 1180px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
 }
 #predictionCenter .prediction-layout {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) !important;
-  gap: clamp(10px, 1.5vw, 18px) !important;
+  align-items: start !important;
+  gap: 18px !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 #predictionCenter .prediction-layout > .prediction-main,
 #predictionCenter .prediction-layout > .prediction-side {
+  display: block !important;
   width: auto !important;
   min-width: 0 !important;
   max-width: 100% !important;
   margin: 0 !important;
-  flex: none !important;
+  box-sizing: border-box !important;
 }
-@media (max-width: 560px) {
+#predictionCenter .prediction-main *,
+#predictionCenter .prediction-side * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#predictionCenter .prediction-side {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
   #predictionCenter.section-wrap {
-    width: calc(100% - 28px) !important;
+    width: calc(100% - 32px) !important;
   }
   #predictionCenter .prediction-layout {
     grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
   }
 }
