@@ -244,6 +244,17 @@
               </div>
             </div>
             <p class="prediction-message" id="predictionRecoveryMessage" role="status" aria-live="polite"></p>
+            <button type="button" class="button button-primary prediction-profile-open" id="predictionViewProfile" hidden>VOIR MON PROFIL</button>
+            <section class="prediction-profile-dashboard" id="predictionProfileDashboard" hidden aria-label="Mon profil de pronostics">
+              <div class="prediction-profile-title"><div><span class="recovery-eyebrow">ESPACE PERSONNEL</span><h3 id="predictionProfileName">Mon profil</h3></div><span class="prediction-profile-connected">CONNECTÉ</span></div>
+              <div class="prediction-profile-stats">
+                <div><strong id="predictionProfilePoints">0</strong><small>POINTS</small></div>
+                <div><strong id="predictionProfileCount">0</strong><small>PRONOSTICS</small></div>
+                <div><strong id="predictionProfileWins">0</strong><small>VICTOIRES</small></div>
+                <div><strong id="predictionProfileLosses">0</strong><small>DÉFAITES</small></div>
+              </div>
+              <div class="prediction-profile-history"><h4>Historique de mes pronostics</h4><div id="predictionProfileHistory"><p>Aucun pronostic enregistré pour le moment.</p></div></div>
+            </section>
           </section>
           <div class="prediction-identity">
             <label for="predictionPseudo">Ton pseudo</label>
