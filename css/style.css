@@ -3129,3 +3129,9 @@ main p {
   .prediction-history-choice{grid-column:1}
   .prediction-history-result{grid-column:2;grid-row:1/3}
 }
+
+
+/* BLF Predictions — classement déroulant */
+.prediction-leaderboard-toggle{width:100%;margin-top:14px;cursor:pointer}
+.prediction-leaderboard-content{margin-top:14px}
+.prediction-leaderboard-content[hidden]{display:none}
