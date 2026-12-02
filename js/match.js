@@ -418,7 +418,7 @@ function renderMatchDetails(match) {
 
     if (list) {
       const recent = matches
-        .filter(match => match.status === "finished")
+        .filter(match => match.status === "finished" || (Number.isFinite(new Date(match.date).getTime()) && new Date(match.date).getTime() < now.getTime()))
         .sort(sortMatchesNewestFirst);
 
 const rows = [
@@ -456,11 +456,13 @@ const filteredRows = rows.filter(match => {
 });
 
 statsMatches = filteredRows;
-const visibleRows = showAllMatches ? filteredRows : filteredRows.slice(0, 3);
 
-    
-list.innerHTML = filteredRows.length
-  ? visibleRows.map(match => `
+const upcomingRows = filteredRows.filter(match =>
+  match.status !== "finished" && new Date(match.date).getTime() >= now.getTime()
+);
+const pastRows = filteredRows.filter(match => !upcomingRows.includes(match));
+const limitRows = items => showAllMatches ? items : items.slice(0, 3);
+const renderMatchRows = items => items.map(match => `
 
 <div class="match-row">
 
@@ -556,13 +558,34 @@ list.innerHTML = filteredRows.length
 
 </div>
 
-    `).join("")
-  : empty(rows.length ? "Aucun match ne correspond aux filtres sélectionnés." : "Le calendrier sera publié dès que les dates et adversaires seront confirmés.");
+    ``).join("");
+
+const sections = [];
+if (upcomingRows.length) {
+  sections.push(
+    '<section class="competition-match-group competition-match-upcoming">' +
+      '<div class="competition-match-group-heading"><span class="competition-match-group-indicator"></span><div><h3>MATCHS À VENIR</h3><p>' + upcomingRows.length + (upcomingRows.length > 1 ? ' rencontres programmées' : ' rencontre programmée') + '</p></div></div>' +
+      renderMatchRows(limitRows(upcomingRows)) +
+    '</section>'
+  );
+}
+if (pastRows.length) {
+  sections.push(
+    '<section class="competition-match-group competition-match-past">' +
+      '<div class="competition-match-group-heading"><span class="competition-match-group-indicator"></span><div><h3>ANCIENS MATCHS</h3><p>' + pastRows.length + (pastRows.length > 1 ? ' rencontres disputées' : ' rencontre disputée') + '</p></div></div>' +
+      renderMatchRows(limitRows(pastRows)) +
+    '</section>'
+  );
+}
+
+list.innerHTML = sections.length
+  ? sections.join("")
+  : empty("Aucun match ne correspond aux filtres sélectionnés.");
 
 const toggle = $("#matchListToggle");
 
 if (toggle) {
-toggle.style.display = filteredRows.length > 3 ? "" : "none";
+toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "none";
   toggle.textContent = showAllMatches
     ? "Réduire ↑"
     : "Voir tous les matchs ↓";
