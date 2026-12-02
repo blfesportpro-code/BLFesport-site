@@ -4026,15 +4026,3 @@ body.blf-profile-open{overflow:hidden}
 .competition-match-past .match-row{border-color:rgba(255,255,255,.07)}
 @media(max-width:600px){.competition-match-group{margin-bottom:26px}.competition-match-group-heading{margin-top:22px}}
 
-
-/* Roster — cartes joueurs enrichies */
-.player-roster-card{align-items:flex-start;min-height:88px;padding:13px}
-.player-roster-card .player-avatar{margin-top:3px}
-.player-roster-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.player-roster-info>strong{font-size:14px;line-height:1.2;color:#fff}
-.player-roster-nickname{margin:0!important;color:#a99bb4!important;font-size:9px!important;letter-spacing:.35px}
-.player-roster-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px}
-.player-roster-game,.player-roster-rank{display:inline-flex;align-items:center;min-height:21px;padding:3px 7px;border-radius:4px;font-size:8px;font-weight:800;letter-spacing:.45px;line-height:1.2}
-.player-roster-game{border:1px solid rgba(173,112,224,.25);background:rgba(143,73,190,.12);color:#d9b4f2}
-.player-roster-rank{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);color:#e7dfee}
-@media(max-width:600px){.player-roster-card{min-height:84px;padding:11px}.player-roster-info>strong{font-size:13px}}
