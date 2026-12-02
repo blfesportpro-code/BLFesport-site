@@ -4013,3 +4013,15 @@ body.blf-profile-open{overflow:hidden}
   .blf-profile-loader{animation:none}
   .blf-profile-overlay,.blf-profile-modal,.player-chip-clickable{transition:none}
 }
+
+
+/* Compétition — séparation des matchs à venir et des anciens matchs */
+.competition-match-group{margin:0 0 34px}
+.competition-match-group:last-child{margin-bottom:0}
+.competition-match-group-heading{display:flex;align-items:center;gap:13px;margin:28px 0 14px;padding:0 0 12px;border-bottom:1px solid rgba(190,135,222,.18)}
+.competition-match-group-indicator{width:4px;height:34px;flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,#c77aff,#71369a);box-shadow:0 0 14px rgba(183,105,237,.3)}
+.competition-match-past .competition-match-group-indicator{background:linear-gradient(180deg,#82748e,#514858);box-shadow:none}
+.competition-match-group-heading h3{margin:0;color:#f5eafa;font-size:16px;font-weight:900;letter-spacing:1.2px}
+.competition-match-group-heading p{margin:4px 0 0;color:#9e91a8;font-size:10px;letter-spacing:.3px}
+.competition-match-past .match-row{border-color:rgba(255,255,255,.07)}
+@media(max-width:600px){.competition-match-group{margin-bottom:26px}.competition-match-group-heading{margin-top:22px}}
