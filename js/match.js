@@ -458,107 +458,70 @@ const filteredRows = rows.filter(match => {
 statsMatches = filteredRows;
 
 const upcomingRows = filteredRows.filter(match =>
-  match.status !== "finished" && new Date(match.date).getTime() >= now.getTime()
+  match.status !== "finished" && Number.isFinite(new Date(match.date).getTime()) &&
+  new Date(match.date).getTime() >= now.getTime()
 );
-const pastRows = filteredRows.filter(match => !upcomingRows.includes(match));
+const pastRows = filteredRows.filter(match =>
+  match.status === "finished" ||
+  (Number.isFinite(new Date(match.date).getTime()) && new Date(match.date).getTime() < now.getTime())
+);
 const limitRows = items => showAllMatches ? items : items.slice(0, 3);
-const renderMatchRows = items => items.map(match => `
 
-<div class="match-row">
+const renderMatchRows = items => items.map(match => {
+  const scoreParts = String(match.result || "").split(/[-–:]/);
+  const scoreA = Number(scoreParts[0]);
+  const scoreB = Number(scoreParts[1]);
+  const resultClass = match.status === "finished"
+    ? (scoreA > scoreB ? "win" : scoreA < scoreB ? "loss" : "draw")
+    : "";
+  const statusLabel = match.status === "finished"
+    ? esc(match.result || "Résultat à renseigner")
+    : "À venir";
+  const rosterLabel = ["roster c", "roster academique"].includes(normalizeOpponentName(match.roster))
+    ? "ROSTER ACADEMIQUE"
+    : (match.roster || "Roster à confirmer");
 
-  <div class="match-date">
-   ${esc(match.roster === "Roster A" || match.roster === "Roster B" || match.roster === "Roster C"
-  ? formatDateTime(match.date)
-  : formatDate(match.date))}
-  </div>
-
-  <div class="match-teams">
-  <div class="match-team-logo">
-    <img src="assets/blflogoneww.png" alt="BLFesport">
-  </div>
-
-  <div class="match-team-name">
-    <strong>BLFesport</strong>
-    <span>VS</span>
-    <strong>${esc(match.opponent || "Adversaire à confirmer")}</strong>
-  </div>
-
-  <div class="match-opponent-logo">
-    <img
-      src="${esc(getOpponentLogo(match))}"
-      alt="Logo ${esc(match.opponent || "adversaire")}"
-      onerror="this.onerror=null;this.src='assets/nologo.png';"
-    >
-  </div>
-</div>
-
-  <div class="match-info match-extra">
-    <span>${esc(["roster c", "roster academique"].includes(normalizeOpponentName(match.roster)) ? "ROSTER ACADEMIQUE" : (match.roster || "Roster à confirmer"))}</span>
-    <span>${esc(match.competition || "Scrim")}</span>
-    <span>${esc(match.format || "Format à confirmer")}</span>
-  </div>
-
-  <span class="match-status ${
-    match.status === "finished"
-      ? (Number(String(match.result).split(/[-–:]/)[0]) > Number(String(match.result).split(/[-–:]/)[1])
-          ? "win"
-          : Number(String(match.result).split(/[-–:]/)[0]) < Number(String(match.result).split(/[-–:]/)[1])
-            ? "loss"
-            : "draw")
-      : ""
-  }">
-    ${match.status === "finished"
-      ? esc(match.result || "Résultat à renseigner")
-      : "À venir"}
-   </span>
-
-  <button
-    type="button"
-    class="match-details-toggle"
-    onclick="
-      const panel = this.nextElementSibling;
-      panel.hidden = !panel.hidden;
-      this.setAttribute('aria-expanded', String(!panel.hidden));
-      this.textContent = panel.hidden
-        ? 'EN SAVOIR PLUS'
-        : 'MASQUER LES DÉTAILS';
-    "
-  >
-    EN SAVOIR PLUS
-  </button>
-
-  <div class="match-details-content" hidden>
-    ${renderMatchDetails(match)}
-  </div>
-
-  ${
-    match.replayUrl && validUrl(match.replayUrl)
-      ? (() => {
-          const url = validUrl(match.replayUrl);
-          const videoId = url.match(
-            /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
-          )?.[1];
-
-          return videoId ? `
-            <a class="match-replay"
-               href="${esc(url)}"
-               target="_blank"
-               rel="noopener noreferrer">
-              <img
-                src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg"
-                alt="Rediffusion du match"
-                loading="lazy"
-              >
-              <span><span class="replay-play">▶</span> VOIR LA REDIFFUSION</span>
-            </a>
-          ` : "";
-        })()
-      : ""
+  let replay = "";
+  if (match.replayUrl && validUrl(match.replayUrl)) {
+    const replayUrl = validUrl(match.replayUrl);
+    const videoId = replayUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/)?.[1];
+    if (videoId) {
+      replay = '<a class="match-replay" href="' + esc(replayUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        '<img src="https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg" alt="Rediffusion du match" loading="lazy">' +
+        '<span><span class="replay-play">▶</span> VOIR LA REDIFFUSION</span></a>';
+    }
   }
 
-</div>
-
-    ``).join("");
+  return `
+    <div class="match-row">
+      <div class="match-date">${esc(["Roster A", "Roster B", "Roster C"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
+      <div class="match-teams">
+        <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
+        <div class="match-team-name">
+          <strong>BLFesport</strong><span>VS</span>
+          <strong>${esc(match.opponent || "Adversaire à confirmer")}</strong>
+        </div>
+        <div class="match-opponent-logo">
+          <img src="${esc(getOpponentLogo(match))}" alt="Logo ${esc(match.opponent || "adversaire")}" onerror="this.onerror=null;this.src='assets/nologo.png';">
+        </div>
+      </div>
+      <div class="match-info match-extra">
+        <span>${esc(rosterLabel)}</span>
+        <span>${esc(match.competition || "Scrim")}</span>
+        <span>${esc(match.format || "Format à confirmer")}</span>
+      </div>
+      <span class="match-status ${resultClass}">${statusLabel}</span>
+      <button type="button" class="match-details-toggle" onclick="
+        const panel = this.nextElementSibling;
+        panel.hidden = !panel.hidden;
+        this.setAttribute('aria-expanded', String(!panel.hidden));
+        this.textContent = panel.hidden ? 'EN SAVOIR PLUS' : 'MASQUER LES DÉTAILS';
+      ">EN SAVOIR PLUS</button>
+      <div class="match-details-content" hidden>${renderMatchDetails(match)}</div>
+      ${replay}
+    </div>
+  `;
+}).join("");
 
 const sections = [];
 if (upcomingRows.length) {
