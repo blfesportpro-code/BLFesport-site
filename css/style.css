@@ -4026,3 +4026,79 @@ body.blf-profile-open{overflow:hidden}
 .competition-match-past .match-row{border-color:rgba(255,255,255,.07)}
 @media(max-width:600px){.competition-match-group{margin-bottom:26px}.competition-match-group-heading{margin-top:22px}}
 
+
+
+/* BLFesport — finition visuelle des cartes roster (présentation uniquement) */
+.players-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.players-wrap h4{
+  margin-bottom:5px;
+  color:#c7afd8;
+  font-size:9px;
+  letter-spacing:1.7px;
+}
+.player-chip-clickable{
+  min-height:70px;
+  margin:0;
+  padding:12px 14px;
+  gap:13px;
+  border:1px solid rgba(183,125,218,.16);
+  border-left:3px solid rgba(164,91,211,.62);
+  border-radius:11px;
+  background:
+    radial-gradient(ellipse at 0% 50%,rgba(145,66,190,.13),transparent 58%),
+    linear-gradient(110deg,rgba(40,26,52,.94),rgba(21,16,28,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 15px rgba(0,0,0,.12);
+}
+.player-chip-clickable:after{
+  content:"›";
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  margin-left:auto;
+  border:1px solid rgba(190,137,225,.19);
+  border-radius:8px;
+  color:#c99be8;
+  font-size:22px;
+  line-height:1;
+  opacity:.9;
+}
+.player-chip-clickable:hover,
+.player-chip-clickable:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(195,126,244,.52);
+  border-left-color:#c17aef;
+  background:
+    radial-gradient(ellipse at 0% 50%,rgba(164,78,214,.22),transparent 62%),
+    linear-gradient(110deg,rgba(48,29,64,.98),rgba(24,17,33,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 9px 24px rgba(0,0,0,.24),0 0 18px rgba(161,75,210,.08);
+}
+.player-chip-clickable .player-avatar{
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid rgba(203,153,238,.56);
+  border-radius:12px;
+  background:linear-gradient(145deg,#432657,#21152d);
+  box-shadow:0 0 0 3px rgba(169,91,218,.09),0 5px 13px rgba(0,0,0,.22);
+}
+.player-chip-clickable strong{
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+.player-chip-clickable small{
+  margin-top:5px;
+  color:#b5a5c1;
+  font-size:9px;
+  letter-spacing:.45px;
+}
+@media(max-width:600px){
+  .player-chip-clickable{min-height:66px;padding:10px 11px}
+  .player-chip-clickable .player-avatar{width:40px;height:40px;flex-basis:40px}
+}
