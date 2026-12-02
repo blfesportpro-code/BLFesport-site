@@ -361,31 +361,21 @@ let discordEventsRequestInFlight = false;
 
               ${
                 players.length
-                  ? players.map(player => {
-                      const profile = player.profile || {};
-                      const preferredName = profile.preferredName || player.displayName || player.username;
-                      const gameNickname = profile.pseudo || player.username || "Pseudo en jeu à renseigner";
-                      const currentRank = profile.rank || "Rang à renseigner";
-                      return `
-                        <div class="player-chip player-chip-clickable player-roster-card" data-player-id="${esc(player.id || "")}" data-player-name="${esc(preferredName)}" role="button" tabindex="0" aria-label="Voir le profil de ${esc(preferredName)}">
-                          <div class="player-avatar">
-                            ${
-                              validUrl(player.avatar)
-                                ? `<img loading="lazy" src="${esc(validUrl(player.avatar))}" alt="Avatar de ${esc(preferredName)}">`
-                                : esc(initials(preferredName))
-                            }
-                          </div>
-                          <div class="player-roster-info">
-                            <strong>${esc(preferredName)}</strong>
-                            <small class="player-roster-nickname">EN JEU · ${esc(gameNickname)}</small>
-                            <div class="player-roster-meta">
-                              <span class="player-roster-game">ROCKET LEAGUE</span>
-                              <span class="player-roster-rank">${esc(currentRank)}</span>
-                            </div>
-                          </div>
+                  ? players.map(player => `
+                      <div class="player-chip player-chip-clickable" data-player-id="${esc(player.id || "")}" data-player-name="${esc(player.displayName || player.username)}" role="button" tabindex="0" aria-label="Voir le profil de ${esc(player.displayName || player.username)}">
+                        <div class="player-avatar">
+                          ${
+                            validUrl(player.avatar)
+                              ? `<img loading="lazy" src="${esc(validUrl(player.avatar))}" alt="Avatar de ${esc(player.displayName || player.username)}">`
+                              : esc(initials(player.displayName || player.username))
+                          }
                         </div>
-                      `;
-                    }).join("")
+                        <div>
+                          <strong>${esc(player.displayName || player.username)}</strong>
+                          <small>@${esc(player.username || "")}</small>
+                        </div>
+                      </div>
+                    `).join("")
                   : empty("Aucun joueur annoncé officiellement.")
               }
             </div>
