@@ -125,6 +125,14 @@ window.BLF_DATA = {
   tournaments: [],
   videos: [
   {
+    "title": "@nox the Come Back ! 🤫 #rocketleague #rl #rlcompetitivo #esports #rocketleagueclips #rlclips",
+    "type": "YouTube",
+    "date": "2026-12-01T15:18:24Z",
+    "url": "https://www.youtube.com/watch?v=So3KhrOaptU",
+    "youtubeId": "So3KhrOaptU",
+    "description": ""
+  },
+  {
     "title": "REDIFFUSION SCRIM BLFESPORT VS VOLTRIK ESPORT ! (Rocket League)",
     "type": "YouTube",
     "date": "2026-11-17T21:32:51Z",
@@ -139,14 +147,6 @@ window.BLF_DATA = {
     "url": "https://www.youtube.com/watch?v=8BbcXd8PteI",
     "youtubeId": "8BbcXd8PteI",
     "description": "Rediffusion du scrim BLFesport VS Shadow Esport du 15/11/2026 !\n\nTwitch : blfesport\nTikTok : blfesport"
-  },
-  {
-    "title": "First scrim Roster ACADEMIQUE ! @Bifyud_ | Twitch @THE👑🤴TUFFSIE🫡 @thelio #rocketleague #gaming",
-    "type": "YouTube",
-    "date": "2026-11-12T14:48:18Z",
-    "url": "https://www.youtube.com/watch?v=utDJWBRPbq8",
-    "youtubeId": "utDJWBRPbq8",
-    "description": ""
   }
 ],
   staff: [
