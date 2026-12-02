@@ -114,6 +114,8 @@ console.log("Résultats Discord chargés :", discordMatches.length);
     render();
   } catch (error) {
     console.error("Impossible de charger les résultats Discord :", error);
+    // Même si l'API Discord est indisponible, afficher les données locales/Airtable.
+    render();
   }
 }
 
