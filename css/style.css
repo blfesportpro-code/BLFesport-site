@@ -4717,8 +4717,9 @@ body.blf-profile-open{overflow:hidden}
   flex:0 0 38px;
 }
 .competition-match-past .match-team-logo img{
-  width:100%;
-  height:100%;
+  width:120%;
+  height:120%;
+  max-width:none;
   object-fit:contain;
-  padding:3px;
+  padding:0;
 }
