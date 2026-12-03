@@ -42,10 +42,37 @@
     const garland = document.createElement("div");
     garland.className = "christmas-garland";
     garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
-    garland.innerHTML = '<span>🎄</span><span>✦</span><span>🎁</span><span>❄</span><span>🔔</span><span>✦</span><span>🎄</span>';
+    garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
     const header = document.querySelector(".site-header");
     if (header) header.insertAdjacentElement("afterend", garland);
   }
+
+
+  // Compte à rebours jusqu'au 25 décembre à minuit (heure locale du visiteur).
+  function updateChristmasCountdown() {
+    const host = document.querySelector("#christmasCountdown");
+    if (!host) return;
+    const now = new Date();
+    const christmas = new Date(now.getFullYear(), 11, 25, 0, 0, 0, 0);
+    const remaining = christmas.getTime() - now.getTime();
+    if (remaining <= 0) {
+      host.textContent = "JOYEUX NOËL !";
+      host.setAttribute("aria-label", "Joyeux Noël");
+      return;
+    }
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = value => String(value).padStart(2, "0");
+    host.textContent = days > 0
+      ? `${days} J  ${pad(hours)} H  ${pad(minutes)} MIN  ${pad(seconds)} S`
+      : `${pad(hours)} H  ${pad(minutes)} MIN  ${pad(seconds)} S`;
+    host.setAttribute("aria-label", `Noël dans ${days} jours, ${hours} heures, ${minutes} minutes et ${seconds} secondes`);
+  }
+  updateChristmasCountdown();
+  window.setInterval(updateChristmasCountdown, 1000);
 
   document.addEventListener("click", event => {
     const toggle = event.target.closest("#christmasThemeToggle");
