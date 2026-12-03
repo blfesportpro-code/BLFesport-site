@@ -4681,6 +4681,10 @@ body.blf-profile-open{overflow:hidden}
   grid-row:auto;
   justify-self:start;
   align-self:center;
+  width:max-content;
+  max-width:none;
+  white-space:nowrap;
+  flex-shrink:0;
   margin:0;
 }
 .match-row.has-match-flame .match-flame-button{
@@ -4698,6 +4702,8 @@ body.blf-profile-open{overflow:hidden}
   .match-row.has-match-flame .match-details-toggle{
     grid-column:1;
     grid-row:auto;
+    width:max-content;
+    white-space:nowrap;
   }
   .match-row.has-match-flame .match-flame-button{
     grid-column:2;
