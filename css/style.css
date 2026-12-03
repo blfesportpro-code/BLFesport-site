@@ -4672,3 +4672,11 @@ body.blf-profile-open{overflow:hidden}
 @media(max-width:560px){
  #profileSendLink,#predictionSendMagicLink{width:100%;min-height:50px}
 }
+
+
+/* Flammes en bas à droite des cartes de résultats de l'accueil */
+#homeResultsSection .home-result-card{position:relative;padding-bottom:66px}
+#homeResultsSection .home-result-card .home-result-flame{position:absolute;right:18px;bottom:14px;min-width:58px;min-height:34px;margin:0;padding:5px 11px;border-radius:7px;background:rgba(255,105,35,.09);box-shadow:0 3px 12px rgba(0,0,0,.16)}
+#homeResultsSection .home-result-card .home-result-flame:hover{transform:translateY(-2px);background:rgba(255,105,35,.17)}
+#homeResultsSection .home-result-card .home-result-flame.is-active{background:rgba(255,105,35,.2);border-color:#ff8b45}
+@media(max-width:600px){#homeResultsSection .home-result-card{padding-bottom:60px}#homeResultsSection .home-result-card .home-result-flame{right:12px;bottom:12px}}
