@@ -179,6 +179,15 @@
       leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
     }
   });
+  const predictionMatchLabel = item => {
+    const knownMatch = [...currentMatches, ...(window.BLF_DATA?.matches || [])]
+      .find(match => String(match.id || "") === String(item.matchId || ""));
+    const opponent = cleanTeamName(
+      item.opponent || item.matchName || item.matchTitle ||
+      knownMatch?.opponent || knownMatch?.matchName || knownMatch?.title || ""
+    );
+    return opponent ? "BLFesport VS " + opponent : "Match BLFesport";
+  };
   const renderProfile = () => {
     const hasIdentity = Boolean(activeSession?.user);
     if (!profileDashboard || !hasIdentity) return;
@@ -200,7 +209,7 @@
     if (el("predictionProfileLosses")) el("predictionProfileLosses").textContent = losses;
     const history = el("predictionProfileHistory");
     if (history) history.innerHTML = myPredictions.length ? myPredictions.map(item =>
-      '<div class="prediction-history-row"><span><strong>' + esc(cleanTeamName(item.opponent) || item.matchId || "Match") +
+      '<div class="prediction-history-row"><span><strong>' + esc(predictionMatchLabel(item)) +
       '</strong><small>' + esc(item.date ? dateLabel(item.date) : "Date non renseignée") +
       '</small></span><span class="prediction-history-choice">' +
       (item.winner === "blf" ? "BLFesport" : esc(cleanTeamName(item.opponent) || "Adversaire")) +
