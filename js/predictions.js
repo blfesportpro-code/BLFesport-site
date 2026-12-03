@@ -259,6 +259,7 @@
       if (sessionResult.error) throw sessionResult.error;
       const session = sessionResult.data?.session || null;
       updateAuthUI(session);
+      if (window.location.hash === "#mon-profil" && session?.user) openProfile();
       const headers = session?.access_token
         ? { authorization:"Bearer " + session.access_token }
         : {};
