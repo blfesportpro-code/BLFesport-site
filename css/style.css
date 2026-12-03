@@ -4799,14 +4799,13 @@ html.christmas-theme .profile-stat strong,html.christmas-theme .profile-section-
 /* Décorations de Noël supplémentaires : guirlande et objets festifs */
 .christmas-garland{
   position:relative;z-index:5;display:flex;align-items:center;justify-content:center;
-  gap:clamp(18px,5vw,58px);min-height:42px;padding:5px 16px;
+  flex-wrap:wrap;gap:8px 14px;min-height:46px;padding:8px 16px;
   color:#f3d58f;background:linear-gradient(90deg,rgba(95,25,38,.96),rgba(17,54,39,.96),rgba(95,25,38,.96));
   border-bottom:1px solid rgba(226,190,117,.3);box-shadow:0 7px 22px rgba(0,0,0,.2);
-  font-size:19px;line-height:1;
+  line-height:1.2;text-align:center;
 }
-.christmas-garland span:nth-child(2n){font-size:12px;color:#e8c77e}
-.christmas-garland span:nth-child(3){font-size:22px;filter:drop-shadow(0 2px 5px #0007)}
-.christmas-garland span:nth-child(5){font-size:20px;color:#f1d38b}
+.christmas-countdown-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#e8c77e}
+.christmas-countdown{font-size:clamp(13px,2.4vw,17px);font-weight:900;letter-spacing:1px;color:#fff3d4;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #0008}
 html.christmas-theme .hero:after{
   content:"🎄  ✦  🎁";position:absolute;right:clamp(14px,4vw,48px);bottom:14px;
   font-size:clamp(20px,3vw,30px);letter-spacing:10px;opacity:.88;
