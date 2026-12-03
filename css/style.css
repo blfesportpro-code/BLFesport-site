@@ -4397,3 +4397,22 @@ body.blf-profile-open{overflow:hidden}
   font-size:10px;
   font-weight:900;
 }
+
+
+/* BLFesport — réactions flamme sur les résultats de compétition */
+.match-flame-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-width:64px;min-height:36px;margin:10px 0 2px;padding:6px 12px;
+  border:1px solid rgba(255,126,54,.28);border-radius:999px;
+  background:rgba(255,105,35,.07);color:#f4d0bd;
+  font:800 13px Inter,sans-serif;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.match-flame-button:hover{transform:translateY(-2px);background:rgba(255,105,35,.14);border-color:rgba(255,126,54,.65)}
+.match-flame-button.is-active{background:rgba(255,105,35,.18);border-color:#ff8b45;color:#fff}
+.match-flame-button:disabled{cursor:wait;opacity:.75}
+.match-flame-emoji{display:inline-block;font-size:17px;line-height:1}
+.match-flame-count{font-variant-numeric:tabular-nums}
+.match-flame-button.is-bursting .match-flame-emoji{animation:blfFlameBurst .34s ease}
+@keyframes blfFlameBurst{0%{transform:scale(1)}45%{transform:scale(1.65) rotate(-12deg)}75%{transform:scale(.88) rotate(8deg)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.match-flame-button,.match-flame-button.is-bursting .match-flame-emoji{animation:none;transition:none}}
