@@ -786,7 +786,7 @@ function renderStaff() {
 
 nav?.querySelectorAll("a").forEach(link => {
   const linkPage = new URL(link.href, window.location.href).pathname.split("/").pop() || "index.html";
-  const isCurrent = linkPage === currentPage;
+  const isCurrent = linkPage === currentPage && !link.classList.contains("nav-prediction-link");
 
   link.classList.toggle("active", isCurrent);
 
