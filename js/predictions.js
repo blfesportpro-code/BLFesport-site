@@ -136,6 +136,19 @@
   const loginFields = $("#predictionLoginFields");
   const identitySection = $("#predictionIdentitySection");
   const pseudoInput = $("#predictionPseudo");
+  $("#predictionSavePseudo")?.addEventListener("click", () => {
+    const pseudo = (pseudoInput?.value || "").trim();
+    if (pseudo.length < 2 || pseudo.length > 18) {
+      if (recoveryMessage) recoveryMessage.textContent = "Ton pseudo doit contenir entre 2 et 18 caractères.";
+      return;
+    }
+    try { localStorage.setItem("blfesport_prediction_pseudo", pseudo); } catch {}
+    if (identitySection) identitySection.hidden = true;
+    const label = $("#blfUserAvatarLabel");
+    if (label) label.textContent = pseudo.slice(0,2).toUpperCase();
+    if (recoveryMessage) recoveryMessage.textContent = "Pseudo enregistré !";
+    renderProfile();
+  });
   const updateAuthUI = session => {
     activeSession = session || null;
     const connected = Boolean(session?.user);
