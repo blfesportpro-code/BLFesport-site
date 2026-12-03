@@ -58,7 +58,7 @@ window.BLF_DATA = {
   ]
 },
     { id: "roster-c", name: "Roster ACADEMIQUE", subtitle: "Projet compétitif", game: "Rocket League", status: "Composition à renseigner", accent: "dark", description: "Ce roster sera présenté lorsque ses informations seront confirmées.", players: [] },
-    { id: "roster-d", name: "ROSTER ALKARAB", subtitle: "Équipe compétitive", game: "Rocket League", status: "Composition à renseigner", accent: "violet", description: "Le ROSTER ALKARAB de BLFesport sera présenté prochainement.", players: [] }
+    { id: "roster-d", name: "ROSTER DREAM", subtitle: "Équipe compétitive", game: "Rocket League", status: "Composition à renseigner", accent: "violet", description: "Le ROSTER DREAM de BLFesport sera présenté prochainement.", players: [] }
   ],
  matches: [
   {
