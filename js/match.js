@@ -181,20 +181,28 @@ async function loadDiscordMatches() {
       throw new Error("Erreur API : " + response.status);
     }
 
-    const matches = await response.json();
-    if (!Array.isArray(matches)) throw new Error("Réponse Discord invalide.");
+    const payload = await response.json();
+    const matches = Array.isArray(payload)
+      ? payload
+      : Array.isArray(payload?.matches)
+        ? payload.matches
+        : Array.isArray(payload?.results)
+          ? payload.results
+          : null;
+
+    if (!matches) throw new Error("Format de réponse des matchs invalide.");
     discordMatchesLoadError = false;
 
-    discordMatches = Array.isArray(matches)
-      ? matches.map(match => ({
-          ...match,
-          date: parseDiscordDate(match.date),
-          status: "finished",
-          type: "friendly",
-          competition: "Scrim",
-          format: `BO${match.games?.length || 0}`
-        }))
-      : [];
+    discordMatches = matches
+      .filter(match => match && typeof match === "object")
+      .map(match => ({
+        ...match,
+        date: parseDiscordDate(match.date),
+        status: "finished",
+        type: "friendly",
+        competition: match.competition || "Scrim",
+        format: match.format || `BO${Array.isArray(match.games) ? match.games.length : 0}`
+      }));
 
 console.log("Résultats Discord chargés :", discordMatches.length);
     
@@ -214,13 +222,16 @@ function parseDiscordDate(value) {
 
   if (!match) return value;
 
-  return new Date(
+  const parsed = new Date(
     Number(match[3]),
     Number(match[2]) - 1,
     Number(match[1]),
     Number(match[4]),
     Number(match[5])
-  ).toISOString();
+  );
+
+  // Une date incorrecte ne doit pas empêcher le chargement de tous les matchs.
+  return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
 }
 
 function sortMatchesNewestFirst(a, b) {
