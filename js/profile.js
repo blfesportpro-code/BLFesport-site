@@ -32,7 +32,7 @@
   }));
   sendButton?.addEventListener("click",async()=>{
     const email=(emailInput?.value||"").trim();
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){say("Entre une adresse e-mail valide.");return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("Entre une adresse e-mail valide.");return;}
     if(!client){say("Le service de connexion n'a pas pu être chargé.");return;}
     sendButton.disabled=true;
     try{
@@ -93,7 +93,7 @@
       $("#profileRank") && ($("#profileRank").textContent=rank?.rank?"#"+rank.rank:"—");
       if(!predictions.length){if(historyHost) historyHost.innerHTML='<p class="profile-muted">Aucun pronostic enregistré pour le moment.</p>';}
       else if(historyHost) historyHost.innerHTML=predictions.map(x=>{
-        const opponent=String(x.opponent||x.matchId||"Match").replace(/\\s*\\([^)]*\\)/g,"").trim();
+        const opponent=String(x.opponent||x.matchId||"Match").replace(/\s*\([^)]*\)/g,"").trim();
         const status=String(x.status||"En attente"), cls=status.toLowerCase()==="gagné"?"is-win":status.toLowerCase()==="perdu"?"is-loss":"";
         return '<div class="profile-history-row"><span><strong>'+esc(opponent)+'</strong><small>'+esc(dateLabel(x.date))+'</small></span><span class="profile-history-choice">'+(x.winner==="blf"?"BLFesport":esc(opponent))+'</span><b class="profile-history-result '+cls+'">'+esc(status)+' · '+(Number(x.points)||0)+' pt</b></div>';
       }).join("");
@@ -105,7 +105,7 @@
   $("#profileSavePseudo")?.addEventListener("click",async()=>{
     const pseudo=(pseudoInput?.value||"").trim();
     if(!currentSession?.user){saveSay("Connecte-toi pour enregistrer ton pseudo.");return;}
-    if(pseudo.length<2||pseudo.length>18||! /^[\\p{L}\\p{N}_ .-]+$/u.test(pseudo)){saveSay("Pseudo invalide : 2 à 18 caractères, lettres, chiffres, espace, point, tiret ou underscore.");return;}
+    if(pseudo.length<2||pseudo.length>18||! /^[\p{L}\p{N}_ .-]+$/u.test(pseudo)){saveSay("Pseudo invalide : 2 à 18 caractères, lettres, chiffres, espace, point, tiret ou underscore.");return;}
     const button=$("#profileSavePseudo"); button.disabled=true;
     try{
       const {data,error}=await client.from("profiles").insert({id:currentSession.user.id,pseudo}).select("id,pseudo,avatar_url").single();
