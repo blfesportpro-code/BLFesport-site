@@ -306,8 +306,11 @@ let discordEventsRequestInFlight = false;
     const host = $("#rosterGrid");
     if (!host) return;
 
-    const rosterNames = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE", "ROSTER ALKARAB"];
-    const rosterKeys = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE", "ROSTER ALKARAB"];
+    const rosterNames = ["ROSTER ALKARAB", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterKeys = ["ROSTER ALKARAB", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const getLocalRoster = name => localRosters.find(roster =>
+      String(roster.name || "").trim().toUpperCase() === name
+    ) || {};
     const localRosters = data.rosters || [];
 
     host.innerHTML = empty("Chargement des équipes BLFesport…");
@@ -329,7 +332,7 @@ let discordEventsRequestInFlight = false;
       }
 
       host.innerHTML = rosterNames.map((rosterName, index) => {
-        const roster = localRosters[index] || {};
+        const roster = getLocalRoster(rosterName);
 
         const players = result.players.filter(player =>
           player.roster === rosterKeys[index]
@@ -391,7 +394,9 @@ let discordEventsRequestInFlight = false;
       console.error("Synchronisation des rosters impossible :", error);
 
       host.innerHTML = localRosters.length
-        ? localRosters.map((roster, index) => {
+        ? rosterNames.map((rosterName, index) => {
+            const roster = getLocalRoster(rosterName);
+            if (!roster.name) return "";
             const players = roster.players || [];
 
             return `
@@ -403,7 +408,7 @@ let discordEventsRequestInFlight = false;
                   <span class="roster-game">${esc(roster.game || "Rocket League")}</span>
                 </div>
 
-                <h3>${esc(roster.name || rosterNames[index] || "Roster")}</h3>
+                <h3>${esc(roster.name || rosterName || "Roster")}</h3>
                 <div class="roster-subtitle">${esc(roster.subtitle || "Équipe BLFesport")}</div>
                 <p>${esc(roster.description || "Présentation à venir.")}</p>
 
