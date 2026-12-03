@@ -4675,13 +4675,12 @@ body.blf-profile-open{overflow:hidden}
 
 
 
-/* Réactions flamme dans Match : sous le score, alignées à droite */
+/* Réactions flamme dans Match : juste sous le bouton En savoir plus */
 .match-row.has-match-flame .match-flame-button{
-  grid-column:4;
-  grid-row:2;
+  grid-column:1 / -1;
   justify-self:end;
   align-self:start;
-  margin:-5px 0 2px;
+  margin:-2px 0 4px;
   min-width:62px;
   min-height:32px;
   padding:4px 10px;
@@ -4689,10 +4688,8 @@ body.blf-profile-open{overflow:hidden}
 }
 @media(max-width:760px){
   .match-row.has-match-flame .match-flame-button{
-    grid-column:2;
-    grid-row:4;
+    grid-column:1 / -1;
     justify-self:end;
-    align-self:start;
-    margin:-2px 0 2px;
+    margin:0 0 4px;
   }
 }
