@@ -306,8 +306,8 @@ let discordEventsRequestInFlight = false;
     const host = $("#rosterGrid");
     if (!host) return;
 
-    const rosterNames = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
-    const rosterKeys = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterNames = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE", "ROSTER ALKARAB"];
+    const rosterKeys = ["ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE", "ROSTER ALKARAB"];
     const localRosters = data.rosters || [];
 
     host.innerHTML = empty("Chargement des équipes BLFesport…");
