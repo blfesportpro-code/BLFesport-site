@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+<title id="title">Bannière de Noël BLFesport</title><desc id="desc">Un stade esport enneigé, illuminé en rouge et vert, entouré de sapins et de décorations de Noël.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080d20"/><stop offset=".58" stop-color="#20213a"/><stop offset="1" stop-color="#56313d"/></linearGradient>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#c5e7f2"/><stop offset="1" stop-color="#526d86"/></linearGradient>
+ <linearGradient id="field" x2="0" y2="1"><stop stop-color="#263b4b"/><stop offset="1" stop-color="#111e2c"/></linearGradient>
+ <linearGradient id="aurora"><stop stop-color="#1b9b70" stop-opacity="0"/><stop offset=".5" stop-color="#35d49a" stop-opacity=".42"/><stop offset="1" stop-color="#1b9b70" stop-opacity="0"/></linearGradient>
+ <linearGradient id="red"><stop stop-color="#5d1728"/><stop offset="1" stop-color="#d94b55"/></linearGradient>
+ <linearGradient id="green"><stop stop-color="#164a38"/><stop offset="1" stop-color="#48a56d"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+ <pattern id="snow" width="97" height="83" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="2.2" fill="#fff" opacity=".8"/><circle cx="62" cy="39" r="1.5" fill="#fff" opacity=".65"/><circle cx="35" cy="70" r="2.7" fill="#eaf7ff" opacity=".75"/></pattern>
+</defs>
+<rect width="1600" height="600" fill="url(#sky)"/>
+<path d="M430 180 Q690 -5 940 120 T1430 85" fill="none" stroke="url(#aurora)" stroke-width="115" opacity=".65" filter="url(#glow)"/>
+<path d="M0 360 160 185 275 330 410 205 545 355 690 210 840 350 1010 190 1160 350 1320 205 1600 375V600H0Z" fill="#111c31"/>
+<path d="M0 385 170 260 290 380 440 250 570 395 720 270 860 390 1020 245 1180 385 1350 260 1600 400V600H0Z" fill="#26364a"/>
+<g fill="#e8f6fb" opacity=".8"><path d="m160 185 35 48-36-17-25 34zM410 205l39 54-41-22-29 34zM690 210l42 61-43-23-30 34zM1010 190l45 60-47-23-31 34zM1320 205l43 57-43-22-30 35z"/></g>
+<!-- distant pine forest -->
+<g fill="#0b3029"><path d="M0 420l55-160 55 160zM35 450l68-195 68 195zM145 440l53-155 53 155zM1380 440l65-190 65 190zM1480 460l60-180 60 180zM1540 425l45-145 45 145z"/></g>
+<!-- stadium architecture -->
+<path d="M170 365 Q800 210 1430 365L1510 475Q800 335 90 475Z" fill="#0c1525" stroke="#71859a" stroke-opacity=".5" stroke-width="5"/>
+<path d="M205 370Q800 250 1395 370L1450 420Q800 315 150 420Z" fill="#263347" stroke="#9bb5c7" stroke-opacity=".25" stroke-width="3"/>
+<path d="M150 420Q800 315 1450 420" fill="none" stroke="#d64c58" stroke-width="5"/>
+<path d="M125 442Q800 340 1475 442" fill="none" stroke="#3b9b69" stroke-width="5"/>
+<g fill="#fff2d1"><circle cx="255" cy="355" r="5"/><circle cx="315" cy="340" r="5"/><circle cx="390" cy="326" r="5"/><circle cx="1210" cy="326" r="5"/><circle cx="1285" cy="340" r="5"/><circle cx="1345" cy="355" r="5"/></g>
+<g stroke="#dbeaf3" stroke-width="7" stroke-linecap="round"><path d="M285 300v-90m-24 0h48m-24 0-23 45m23-45 23 45"/><path d="M1315 300v-90m-24 0h48m-24 0-23 45m23-45 23 45"/></g>
+<g fill="#fff5ce" filter="url(#glow)" opacity=".8"><ellipse cx="285" cy="210" rx="45" ry="12"/><ellipse cx="1315" cy="210" rx="45" ry="12"/></g>
+<!-- playing field -->
+<path d="M90 445Q800 350 1510 445L1600 600H0Z" fill="url(#field)"/>
+<path d="M90 445Q800 350 1510 445" fill="none" stroke="#d5e8ef" stroke-opacity=".55" stroke-width="3"/>
+<path d="M800 410V600M420 450Q800 520 1180 450" fill="none" stroke="#d6e8ed" stroke-opacity=".25" stroke-width="3"/>
+<ellipse cx="800" cy="505" rx="145" ry="42" fill="none" stroke="#d6e8ed" stroke-opacity=".24" stroke-width="3"/>
+<path d="M705 402h190v65H705z" fill="#101b29" stroke="#d7e8ef" stroke-opacity=".6" stroke-width="5"/>
+<path d="M720 415h160v52H720z" fill="#132a35"/>
+<path d="M710 400h180" stroke="#e8c27a" stroke-width="5"/>
+<!-- festive trees left and right -->
+<g>
+ <path d="M70 480 155 190 240 480Z" fill="#0d4b37" stroke="#1b7450" stroke-width="5"/><path d="M88 410 155 250 222 410Z" fill="#176746"/><path d="M108 340 155 220 202 340Z" fill="#237b54"/>
+ <path d="M1360 480 1445 190 1530 480Z" fill="#0d4b37" stroke="#1b7450" stroke-width="5"/><path d="M1378 410 1445 250 1512 410Z" fill="#176746"/><path d="M1398 340 1445 220 1492 340Z" fill="#237b54"/>
+ <path d="M155 190 155 150M1445 190 1445 150" stroke="#e7c67f" stroke-width="7"/>
+ <g fill="#e5c47c"><circle cx="155" cy="150" r="12"/><circle cx="1445" cy="150" r="12"/></g>
+ <g fill="#e64e5b"><circle cx="126" cy="330" r="9"/><circle cx="184" cy="390" r="9"/><circle cx="1416" cy="330" r="9"/><circle cx="1474" cy="390" r="9"/></g>
+ <g fill="#f3d48b"><circle cx="155" cy="275" r="8"/><circle cx="1445" cy="275" r="8"/></g>
+ <g fill="#65c88b"><circle cx="110" cy="420" r="8"/><circle cx="200" cy="445" r="8"/><circle cx="1400" cy="420" r="8"/><circle cx="1490" cy="445" r="8"/></g>
+</g>
+<!-- presents and lanterns -->
+<g transform="translate(255 455)"><rect width="95" height="90" rx="7" fill="url(#red)"/><path d="M43 0h17v90H43z" fill="#e8c77d"/><path d="M0 34h95v15H0z" fill="#e8c77d"/><path d="M51 0q-35-42-42-5 10 23 42 5 35-42 43-5-10 23-43 5" fill="none" stroke="#f4d98d" stroke-width="9"/></g>
+<g transform="translate(1260 460)"><rect width="105" height="85" rx="7" fill="url(#green)"/><path d="M46 0h17v85H46z" fill="#e8c77d"/><path d="M0 32h105v15H0z" fill="#e8c77d"/><path d="M54 0q-35-42-42-5 10 23 42 5 35-42 43-5-10 23-43 5" fill="none" stroke="#f4d98d" stroke-width="9"/></g>
+<g transform="translate(375 505)"><rect x="0" y="0" width="42" height="68" rx="4" fill="#9d293d"/><path d="M18 0h8v68h-8z" fill="#f1d28c"/><path d="M0 22h42v8H0z" fill="#f1d28c"/></g>
+<g transform="translate(1180 500)"><rect x="0" y="0" width="52" height="73" rx="4" fill="#276e4b"/><path d="M22 0h9v73h-9z" fill="#f1d28c"/><path d="M0 24h52v9H0z" fill="#f1d28c"/></g>
+<!-- snow drifts -->
+<path d="M0 565Q170 520 320 560T650 560T980 560T1300 555T1600 560V600H0Z" fill="url(#ice)" opacity=".92"/>
+<rect width="1600" height="600" fill="url(#snow)" opacity=".65"/>
+<g fill="#fff" opacity=".9"><circle cx="410" cy="95" r="3"/><circle cx="650" cy="150" r="2"/><circle cx="980" cy="80" r="3"/><circle cx="1120" cy="165" r="2"/><circle cx="520" cy="275" r="3"/><circle cx="1080" cy="285" r="3"/></g>
+</svg>
