@@ -58,6 +58,17 @@
       if(!profile){
         let legacyPseudo="";
         try { legacyPseudo=localStorage.getItem("blfesport_prediction_pseudo")||""; } catch {}
+        // Si le navigateur ne possède plus l'ancien pseudo, tente de le récupérer
+        // depuis les pronostics historiques associés au compte.
+        if(!legacyPseudo){
+          try {
+            const legacyResponse=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
+            const legacyPayload=await legacyResponse.json();
+            if(legacyResponse.ok && Array.isArray(legacyPayload.myPredictions)){
+              legacyPseudo=String(legacyPayload.myPredictions.map(x=>x.pseudo||"").find(Boolean)||"").trim();
+            }
+          } catch {}
+        }
         if(legacyPseudo){
           const inserted=await client.from("profiles").insert({id:session.user.id,pseudo:legacyPseudo.trim()}).select("id,pseudo,avatar_url").single();
           if(inserted.error && inserted.error.code!=="23505") throw inserted.error;
