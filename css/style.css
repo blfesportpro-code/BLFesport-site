@@ -4469,3 +4469,47 @@ body.blf-profile-open{overflow:hidden}
 @media(max-width:560px){
   #profileUploadAvatar{width:100%;min-width:0}
 }
+
+
+/* BLFesport — CTA connexion / création de compte */
+#predictionGuestLogin{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-height:50px;
+  padding:13px 22px;
+  overflow:hidden;
+  border:1px solid rgba(218,174,255,.72);
+  border-radius:6px;
+  background:linear-gradient(110deg,#63218f 0%,#9639c9 48%,#7126a7 100%);
+  background-size:200% 100%;
+  color:#fff;
+  font:800 13px "Barlow Condensed",sans-serif;
+  letter-spacing:1.05px;
+  text-shadow:0 1px 5px rgba(0,0,0,.2);
+  box-shadow:0 6px 22px rgba(130,48,180,.28),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:background-position .25s ease,transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#predictionGuestLogin::before{
+  content:"✦";
+  display:grid;
+  place-items:center;
+  width:22px;
+  height:22px;
+  border:1px solid rgba(255,255,255,.38);
+  border-radius:50%;
+  font:700 12px Inter,sans-serif;
+}
+#predictionGuestLogin:hover{
+  background-position:100% 0;
+  border-color:#ead3ff;
+  transform:translateY(-2px);
+  box-shadow:0 9px 28px rgba(151,65,205,.4),0 0 0 3px rgba(172,94,224,.1);
+}
+#predictionGuestLogin:active{transform:translateY(0);box-shadow:0 3px 12px rgba(130,48,180,.28)}
+#predictionGuestLogin:focus-visible{outline:2px solid #e3c2ff;outline-offset:3px}
+@media(max-width:760px){
+  #predictionGuestLogin{width:100%;min-height:48px}
+}
