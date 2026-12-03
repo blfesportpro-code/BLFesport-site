@@ -340,7 +340,7 @@
       const response = await fetch(API,{
         method:"POST",
         headers:{"content-type":"application/json","authorization":"Bearer " + token},
-        body:JSON.stringify({matchId,pseudo,winner,participant:session.user.id})
+        body:JSON.stringify({matchId,pseudo,winner})
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Impossible d’enregistrer le vote.");
