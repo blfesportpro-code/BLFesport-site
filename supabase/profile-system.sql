@@ -11,11 +11,12 @@ alter table public.profiles enable row level security;
 
 -- Droits SQL nécessaires en plus des politiques RLS.
 grant usage on schema public to authenticated;
-grant select, insert, update on table public.profiles to authenticated;
+grant select on table public.profiles to anon, authenticated;
+grant insert, update on table public.profiles to authenticated;
 
 drop policy if exists "Profiles are readable by authenticated users" on public.profiles;
-create policy "Profiles are readable by authenticated users"
-on public.profiles for select to authenticated using (true);
+create policy "Profiles are readable by visitors"
+on public.profiles for select to anon, authenticated using (true);
 
 drop policy if exists "Users can create their own profile" on public.profiles;
 create policy "Users can create their own profile"
