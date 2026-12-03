@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b16">
+  <meta name="description" content="Ton espace personnel BLFesport : statistiques, pronostics et classement.">
+  <title>Mon profil | BLFesport</title>
+  <link rel="icon" type="image/png" href="assets/blflogoneww.png">
+  <link rel="stylesheet" href="css/style.css?v=20261203-profile-page1">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/profile.js?v=1"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BLFesport, accueil">
+      <img src="assets/blflogoneww.png" alt="Logo officiel BLFesport">
+      <span>BLF<span class="accent">esport</span><small>L'AVENTURE COMMENCE ICI</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-controls="mainNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="actualites.html">Actualités</a>
+      <a href="equipes.html">Équipes</a>
+      <a href="matchs.html">Compétitions</a>
+      <a href="medias.html">Médias</a>
+      <a href="staff.html">Staff</a>
+      <a href="supporters.html">Supporters</a>
+      <a href="boutique.html">Boutique</a>
+      <a class="nav-cta" href="https://discord.gg/Jg9G6TgAen" target="_blank" rel="noopener noreferrer">Rejoindre BLF <span>↗</span></a>
+    </nav>
+    <a class="blf-user-avatar blf-user-avatar-link" id="blfUserAvatarLink" href="profil.html" aria-label="Mon profil" hidden><span id="blfUserAvatarLinkLabel">BLF</span></a>
+  </header>
+
+  <main class="profile-page">
+    <div class="profile-shell">
+      <div class="profile-heading">
+        <span class="eyebrow">BLFESPORT · ESPACE PERSONNEL</span>
+        <h1>Mon <span>profil</span></h1>
+        <p>Retrouve tes pronostics, tes statistiques et ta place dans le classement de la communauté.</p>
+      </div>
+
+      <section class="profile-panel profile-auth" id="profileAuthPanel">
+        <span class="eyebrow">TON COMPTE BLFESPORT</span>
+        <h2>Connecte-toi à ton espace</h2>
+        <p class="profile-muted">Utilise ton adresse e-mail pour recevoir un lien sécurisé. Tu peux aussi créer ton compte ici.</p>
+        <div class="profile-auth-modes" role="group" aria-label="Choisir une action">
+          <button type="button" class="is-active" data-profile-mode="login" aria-pressed="true">SE CONNECTER</button>
+          <button type="button" data-profile-mode="signup" aria-pressed="false">CRÉER UN COMPTE</button>
+        </div>
+        <label class="profile-label" for="profileEmail">TON ADRESSE E-MAIL</label>
+        <input class="profile-input" id="profileEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
+        <div class="profile-actions">
+          <button class="button button-primary" type="button" id="profileSendLink">RECEVOIR MON LIEN</button>
+          <a class="button button-ghost" href="index.html#predictionCenter">RETOUR AUX PRONOSTICS</a>
+        </div>
+        <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Tu recevras un lien pour confirmer la connexion par e-mail.</p>
+      </section>
+
+      <section class="profile-panel profile-hidden" id="profileDashboard" aria-label="Mon profil et mes statistiques">
+        <div class="profile-user-top">
+          <div class="profile-user-avatar" id="profileAvatar">BLF</div>
+          <div class="profile-user-meta">
+            <span class="eyebrow">JOUEUR BLFESPORT</span>
+            <h2 id="profileDisplayName">Mon profil</h2>
+            <p id="profileEmailLabel"></p>
+          </div>
+        </div>
+
+        <div class="profile-section-title">Identité du joueur</div>
+        <p class="profile-muted">Choisis le pseudo qui sera affiché dans le classement des pronostics (2 à 18 caractères).</p>
+        <label class="profile-label" for="profilePseudo">PSEUDO</label>
+        <input class="profile-input" id="profilePseudo" type="text" minlength="2" maxlength="18" autocomplete="nickname" placeholder="Ex. Bifyud_">
+        <div class="profile-actions">
+          <button class="button button-primary" type="button" id="profileSavePseudo">ENREGISTRER MON PSEUDO</button>
+          <button class="button button-ghost" type="button" id="profileSignOut">SE DÉCONNECTER</button>
+        </div>
+        <p class="profile-message" id="profileSaveMessage" role="status" aria-live="polite"></p>
+
+        <div class="profile-divider"></div>
+        <div class="profile-section-title">Mes statistiques</div>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong id="profilePoints">0</strong><span>POINTS</span></div>
+          <div class="profile-stat"><strong id="profileCount">0</strong><span>PRONOSTICS</span></div>
+          <div class="profile-stat"><strong id="profileWins">0</strong><span>BONS RÉSULTATS</span></div>
+          <div class="profile-stat"><strong id="profileRate">0%</strong><span>RÉUSSITE</span></div>
+          <div class="profile-stat"><strong id="profileRank">—</strong><span>CLASSEMENT</span></div>
+        </div>
+
+        <div class="profile-history">
+          <div class="profile-section-title">Historique des pronostics</div>
+          <div class="profile-history-list" id="profileHistory"><p class="profile-muted">Chargement de ton historique…</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BLFesport. Tous droits réservés.</span>
+      <span>FAIT POUR LA COMPÉTITION <b>✦</b></span>
+    </div>
+  </footer>
+  <script defer src="js/main.js?v=20261201-discord-refresh1"></script>
+  <script defer src="js/assistant.js"></script>
+</body>
+</html>
