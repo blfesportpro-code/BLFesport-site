@@ -229,15 +229,16 @@
       myPredictions = Array.isArray(payload.myPredictions) ? payload.myPredictions : [];
 
       // Après migration, récupère le pseudo historique depuis les anciens pronostics.
-      const recoveredPseudo = myPredictions
+      const historicalPseudo = myPredictions
         .map(item => String(item.pseudo || "").trim())
         .find(Boolean);
+      let storedPseudo = "";
+      try { storedPseudo = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
+      const recoveredPseudo = storedPseudo || historicalPseudo;
       const pseudoInput = $("#predictionPseudo");
       if (pseudoInput && recoveredPseudo) {
         pseudoInput.value = recoveredPseudo;
-        try { localStorage.setItem("blfesport_prediction_pseudo", recoveredPseudo); } catch {}
-      } else if (pseudoInput && !pseudoInput.value) {
-        try { pseudoInput.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
+        if (!storedPseudo) { try { localStorage.setItem("blfesport_prediction_pseudo", recoveredPseudo); } catch {} }
       }
       updateAuthUI(session);
       renderMatches();
