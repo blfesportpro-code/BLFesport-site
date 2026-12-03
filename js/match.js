@@ -87,6 +87,7 @@
   let airtableMatches = [];
   let selectedMatchDetails = null;
 let showAllMatches = false;
+let lastDiscordEventsSignature = null;
 
 async function loadDiscordMatches() {
   try {
@@ -696,7 +697,7 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
       render();
     },
     setDiscordEvents(events) {
-      discordScheduledEvents = (Array.isArray(events) ? events : [])
+      const nextEvents = (Array.isArray(events) ? events : [])
         .map(event => ({
           id: "discord-event-" + String(event.id || event.guild_scheduled_event_id || event.name || ""),
           opponent: extractOpponentName(event.name || event.title || "Adversaire à confirmer"),
@@ -710,6 +711,17 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
           discordStatus: event.status
         }))
         .filter(event => event.date);
+
+      // La synchronisation Discord tourne régulièrement : ne reconstruire
+      // les matchs que si les informations réellement affichées ont changé.
+      const signature = JSON.stringify(nextEvents
+        .map(({ id, opponent, date, discordStatus }) => ({ id, opponent, date, discordStatus }))
+        .sort((a, b) => a.id.localeCompare(b.id)));
+
+      if (signature === lastDiscordEventsSignature) return;
+
+      lastDiscordEventsSignature = signature;
+      discordScheduledEvents = nextEvents;
       render();
     },
     setAirtableMatches(matches) {
