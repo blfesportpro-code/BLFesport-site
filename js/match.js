@@ -494,8 +494,12 @@ const renderMatchRows = items => items.map(match => {
     }
   }
 
+  const matchKey = String(match.id || [
+    match.date, match.roster, match.opponent, match.competition, match.result
+  ].join("|"));
+
   return `
-    <div class="match-row">
+    <div class="match-row" data-match-key="${esc(matchKey)}">
       <div class="match-date">${esc(["Roster A", "Roster B", "Roster C", "ROSTER ALKARAB"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
       <div class="match-teams">
         <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
@@ -543,9 +547,29 @@ if (pastRows.length) {
   );
 }
 
+// Mémorise les détails ouverts avant de reconstruire les cartes.
+const openedMatchKeys = new Set(
+  Array.from(list.querySelectorAll(".match-row")).filter(row => {
+    const panel = row.querySelector(".match-details-content");
+    return panel && !panel.hidden;
+  }).map(row => row.dataset.matchKey)
+);
+
 list.innerHTML = sections.length
   ? sections.join("")
   : empty("Aucun match ne correspond aux filtres sélectionnés.");
+
+// Restaure les détails ouverts après l'affichage de matchs supplémentaires.
+list.querySelectorAll(".match-row").forEach(row => {
+  if (!openedMatchKeys.has(row.dataset.matchKey)) return;
+  const panel = row.querySelector(".match-details-content");
+  const button = row.querySelector(".match-details-toggle");
+  if (panel && button) {
+    panel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.textContent = "MASQUER LES DÉTAILS";
+  }
+});
 
 const toggle = $("#matchListToggle");
 
