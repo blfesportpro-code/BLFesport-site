@@ -5032,8 +5032,9 @@ html.christmas-theme .site-footer .back-top{color:#e4c27e}
 html.christmas-theme .empty-state{border-color:rgba(207,181,125,.25);background:rgba(25,65,41,.16)}
 html.christmas-theme input,html.christmas-theme textarea,html.christmas-theme select{color:#f7f4eb;border-color:rgba(207,181,125,.3);background-color:#102017}
 html.christmas-theme input:focus,html.christmas-theme textarea:focus,html.christmas-theme select:focus{border-color:#d9b66f;outline-color:rgba(217,182,111,.25)}
-/* Flocons positionnés dans le document : ils suivent le défilement. */
-html.christmas-theme body:after{position:absolute;top:0;right:0;bottom:auto;left:0;height:100%;min-height:100vh;inset:0 0 auto;pointer-events:none;z-index:45;background-repeat:repeat;animation:christmasSnowfall 16s linear infinite}
+/* Couche de neige sur toute la hauteur du document : elle suit le défilement jusqu'au bas de page. */
+html.christmas-theme body{position:relative}
+html.christmas-theme body:after{position:absolute;inset:0;height:auto;min-height:100%;pointer-events:none;z-index:45;background-repeat:repeat;animation:christmasSnowfall 16s linear infinite}
 
 
 /* Guirlandes lumineuses autour du logo BLFesport — mode Noël uniquement */
