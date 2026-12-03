@@ -4372,3 +4372,28 @@ body.blf-profile-open{overflow:hidden}
 .profile-avatar-editor .button{margin-top:10px}
 #profileSavePseudo[hidden]{display:none}
 @media(max-width:560px){.profile-avatar-editor{grid-template-columns:1fr}.profile-avatar-editor .profile-user-avatar{width:76px;height:76px;flex-basis:76px}}
+
+
+/* BLF Predictions — photos de profil dans le classement */
+.prediction-leaderboard .prediction-rank-row{
+  grid-template-columns:28px 34px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+}
+.prediction-rank-avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid rgba(183,132,226,.65);
+  background:linear-gradient(135deg,#7b2fc0,#24112f);
+  display:block;
+}
+.prediction-rank-avatar-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+}
