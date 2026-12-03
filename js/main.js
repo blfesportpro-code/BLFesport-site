@@ -3,31 +3,53 @@
 (() => {
   "use strict";
 
-  // Thème de Noël : préférence conservée sur toutes les pages du site.
-  const CHRISTMAS_THEME_KEY = "blfesport_christmas_theme_v1";
+  // Thème de Noël : actif par défaut du 1er au 30 décembre 2026.
+  const CHRISTMAS_THEME_KEY = "blfesport_christmas_theme_v2";
+  const christmasNow = new Date();
+  const christmasStart = new Date(2026, 11, 1, 0, 0, 0, 0);
+  const christmasEnd = new Date(2026, 11, 31, 0, 0, 0, 0);
+  const christmasAvailable = christmasNow >= christmasStart && christmasNow < christmasEnd;
   const setChristmasTheme = enabled => {
-    document.documentElement.classList.toggle("christmas-theme", enabled);
-    document.documentElement.dataset.christmasTheme = enabled ? "on" : "off";
+    const active = christmasAvailable && enabled;
+    document.documentElement.classList.toggle("christmas-theme", active);
+    document.documentElement.dataset.christmasTheme = active ? "on" : "off";
     const toggle = document.querySelector("#christmasThemeToggle");
     if (toggle) {
-      toggle.setAttribute("aria-pressed", String(enabled));
+      toggle.setAttribute("aria-pressed", String(active));
+      toggle.disabled = !christmasAvailable;
       const state = toggle.querySelector("[data-theme-state]");
-      if (state) state.textContent = enabled ? "Activé" : "Désactivé";
-      toggle.classList.toggle("is-enabled", enabled);
+      if (state) state.textContent = christmasAvailable ? (active ? "Activé" : "Désactivé") : "Terminé";
+      toggle.classList.toggle("is-enabled", active);
+      if (!christmasAvailable) toggle.setAttribute("aria-label", "Le thème de Noël est terminé pour cette année");
     }
   };
 
-  let christmasThemeEnabled = false;
+  let christmasThemeEnabled = christmasAvailable;
   try {
-    christmasThemeEnabled = localStorage.getItem(CHRISTMAS_THEME_KEY) === "true";
+    const savedPreference = localStorage.getItem(CHRISTMAS_THEME_KEY);
+    if (christmasAvailable && savedPreference !== null) {
+      christmasThemeEnabled = savedPreference === "true";
+    } else if (!christmasAvailable) {
+      localStorage.removeItem(CHRISTMAS_THEME_KEY);
+    }
   } catch (error) {
     console.warn("Préférence du thème de Noël inaccessible :", error);
   }
   setChristmasTheme(christmasThemeEnabled);
 
+  // Décorations festives visibles sur toutes les pages pendant la période.
+  if (christmasAvailable && !document.querySelector(".christmas-garland")) {
+    const garland = document.createElement("div");
+    garland.className = "christmas-garland";
+    garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
+    garland.innerHTML = '<span>🎄</span><span>✦</span><span>🎁</span><span>❄</span><span>🔔</span><span>✦</span><span>🎄</span>';
+    const header = document.querySelector(".site-header");
+    if (header) header.insertAdjacentElement("afterend", garland);
+  }
+
   document.addEventListener("click", event => {
     const toggle = event.target.closest("#christmasThemeToggle");
-    if (!toggle) return;
+    if (!toggle || !christmasAvailable) return;
     christmasThemeEnabled = !christmasThemeEnabled;
     setChristmasTheme(christmasThemeEnabled);
     try {
