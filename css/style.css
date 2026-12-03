@@ -4243,3 +4243,50 @@ body.blf-profile-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   #newsGrid .news-card,#newsGrid .news-arrow{transition:none}
 }
+
+
+/* BLFesport — accès à l'espace pronostics depuis le menu */
+.main-nav .nav-prediction-link{
+  padding:10px 12px;
+  border:1px solid rgba(183,132,226,.34);
+  border-radius:3px;
+  color:#d7a2ff;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.main-nav .nav-prediction-link:hover{
+  color:#fff;
+  border-color:rgba(195,133,239,.75);
+  background:rgba(117,48,158,.14);
+}
+.prediction-account[hidden]{display:none}
+.prediction-auth-modes{
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+}
+.prediction-auth-modes button{
+  flex:1;
+  min-height:40px;
+  padding:9px 12px;
+  border:1px solid rgba(183,132,226,.28);
+  border-radius:4px;
+  background:rgba(255,255,255,.025);
+  color:#b9a9c5;
+  font:700 11px Inter,sans-serif;
+  cursor:pointer;
+}
+.prediction-auth-modes button.is-active{
+  border-color:#ad68df;
+  background:rgba(133,65,177,.2);
+  color:#f1ddff;
+}
+@media(max-width:1000px){
+  .main-nav{gap:12px}
+  .main-nav .nav-prediction-link{font-size:9px;padding:9px 8px}
+}
+@media(max-width:760px){
+  .site-header .main-nav .nav-prediction-link{font-size:12px;padding:13px 5px}
+  .prediction-auth-modes{flex-direction:column}
+}
