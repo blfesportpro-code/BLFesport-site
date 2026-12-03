@@ -52,46 +52,11 @@
   const profileDashboard = $("#predictionProfileDashboard");
   const accountSection = $(".prediction-account");
   const accountMenu = $("#predictionAccountMenu");
-  const guestCta = $("#predictionGuestCta");
-  const guestLogin = $("#predictionGuestLogin");
-  const userAvatar = $("#blfUserAvatar");
-  const profileOverlay = $("#blfProfileOverlay");
-  const profileClose = $("#blfProfileClose");
-  const profileContent = $("#blfProfilePageContent");
-  let activeSession = null;
-  let profileOpen = false;
   const openAccountMenu = ({ scroll = false } = {}) => {
     if (accountSection) accountSection.hidden = false;
     if (accountMenu) accountMenu.hidden = false;
     if (scroll) window.setTimeout(() => accountSection?.scrollIntoView({ behavior:"smooth", block:"start" }), 60);
   };
-  const openProfile = () => {
-    if (!activeSession?.user || !profileOverlay) return;
-    if (profileContent) {
-      [profileDashboard, identitySection, signOutButton].forEach(element => {
-        if (element && element.parentElement !== profileContent) profileContent.appendChild(element);
-      });
-    }
-    profileOpen = true;
-    profileOverlay.hidden = false;
-    if (profileDashboard) profileDashboard.hidden = false;
-    renderProfile();
-    document.body.classList.add("blf-profile-open");
-  };
-  const closeProfile = () => {
-    profileOpen = false;
-    if (profileOverlay) profileOverlay.hidden = true;
-    document.body.classList.remove("blf-profile-open");
-  };
-  userAvatar?.addEventListener("click", openProfile);
-  profileClose?.addEventListener("click", closeProfile);
-  profileOverlay?.addEventListener("click", event => {
-    if (event.target === profileOverlay) closeProfile();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && profileOpen) closeProfile();
-  });
-  guestLogin?.addEventListener("click", () => openAccountMenu({ scroll:true }));
   if (window.location.hash === "#mon-espace-pronostics") openAccountMenu({ scroll:true });
   document.querySelectorAll(".nav-prediction-link").forEach(link => {
     link.addEventListener("click", event => {
@@ -136,34 +101,10 @@
   const loginFields = $("#predictionLoginFields");
   const identitySection = $("#predictionIdentitySection");
   const pseudoInput = $("#predictionPseudo");
-  $("#predictionSavePseudo")?.addEventListener("click", () => {
-    const pseudo = (pseudoInput?.value || "").trim();
-    if (pseudo.length < 2 || pseudo.length > 18) {
-      if (recoveryMessage) recoveryMessage.textContent = "Ton pseudo doit contenir entre 2 et 18 caractères.";
-      return;
-    }
-    try { localStorage.setItem("blfesport_prediction_pseudo", pseudo); } catch {}
-    if (identitySection) identitySection.hidden = true;
-    const label = $("#blfUserAvatarLabel");
-    if (label) label.textContent = pseudo.slice(0,2).toUpperCase();
-    if (recoveryMessage) recoveryMessage.textContent = "Pseudo enregistré !";
-    renderProfile();
-  });
   const updateAuthUI = session => {
-    activeSession = session || null;
     const connected = Boolean(session?.user);
-    if (guestCta) guestCta.hidden = connected;
     if (accountSection && connected) accountSection.hidden = true;
     if (accountMenu && connected) accountMenu.hidden = true;
-    if (userAvatar) {
-      userAvatar.hidden = !connected;
-      const label = $("#blfUserAvatarLabel");
-      const pseudo = (pseudoInput?.value || "").trim();
-      const email = session?.user?.email || "";
-      if (label) label.textContent = (pseudo || email || "BLF").trim().slice(0,2).toUpperCase();
-      userAvatar.setAttribute("aria-label", pseudo ? "Ouvrir le profil de " + pseudo : "Ouvrir mon profil");
-    }
-    if (!connected && profileOpen) closeProfile();
     if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
     if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
@@ -272,7 +213,6 @@
       if (sessionResult.error) throw sessionResult.error;
       const session = sessionResult.data?.session || null;
       updateAuthUI(session);
-      if (window.location.hash === "#mon-profil" && session?.user) openProfile();
       const headers = session?.access_token
         ? { authorization:"Bearer " + session.access_token }
         : {};
