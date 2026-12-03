@@ -555,7 +555,9 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
     ? "Réduire ↑"
     : "Voir tous les matchs ↓";
 
-  toggle.onclick = () => {
+  toggle.onclick = event => {
+    event.preventDefault();
+    event.stopPropagation();
     showAllMatches = !showAllMatches;
     renderMatches();
   };
