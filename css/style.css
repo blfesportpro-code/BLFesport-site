@@ -4576,3 +4576,24 @@ body.blf-profile-open{overflow:hidden}
  #predictionCenter .prediction-team-choice strong{font-size:10px}
  #predictionCenter .prediction-leaderboard-toggle{width:100%}
 }
+
+
+/* BLFesport — palette violette des pronostics */
+#predictionCenter .prediction-rules>span{border-color:rgba(190,126,235,.2);background:rgba(54,25,76,.58);color:#d8c6e8}
+#predictionCenter .prediction-rules strong{background:rgba(174,100,220,.2);color:#edceff}
+#predictionCenter .prediction-main,#predictionCenter .prediction-side{border-color:rgba(184,125,225,.2);background:#1b1028}
+#predictionCenter .prediction-panel-heading small{color:#c18be7}
+#predictionCenter .prediction-match-card{border-color:rgba(184,125,225,.2);background:#251536}
+#predictionCenter .prediction-match-card:hover{border-color:rgba(205,151,244,.48)}
+#predictionCenter .prediction-match-meta{color:#c5b3d4}
+#predictionCenter .prediction-match-meta span:first-child{background:rgba(164,93,207,.17);color:#e2c4f7}
+#predictionCenter .prediction-team-choice{border-color:rgba(190,132,230,.3);background:#1b1028}
+#predictionCenter .prediction-team-choice.opponent{background:#1b1028;border-color:rgba(190,132,230,.3)}
+#predictionCenter .prediction-team-choice:hover:not(:disabled){border-color:#d4a0f4;background:#38204c}
+#predictionCenter .prediction-team-choice.is-selected{border-color:#d4a0f4;background:#42245a}
+#predictionCenter .prediction-team-choice small{color:#c6a5df}
+#predictionCenter .prediction-vote-results{background:rgba(12,5,20,.38)}
+#predictionCenter .prediction-vote-closed{border-color:rgba(190,132,230,.2);color:#c5b3d4}
+#predictionCenter .prediction-privacy,#predictionCenter .prediction-footnote{color:#b09cbe}
+#predictionCenter .prediction-leaderboard-toggle{border-color:rgba(190,132,230,.42);color:#f0e2fa}
+#predictionCenter .prediction-leaderboard-toggle:hover{background:rgba(153,83,194,.16)}
