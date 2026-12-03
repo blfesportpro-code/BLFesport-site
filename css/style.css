@@ -4881,3 +4881,57 @@ html.christmas-theme .hero h1:before{
   html.christmas-theme .section-heading h2:after,
   html.christmas-theme .hero h1:after{right:-15px;top:-9px;width:18px;height:17px}
 }
+
+
+/* Thème de Noël appliqué aussi au centre des pronostics */
+html.christmas-theme .predictions-section>.section-heading p,
+html.christmas-theme .predictions-section .prediction-match-meta,
+html.christmas-theme .predictions-section .prediction-privacy,
+html.christmas-theme .predictions-section .prediction-footnote{color:#d7c8b7}
+html.christmas-theme .predictions-section .prediction-rules>span{
+  border-color:rgba(211,174,111,.3);
+  background:linear-gradient(120deg,rgba(115,37,48,.42),rgba(27,82,52,.28));
+  color:#f0e2ce;
+}
+html.christmas-theme .predictions-section .prediction-rules strong{
+  background:rgba(191,55,66,.22);color:#f3c879;
+}
+html.christmas-theme .predictions-section .prediction-main,
+html.christmas-theme .predictions-section .prediction-side{
+  border-color:rgba(211,174,111,.32);
+  background:linear-gradient(145deg,rgba(64,31,34,.97),rgba(17,42,30,.98));
+  box-shadow:0 14px 35px rgba(0,0,0,.2);
+}
+html.christmas-theme .predictions-section .prediction-panel-heading small{color:#e2c17e}
+html.christmas-theme .predictions-section .prediction-match-card{
+  border-color:rgba(211,174,111,.24);
+  background:linear-gradient(120deg,rgba(105,37,43,.22),rgba(22,67,43,.18));
+}
+html.christmas-theme .predictions-section .prediction-match-card:hover{border-color:rgba(225,190,119,.7)}
+html.christmas-theme .predictions-section .prediction-match-meta span:first-child{
+  background:rgba(176,48,59,.22);color:#f0c77e;
+}
+html.christmas-theme .predictions-section .prediction-team-choice{
+  background:linear-gradient(145deg,rgba(132,43,51,.34),rgba(255,255,255,.025));
+  border-color:rgba(208,151,104,.48);
+}
+html.christmas-theme .predictions-section .prediction-team-choice.opponent{
+  background:linear-gradient(145deg,rgba(30,111,70,.3),rgba(255,255,255,.025));
+  border-color:rgba(113,174,128,.48);
+}
+html.christmas-theme .predictions-section .prediction-team-choice:hover:not(:disabled){
+  border-color:#e7c77f;background:linear-gradient(145deg,rgba(151,49,59,.48),rgba(28,92,55,.34));
+}
+html.christmas-theme .predictions-section .prediction-vote-results,
+html.christmas-theme .predictions-section .prediction-account-toggle{
+  border-color:rgba(211,174,111,.25);
+  background:rgba(35,65,46,.35);
+}
+html.christmas-theme .predictions-section .prediction-leaderboard-toggle{
+  border-color:rgba(211,174,111,.48);color:#f2d69a;
+}
+html.christmas-theme .predictions-section .prediction-leaderboard-toggle:hover{
+  background:rgba(35,111,68,.25);
+}
+html.christmas-theme .predictions-section .prediction-vote-closed{border-color:rgba(211,174,111,.35);color:#e7d2b5}
+html.christmas-theme .predictions-section .prediction-card-message{color:#eadbc7}
