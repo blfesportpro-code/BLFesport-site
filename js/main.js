@@ -323,8 +323,8 @@ let lastLiveEventSignature = null;
     const host = $("#rosterGrid");
     if (!host) return;
 
-    const rosterNames = ["ROSTER ALKARAB", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
-    const rosterKeys = ["ROSTER ALKARAB", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterNames = ["ROSTER DREAM", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterKeys = ["ROSTER DREAM", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
     const getLocalRoster = name => localRosters.find(roster =>
       String(roster.name || "").trim().toUpperCase() === name
     ) || {};
