@@ -615,8 +615,9 @@ const renderMatchRows = items => items.map(match => {
         <span>${esc(match.format || "Format à confirmer")}</span>
       </div>
       <span class="match-status ${resultClass}">${statusLabel}</span>
-      <button type="button" class="match-details-toggle" onclick="
-        const panel = this.nextElementSibling;
+      <button type="button" class="match-details-toggle" aria-expanded="false" onclick="
+        const panel = this.parentElement.querySelector('.match-details-content');
+        if (!panel) return;
         panel.hidden = !panel.hidden;
         this.setAttribute('aria-expanded', String(!panel.hidden));
         this.textContent = panel.hidden ? 'EN SAVOIR PLUS' : 'MASQUER LES DÉTAILS';
