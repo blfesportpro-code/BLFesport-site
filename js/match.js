@@ -693,8 +693,6 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
 }
       }
     }
-
-}
     
     const stats = $("#seasonStats");
 
