@@ -3,6 +3,40 @@
 (() => {
   "use strict";
 
+  // Thème de Noël : préférence conservée sur toutes les pages du site.
+  const CHRISTMAS_THEME_KEY = "blfesport_christmas_theme_v1";
+  const setChristmasTheme = enabled => {
+    document.documentElement.classList.toggle("christmas-theme", enabled);
+    document.documentElement.dataset.christmasTheme = enabled ? "on" : "off";
+    const toggle = document.querySelector("#christmasThemeToggle");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(enabled));
+      const state = toggle.querySelector("[data-theme-state]");
+      if (state) state.textContent = enabled ? "Activé" : "Désactivé";
+      toggle.classList.toggle("is-enabled", enabled);
+    }
+  };
+
+  let christmasThemeEnabled = false;
+  try {
+    christmasThemeEnabled = localStorage.getItem(CHRISTMAS_THEME_KEY) === "true";
+  } catch (error) {
+    console.warn("Préférence du thème de Noël inaccessible :", error);
+  }
+  setChristmasTheme(christmasThemeEnabled);
+
+  document.addEventListener("click", event => {
+    const toggle = event.target.closest("#christmasThemeToggle");
+    if (!toggle) return;
+    christmasThemeEnabled = !christmasThemeEnabled;
+    setChristmasTheme(christmasThemeEnabled);
+    try {
+      localStorage.setItem(CHRISTMAS_THEME_KEY, String(christmasThemeEnabled));
+    } catch (error) {
+      console.warn("Impossible d'enregistrer le thème de Noël :", error);
+    }
+  });
+
   const data = window.BLF_DATA || {};
   const $ = (selector, root = document) => root.querySelector(selector);
 
