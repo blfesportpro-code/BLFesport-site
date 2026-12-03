@@ -496,7 +496,7 @@ const renderMatchRows = items => items.map(match => {
 
   return `
     <div class="match-row">
-      <div class="match-date">${esc(["Roster A", "Roster B", "Roster C"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
+      <div class="match-date">${esc(["Roster A", "Roster B", "Roster C", "ROSTER ALKARAB"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
       <div class="match-teams">
         <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
         <div class="match-team-name">
