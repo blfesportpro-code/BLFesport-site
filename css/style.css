@@ -4245,8 +4245,9 @@ body.blf-profile-open{overflow:hidden}
 }
 
 
-/* BLFesport — accès à l'espace pronostics depuis le menu */
+/* BLFesport — l'espace personnel est accessible uniquement depuis le burger mobile */
 .main-nav .nav-prediction-link{
+  display:none;
   padding:10px 12px;
   border:1px solid rgba(183,132,226,.34);
   border-radius:3px;
@@ -4287,6 +4288,6 @@ body.blf-profile-open{overflow:hidden}
   .main-nav .nav-prediction-link{font-size:9px;padding:9px 8px}
 }
 @media(max-width:760px){
-  .site-header .main-nav .nav-prediction-link{font-size:12px;padding:13px 5px}
+  .site-header .main-nav .nav-prediction-link{display:block;font-size:12px;padding:13px 5px}
   .prediction-auth-modes{flex-direction:column}
 }
