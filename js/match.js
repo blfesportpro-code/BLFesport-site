@@ -749,9 +749,6 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
             .slice(0, 2)
             .map(part => part[0].toUpperCase())
             .join("");
-          const matchKey = String(match.id || [
-            match.date, match.roster, match.opponent, match.competition, match.result
-          ].join("|"));
 
           return `
             <article class="home-result-card">
@@ -779,17 +776,10 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
                 <span>${esc(match.roster || "BLFesport")}</span>
                 <span>${esc(formatDate(match.date))}</span>
               </div>
-              <button type="button" class="match-flame-button home-result-flame" data-flame-key="${esc(matchKey)}" aria-label="Envoyer une flamme à ce match" aria-pressed="false">
-                <span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">0</span>
-              </button>
             </article>
           `;
         }).join("")
       : empty("Aucun résultat disponible pour le moment.");
-    host.querySelectorAll(".home-result-flame").forEach(button => {
-      button.addEventListener("click", () => handleFlameClick(button));
-    });
-    updateFlameButtons();
   }
 
   function render() {
