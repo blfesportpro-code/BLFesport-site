@@ -597,7 +597,7 @@ const renderMatchRows = items => items.map(match => {
   ].join("|"));
 
   return `
-    <div class="match-row" data-match-key="${esc(matchKey)}">
+    <div class="match-row${match.status === "finished" && match.result ? " has-match-flame" : ""}" data-match-key="${esc(matchKey)}">
       <div class="match-date">${esc(["Roster A", "Roster B", "Roster C", "ROSTER DREAM"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
       <div class="match-teams">
         <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
