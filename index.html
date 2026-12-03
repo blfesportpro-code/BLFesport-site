@@ -91,6 +91,7 @@
       <a href="staff.html">Staff</a>
       <a href="supporters.html">Supporters</a>
       <a href="boutique.html">Boutique</a>
+            <a class="nav-prediction-link" href="index.html#mon-espace-pronostics">Mon espace pronostics</a>
       <a class="nav-cta" href="https://discord.gg/Jg9G6TgAen"
         target="_blank" rel="noopener noreferrer">
         <svg class="discord-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-4 0l-.5-1a17 17 0 0 0-4.2 1.3C3.7 9 3 12.7 3.3 16.4a17 17 0 0 0 5.2 2.6l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.3-.7-7.9-5-11.2ZM8.8 14.2c-.7 0-1.3-.7-1.3-1.6S8.1 11 8.8 11s1.3.7 1.3 1.6-.6 1.6-1.3 1.6Zm6.4 0c-.7 0-1.3-.7-1.3-1.6s.6-1.6 1.3-1.6 1.3.7 1.3 1.6-.6 1.6-1.3 1.6Z"/></svg>
@@ -214,11 +215,7 @@
           <div id="predictionMatches" class="prediction-matches">
             <div class="empty-state">Chargement des prochains matchs…</div>
           </div>
-          <div class="prediction-account">
-            <button type="button" class="prediction-account-toggle" id="predictionManageProfile" aria-expanded="false" aria-controls="predictionAccountMenu">
-              <span class="prediction-account-toggle-copy"><small>ESPACE PERSONNEL</small><strong>Mon espace pronostics</strong><em>Ton compte, tes points et ton historique au même endroit.</em></span>
-              <span class="prediction-account-chevron" aria-hidden="true"></span>
-            </button>
+          <div class="prediction-account" id="mon-espace-pronostics" hidden>
             <div class="prediction-account-menu" id="predictionAccountMenu" hidden>
               <section class="prediction-profile-recovery" aria-label="Gestion du profil">
                 <div class="recovery-heading">
@@ -232,7 +229,11 @@
                 <div class="recovery-restore-card">
                   <div id="predictionLoginFields">
                     <label for="predictionEmail">TON E-MAIL</label>
-                    <p>Reçois un lien sécurisé pour te connecter.</p>
+                    <div class="prediction-auth-modes" role="group" aria-label="Choisir une action">
+                      <button type="button" data-auth-mode="login" class="is-active" aria-pressed="true">Se connecter</button>
+                      <button type="button" data-auth-mode="signup" aria-pressed="false">Créer un compte</button>
+                    </div>
+                    <p id="predictionAuthHint">Entre l'e-mail associé à ton compte pour te connecter.</p>
                     <div class="recovery-code-line">
                       <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
                       <button type="button" class="button button-primary" id="predictionSendMagicLink">RECEVOIR MON LIEN</button>
