@@ -50,16 +50,47 @@
   let currentMatches = [];
   let myPredictions = [];
   let profileOpen = false;
-  const profileButton = $("#predictionViewProfile");
   const profileDashboard = $("#predictionProfileDashboard");
   const accountSection = $(".prediction-account");
   const accountMenu = $("#predictionAccountMenu");
+  const guestCta = $("#predictionGuestCta");
+  const guestLogin = $("#predictionGuestLogin");
+  const userAvatar = $("#blfUserAvatar");
+  const profileOverlay = $("#blfProfileOverlay");
+  const profileClose = $("#blfProfileClose");
+  const profileContent = $("#blfProfilePageContent");
   let activeSession = null;
+  let profileOpen = false;
   const openAccountMenu = ({ scroll = false } = {}) => {
     if (accountSection) accountSection.hidden = false;
     if (accountMenu) accountMenu.hidden = false;
     if (scroll) window.setTimeout(() => accountSection?.scrollIntoView({ behavior:"smooth", block:"start" }), 60);
   };
+  const openProfile = () => {
+    if (!activeSession?.user || !profileOverlay) return;
+    if (profileDashboard && profileContent && profileDashboard.parentElement !== profileContent) {
+      profileContent.appendChild(profileDashboard);
+    }
+    profileOpen = true;
+    profileOverlay.hidden = false;
+    if (profileDashboard) profileDashboard.hidden = false;
+    renderProfile();
+    document.body.classList.add("blf-profile-open");
+  };
+  const closeProfile = () => {
+    profileOpen = false;
+    if (profileOverlay) profileOverlay.hidden = true;
+    document.body.classList.remove("blf-profile-open");
+  };
+  userAvatar?.addEventListener("click", openProfile);
+  profileClose?.addEventListener("click", closeProfile);
+  profileOverlay?.addEventListener("click", event => {
+    if (event.target === profileOverlay) closeProfile();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && profileOpen) closeProfile();
+  });
+  guestLogin?.addEventListener("click", () => openAccountMenu({ scroll:true }));
   if (window.location.hash === "#mon-espace-pronostics") openAccountMenu({ scroll:true });
   document.querySelectorAll(".nav-prediction-link").forEach(link => {
     link.addEventListener("click", event => {
@@ -107,6 +138,16 @@
   const updateAuthUI = session => {
     activeSession = session || null;
     const connected = Boolean(session?.user);
+    if (guestCta) guestCta.hidden = connected;
+    if (userAvatar) {
+      userAvatar.hidden = !connected;
+      const label = $("#blfUserAvatarLabel");
+      const pseudo = (pseudoInput?.value || "").trim();
+      const email = session?.user?.email || "";
+      if (label) label.textContent = (pseudo || email || "BLF").trim().slice(0,2).toUpperCase();
+      userAvatar.setAttribute("aria-label", pseudo ? "Ouvrir le profil de " + pseudo : "Ouvrir mon profil");
+    }
+    if (!connected && profileOpen) closeProfile();
     if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
     if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
@@ -175,16 +216,9 @@
       leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
     }
   });
-  profileButton?.addEventListener("click", () => {
-    profileOpen = !profileOpen;
-    if (profileDashboard) profileDashboard.hidden = !profileOpen;
-    if (profileButton) profileButton.textContent = profileOpen ? "MASQUER MON PROFIL" : "VOIR MON PROFIL";
-    renderProfile();
-  });
   const renderProfile = () => {
     const hasIdentity = Boolean(activeSession?.user);
-    if (profileButton) profileButton.hidden = !hasIdentity;
-    if (!profileDashboard || !profileOpen) return;
+    if (!profileDashboard || !hasIdentity) return;
     const recoveredPseudo = myPredictions
       .map(item => String(item.pseudo || "").trim())
       .find(Boolean);
