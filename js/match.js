@@ -51,7 +51,23 @@
   const extractOpponentName = value => {
     const title = String(value || "").trim();
     const match = title.match(/\bBLFesport\s*VS\s*(.+)$/i);
-    return match ? match[1].trim() : title;
+    const opponent = match ? match[1].trim() : title;
+    return opponent.replace(/\s*\([^)]*\)/g, "").trim();
+  };
+
+  const extractEventInfo = value => {
+    const title = String(value || "");
+    const rosterMatch = title.match(/\bROSTER\s*(DREAM|ACADEMIQUE|A|B|C)\b/i);
+    const formatMatch = title.match(/\bBO(3|5|7)\b/i);
+    const rosterKey = rosterMatch?.[1]?.toUpperCase();
+    return {
+      roster: rosterKey
+        ? rosterKey === "ACADEMIQUE" || rosterKey === "C"
+          ? "ROSTER ACADEMIQUE"
+          : "ROSTER " + rosterKey
+        : "BLFesport",
+      format: formatMatch ? "BO" + formatMatch[1] : "Événement"
+    };
   };
   const normalizeOpponentName = value =>
     String(value || "")
@@ -702,9 +718,8 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
           id: "discord-event-" + String(event.id || event.guild_scheduled_event_id || event.name || ""),
           opponent: extractOpponentName(event.name || event.title || "Adversaire à confirmer"),
           date: event.scheduled_start_time || event.scheduledStartTime || event.date || "",
-          roster: "BLFesport",
+          ...extractEventInfo(event.name || event.title || ""),
           competition: "Événement Discord",
-          format: "Événement",
           status: "upcoming",
           result: "",
           isDiscordEvent: true,
