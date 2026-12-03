@@ -4995,3 +4995,42 @@ html.christmas-theme #predictionCenter .prediction-vote-closed{
   border-color:rgba(211,174,111,.35)!important;color:#e7d2b5!important;
 }
 html.christmas-theme #predictionCenter .prediction-card-message{color:#eadbc7!important}
+
+/* THÈME DE NOËL GLOBAL — ROUGE & VERT ; violet restauré hors activation */
+html.christmas-theme{
+ --bg:#0b1510;--panel:#14251b;--panel2:#1b3023;--purple:#c94b55;--purple2:#8d2635;--pink:#e1bd79;
+ --white:#f7f4eb;--muted:#b5b9aa;--line:rgba(207,181,125,.2);
+}
+html.christmas-theme body{
+ background:radial-gradient(ellipse at 82% 4%,rgba(139,35,48,.2),transparent 36%),radial-gradient(ellipse at 5% 45%,rgba(30,105,64,.18),transparent 34%),var(--bg);
+}
+html.christmas-theme body:before{
+ background:radial-gradient(ellipse at 82% 5%,rgba(164,38,52,.2),transparent 36%),radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.17),transparent 30%),radial-gradient(ellipse at 50% 100%,rgba(193,145,67,.08),transparent 45%);
+}
+html.christmas-theme .site-header{background:rgba(9,24,16,.91);border-bottom-color:rgba(207,181,125,.2)}
+html.christmas-theme .main-nav>a.active:not(.nav-cta),html.christmas-theme .main-nav>a:hover{color:#e5c27e}
+html.christmas-theme .hero h1 span{-webkit-text-stroke-color:#d96b70;text-shadow:0 0 34px rgba(173,44,55,.2)}
+html.christmas-theme .hero-grid{background-image:linear-gradient(rgba(222,194,139,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(222,194,139,.07) 1px,transparent 1px)}
+html.christmas-theme .hero-logo-frame:before{border-color:rgba(204,166,103,.55);box-shadow:0 0 45px rgba(155,38,49,.18),inset 0 0 35px rgba(35,120,70,.15)}
+html.christmas-theme .logo-glow{background:#a52d3b;opacity:.22}
+html.christmas-theme .hero-orbit{border-color:rgba(217,183,117,.25)}
+html.christmas-theme .floating-tag,html.christmas-theme .next-match,html.christmas-theme .news-card,html.christmas-theme .media-card,html.christmas-theme .supporter-card,html.christmas-theme .roster-card,html.christmas-theme .profile-panel,html.christmas-theme .profile-card,html.christmas-theme .community-panel,html.christmas-theme .match-card,html.christmas-theme .match-row,html.christmas-theme .competition-card,html.christmas-theme .shop-card,html.christmas-theme .staff-card{background-color:#14251b;border-color:rgba(204,166,103,.24)}
+html.christmas-theme .news-card,html.christmas-theme .media-card,html.christmas-theme .supporter-card,html.christmas-theme .roster-card,html.christmas-theme .next-match,html.christmas-theme .community-panel{background-image:linear-gradient(135deg,rgba(111,35,45,.28),rgba(22,76,47,.3) 68%,rgba(13,28,19,.96))}
+html.christmas-theme .news-card:hover,html.christmas-theme .roster-card:hover,html.christmas-theme .supporter-card:hover{border-color:rgba(224,190,120,.72);box-shadow:0 12px 35px rgba(24,105,60,.2)}
+html.christmas-theme .button-primary,html.christmas-theme .main-nav .nav-cta,html.christmas-theme .supporter-button{color:#fff9ed;background:linear-gradient(110deg,#8f2938 0%,#236342 100%);border-color:rgba(222,190,126,.38);box-shadow:0 8px 25px rgba(79,35,35,.25)}
+html.christmas-theme .button-primary:hover,html.christmas-theme .main-nav .nav-cta:hover,html.christmas-theme .supporter-button:hover{box-shadow:0 8px 30px rgba(39,125,72,.34)}
+html.christmas-theme .button-ghost{border-color:rgba(207,181,125,.4);color:#f2eadb}
+html.christmas-theme .button-ghost:hover{border-color:#d7b875}
+html.christmas-theme .ticker{background:linear-gradient(90deg,#35151c,#10291d,#35151c);border-color:rgba(207,181,125,.2)}
+html.christmas-theme .ticker-track b,html.christmas-theme .news-arrow,html.christmas-theme .tag-icon{color:#e3bd78}
+html.christmas-theme .section-heading h2 span,html.christmas-theme .community h2 span,html.christmas-theme .brand .accent{color:#df7778}
+html.christmas-theme .section-heading .eyebrow,html.christmas-theme .hero .eyebrow,html.christmas-theme .community .eyebrow{color:#dfbd7d}
+html.christmas-theme .live-dot,html.christmas-theme .status-square{background:#65bd7c;box-shadow:0 0 12px #65bd7c}
+html.christmas-theme .scroll-cue span{background:#bd4a55}
+html.christmas-theme .site-footer{background:linear-gradient(110deg,#0d1b13,#1b1115);border-top:1px solid rgba(207,181,125,.22)}
+html.christmas-theme .site-footer .back-top{color:#e4c27e}
+html.christmas-theme .empty-state{border-color:rgba(207,181,125,.25);background:rgba(25,65,41,.16)}
+html.christmas-theme input,html.christmas-theme textarea,html.christmas-theme select{color:#f7f4eb;border-color:rgba(207,181,125,.3);background-color:#102017}
+html.christmas-theme input:focus,html.christmas-theme textarea:focus,html.christmas-theme select:focus{border-color:#d9b66f;outline-color:rgba(217,182,111,.25)}
+/* Flocons positionnés dans le document : ils suivent le défilement. */
+html.christmas-theme body:after{position:absolute;top:0;right:0;bottom:auto;left:0;height:100%;min-height:100vh;inset:0 0 auto;pointer-events:none;z-index:45;background-repeat:repeat;animation:christmasSnowfall 16s linear infinite}
