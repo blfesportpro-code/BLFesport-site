@@ -49,7 +49,6 @@
   if (!matchesHost || !leaderboardHost) return;
   let currentMatches = [];
   let myPredictions = [];
-  let profileOpen = false;
   const profileDashboard = $("#predictionProfileDashboard");
   const accountSection = $(".prediction-account");
   const accountMenu = $("#predictionAccountMenu");
@@ -68,8 +67,10 @@
   };
   const openProfile = () => {
     if (!activeSession?.user || !profileOverlay) return;
-    if (profileDashboard && profileContent && profileDashboard.parentElement !== profileContent) {
-      profileContent.appendChild(profileDashboard);
+    if (profileContent) {
+      [profileDashboard, identitySection, signOutButton].forEach(element => {
+        if (element && element.parentElement !== profileContent) profileContent.appendChild(element);
+      });
     }
     profileOpen = true;
     profileOverlay.hidden = false;
@@ -139,6 +140,8 @@
     activeSession = session || null;
     const connected = Boolean(session?.user);
     if (guestCta) guestCta.hidden = connected;
+    if (accountSection && connected) accountSection.hidden = true;
+    if (accountMenu && connected) accountMenu.hidden = true;
     if (userAvatar) {
       userAvatar.hidden = !connected;
       const label = $("#blfUserAvatarLabel");
