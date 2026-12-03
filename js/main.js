@@ -197,6 +197,7 @@ const validUrl = value => {
 
 let discordEvents = [];
 let discordEventsRequestInFlight = false;
+let lastLiveEventSignature = null;
 
   function isEventCurrentlyActive(event) {
     const now = Date.now();
@@ -224,11 +225,27 @@ let discordEventsRequestInFlight = false;
     const currentEvent = discordEvents.find(isEventCurrentlyActive);
 
     if (!currentEvent) {
-      section.hidden = true;
-      host.innerHTML = "";
+      if (lastLiveEventSignature !== "none") {
+        section.hidden = true;
+        host.innerHTML = "";
+        lastLiveEventSignature = "none";
+      }
       return;
     }
 
+    const signature = JSON.stringify({
+      id: currentEvent.id || currentEvent.guild_scheduled_event_id || "",
+      name: currentEvent.name || "",
+      description: currentEvent.description || "",
+      start: currentEvent.scheduled_start_time || "",
+      end: currentEvent.scheduled_end_time || "",
+      status: currentEvent.status
+    });
+
+    // Ne touche pas au DOM si l'événement affiché n'a pas changé.
+    if (signature === lastLiveEventSignature) return;
+
+    lastLiveEventSignature = signature;
     section.hidden = false;
 
     const endText = currentEvent.scheduled_end_time
@@ -762,7 +779,6 @@ function renderStaff() {
     renderSocial();
 
     setInterval(() => window.BLF_MATCH?.updateCountdown(), 1000);
-    setInterval(renderLiveEvent, 1000);
 
     const toggle = $("#menuToggle");
     const nav = $("#mainNav");
