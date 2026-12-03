@@ -5063,31 +5063,3 @@ html.christmas-theme .hero-logo-frame{
   0%,100%{opacity:.72;filter:drop-shadow(0 0 3px rgba(255,221,125,.65))}
   50%{opacity:1;filter:drop-shadow(0 0 9px rgba(255,221,125,1))}
 }
-
-
-/* Neige qui tombe devant l'emblème — visible uniquement en mode Noël */
-html.christmas-theme .hero-logo-frame .logo-snow-overlay{
-  display:block;
-  position:absolute;
-  z-index:4;
-  width:87%;
-  height:87%;
-  inset:6.5%;
-  pointer-events:none;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1.2px,transparent 1.8px),
-    radial-gradient(circle,rgba(235,247,255,.85) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(255,255,255,.75) 0 1.6px,transparent 2.2px),
-    radial-gradient(circle,rgba(255,255,255,.65) 0 1px,transparent 1.6px);
-  background-size:53px 61px,79px 87px,113px 97px,137px 121px;
-  background-position:0 0,22px 14px,45px 32px,8px 55px;
-  animation:blfLogoSnowfall 8s linear infinite;
-  opacity:.78;
-}
-@keyframes blfLogoSnowfall{
-  from{background-position:0 -80px,22px -66px,45px -48px,8px -25px}
-  to{background-position:18px 180px,4px 194px,67px 212px,30px 235px}
-}
-@media(prefers-reduced-motion:reduce){
-  html.christmas-theme .hero-logo-frame .logo-snow-overlay{animation:none}
-}
