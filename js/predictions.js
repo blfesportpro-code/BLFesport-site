@@ -242,6 +242,7 @@
       } else if (pseudoInput && !pseudoInput.value) {
         try { pseudoInput.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
       }
+      updateAuthUI(session);
       renderMatches();
       renderProfile();
       renderLeaderboard(payload.leaderboard || []);
