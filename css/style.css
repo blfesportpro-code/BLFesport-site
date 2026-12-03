@@ -4597,3 +4597,34 @@ body.blf-profile-open{overflow:hidden}
 #predictionCenter .prediction-privacy,#predictionCenter .prediction-footnote{color:#b09cbe}
 #predictionCenter .prediction-leaderboard-toggle{border-color:rgba(190,132,230,.42);color:#f0e2fa}
 #predictionCenter .prediction-leaderboard-toggle:hover{background:rgba(153,83,194,.16)}
+
+
+/* BLFesport — résultats récents en carrousel horizontal */
+#homeResultsSection .home-results-grid{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:18px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:4px 2px 18px!important;
+  margin:0!important;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:2px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(174,105,222,.75) rgba(255,255,255,.07);
+}
+#homeResultsSection .home-results-grid::-webkit-scrollbar{height:6px}
+#homeResultsSection .home-results-grid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:8px}
+#homeResultsSection .home-results-grid::-webkit-scrollbar-thumb{background:rgba(174,105,222,.75);border-radius:8px}
+#homeResultsSection .home-result-card{
+  flex:0 0 clamp(300px,38vw,410px)!important;
+  width:clamp(300px,38vw,410px)!important;
+  min-width:0!important;
+  scroll-snap-align:start;
+  border-radius:8px!important;
+}
+@media(max-width:600px){
+ #homeResultsSection .home-results-grid{gap:12px!important;padding-bottom:14px!important}
+ #homeResultsSection .home-result-card{flex-basis:calc(100vw - 64px)!important;width:calc(100vw - 64px)!important}
+}
