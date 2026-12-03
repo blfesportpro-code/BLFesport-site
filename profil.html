@@ -9,8 +9,8 @@
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
   <link rel="stylesheet" href="css/style.css?v=20261203-profile-page1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="js/profile.js?v=2"></script>
-  <script defer src="js/profile-nav.js?v=2"></script>
+  <script defer src="js/profile.js?v=20261203-avatar-lock1"></script>
+  <script defer src="js/profile-nav.js?v=20261203-avatar-lock1"></script>
   <script defer src="js/data.js"></script>
 </head>
 <body>
@@ -74,9 +74,19 @@
         </div>
 
         <div class="profile-section-title">Identité du joueur</div>
-        <p class="profile-muted">Choisis le pseudo qui sera affiché dans le classement des pronostics (2 à 18 caractères).</p>
+        <p class="profile-muted">Ton pseudo est définitif après son premier enregistrement. Ta photo de profil reste modifiable.</p>
         <label class="profile-label" for="profilePseudo">PSEUDO</label>
         <input class="profile-input" id="profilePseudo" type="text" minlength="2" maxlength="18" autocomplete="nickname" placeholder="Ex. Bifyud_">
+        <p class="profile-message" id="profilePseudoStatus" role="status" aria-live="polite"></p>
+        <div class="profile-avatar-editor">
+          <div class="profile-user-avatar" id="profileAvatarPreview">BLF</div>
+          <div>
+            <label class="profile-label" for="profileAvatarFile">PHOTO DE PROFIL</label>
+            <input class="profile-input" id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="profile-muted">PNG, JPG ou WebP · 2 Mo maximum.</p>
+            <button class="button button-primary" type="button" id="profileUploadAvatar">ENREGISTRER LA PHOTO</button>
+          </div>
+        </div>
         <div class="profile-actions">
           <button class="button button-primary" type="button" id="profileSavePseudo">ENREGISTRER MON PSEUDO</button>
           <button class="button button-ghost" type="button" id="profileSignOut">SE DÉCONNECTER</button>
