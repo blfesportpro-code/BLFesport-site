@@ -4674,9 +4674,25 @@ body.blf-profile-open{overflow:hidden}
 }
 
 
-/* Flammes en bas à droite des cartes de résultats de l'accueil */
-#homeResultsSection .home-result-card{position:relative;padding-bottom:66px}
-#homeResultsSection .home-result-card .home-result-flame{position:absolute;right:18px;bottom:14px;min-width:58px;min-height:34px;margin:0;padding:5px 11px;border-radius:7px;background:rgba(255,105,35,.09);box-shadow:0 3px 12px rgba(0,0,0,.16)}
-#homeResultsSection .home-result-card .home-result-flame:hover{transform:translateY(-2px);background:rgba(255,105,35,.17)}
-#homeResultsSection .home-result-card .home-result-flame.is-active{background:rgba(255,105,35,.2);border-color:#ff8b45}
-@media(max-width:600px){#homeResultsSection .home-result-card{padding-bottom:60px}#homeResultsSection .home-result-card .home-result-flame{right:12px;bottom:12px}}
+
+/* Réactions flamme dans Match : sous le score, alignées à droite */
+.match-row.has-match-flame .match-flame-button{
+  grid-column:4;
+  grid-row:2;
+  justify-self:end;
+  align-self:start;
+  margin:-5px 0 2px;
+  min-width:62px;
+  min-height:32px;
+  padding:4px 10px;
+  border-radius:6px;
+}
+@media(max-width:760px){
+  .match-row.has-match-flame .match-flame-button{
+    grid-column:2;
+    grid-row:4;
+    justify-self:end;
+    align-self:start;
+    margin:-2px 0 2px;
+  }
+}
