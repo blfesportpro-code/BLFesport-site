@@ -4628,3 +4628,47 @@ body.blf-profile-open{overflow:hidden}
  #homeResultsSection .home-results-grid{gap:12px!important;padding-bottom:14px!important}
  #homeResultsSection .home-result-card{flex-basis:calc(100vw - 64px)!important;width:calc(100vw - 64px)!important}
 }
+
+
+/* Boutons d'envoi du lien e-mail — finition BLFesport */
+#profileSendLink,#predictionSendMagicLink{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-height:52px;
+  padding:14px 24px;
+  overflow:hidden;
+  border:1px solid rgba(224,183,255,.72);
+  border-radius:7px;
+  background:linear-gradient(115deg,#5b2185 0%,#8d3cbd 52%,#65258e 100%);
+  color:#fff;
+  font:800 13px "Barlow Condensed",sans-serif;
+  letter-spacing:1.15px;
+  text-shadow:0 1px 5px rgba(0,0,0,.24);
+  box-shadow:0 7px 22px rgba(132,57,177,.28),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease;
+}
+#profileSendLink::before,#predictionSendMagicLink::before{
+  content:"✉";
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:50%;
+  font:600 13px Inter,sans-serif;
+}
+#profileSendLink:hover,#predictionSendMagicLink:hover{
+  transform:translateY(-2px);
+  border-color:#f0d9ff;
+  filter:brightness(1.1);
+  box-shadow:0 10px 28px rgba(151,65,205,.4),0 0 0 3px rgba(172,94,224,.1);
+}
+#profileSendLink:active,#predictionSendMagicLink:active{transform:translateY(0);box-shadow:0 3px 12px rgba(130,48,180,.28)}
+#profileSendLink:focus-visible,#predictionSendMagicLink:focus-visible{outline:2px solid #e3c2ff;outline-offset:3px}
+#profileSendLink:disabled,#predictionSendMagicLink:disabled{opacity:.62;cursor:wait;transform:none;filter:none}
+@media(max-width:560px){
+ #profileSendLink,#predictionSendMagicLink{width:100%;min-height:50px}
+}
