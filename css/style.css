@@ -5103,3 +5103,65 @@ html.christmas-theme #newsGrid .news-arrow{
   border-color:rgba(207,181,125,.32) !important;
   color:#e4c27e !important;
 }
+
+
+/* CORRECTION NOËL — annonces et éléments de compétition sans violet résiduel */
+html.christmas-theme #newsGrid .news-card,
+html.christmas-theme #newsGrid .news-card:not(.news-card-important){
+  background-color:#14291d !important;
+  background-image:radial-gradient(ellipse at 100% 0%,rgba(151,42,52,.3),transparent 48%),linear-gradient(145deg,#23432f 0%,#112319 76%) !important;
+  border-color:rgba(207,181,125,.38) !important;
+}
+html.christmas-theme #newsGrid .news-card:before{
+  background:linear-gradient(90deg,#9d2937,#d8b66f,#286b49) !important;
+}
+html.christmas-theme #newsGrid .news-card:after{
+  background:linear-gradient(135deg,rgba(42,126,77,.55),rgba(143,41,56,.35)) !important;
+  opacity:.3 !important;
+}
+html.christmas-theme #newsGrid .news-card-important{
+  background-color:#193323 !important;
+  background-image:radial-gradient(ellipse at 100% 0%,rgba(157,43,53,.38),transparent 48%),linear-gradient(145deg,#5c232a 0%,#143e28 76%) !important;
+  border-color:rgba(218,184,113,.62) !important;
+}
+html.christmas-theme .match-details-toggle{
+  color:#f7e8ce !important;
+  background:linear-gradient(110deg,#842936 0%,#1d603d 100%) !important;
+  border:1px solid rgba(218,184,113,.58) !important;
+  box-shadow:0 5px 16px rgba(25,75,45,.22) !important;
+}
+html.christmas-theme .match-details-toggle:hover{
+  color:#fff !important;background:linear-gradient(110deg,#a83240 0%,#28794d 100%) !important;border-color:#e4c47f !important;
+}
+html.christmas-theme .match-details-panel{
+  background:linear-gradient(145deg,#3b2026 0%,#142b1e 100%) !important;
+  border-color:rgba(218,184,113,.38) !important;
+}
+html.christmas-theme .match-details-header{border-bottom-color:rgba(218,184,113,.25) !important}
+html.christmas-theme .match-details-header strong,
+html.christmas-theme .match-details-game strong{color:#f0d08c !important}
+html.christmas-theme .match-details-header span,
+html.christmas-theme .match-details-section h4{color:#c8d8c6 !important}
+html.christmas-theme .match-player-name,
+html.christmas-theme .match-details-game{
+  color:#f3eadc !important;
+  background:linear-gradient(135deg,rgba(117,39,48,.38),rgba(24,83,51,.42)) !important;
+  border-color:rgba(207,181,125,.3) !important;
+}
+html.christmas-theme .match-details-game span:last-child{color:#8ed2a0 !important}
+html.christmas-theme .match-replay{
+  color:#f7f0e5 !important;
+  background:linear-gradient(110deg,rgba(105,37,46,.92),rgba(20,68,42,.96)) !important;
+  border-color:rgba(218,184,113,.42) !important;
+}
+html.christmas-theme .match-replay:hover{
+  background:linear-gradient(110deg,#8c2938,#236642) !important;border-color:#e4c47f !important;
+}
+html.christmas-theme .replay-play{color:#f0c879 !important}
+html.christmas-theme .match-team-logo,
+html.christmas-theme .match-opponent-logo,
+html.christmas-theme .community-sigil{
+  background:linear-gradient(145deg,#6f2932 0%,#19452d 100%) !important;
+  border-color:rgba(218,184,113,.48) !important;
+  box-shadow:0 0 14px rgba(35,105,64,.18) !important;
+}
