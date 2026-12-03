@@ -5165,3 +5165,50 @@ html.christmas-theme .community-sigil{
   border-color:rgba(218,184,113,.48) !important;
   box-shadow:0 0 14px rgba(35,105,64,.18) !important;
 }
+
+
+/* MODE NOËL — cartes des derniers résultats sur l'accueil */
+html.christmas-theme #homeResultsSection .home-result-card{
+  background-color:#14291d !important;
+  background-image:radial-gradient(ellipse at 100% 0%,rgba(151,42,52,.28),transparent 48%),linear-gradient(145deg,#23432f 0%,#112319 78%) !important;
+  border:1px solid rgba(207,181,125,.42) !important;
+  box-shadow:0 12px 30px rgba(8,25,15,.24),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html.christmas-theme #homeResultsSection .home-result-score{
+  color:#f0d08c !important;
+  text-shadow:0 0 14px rgba(218,184,113,.18) !important;
+}
+html.christmas-theme #homeResultsSection .home-result-info{
+  color:#d5dfd1 !important;
+}
+html.christmas-theme #homeResultsSection .home-result-info > span{
+  background:linear-gradient(110deg,rgba(105,37,46,.48),rgba(20,68,42,.58)) !important;
+  border:1px solid rgba(207,181,125,.25) !important;
+  color:#f3eadc !important;
+}
+html.christmas-theme #homeResultsSection .home-result-status.win{
+  color:#9ce0ad !important;
+}
+html.christmas-theme #homeResultsSection .home-result-status.loss{
+  color:#ffb0aa !important;
+}
+html.christmas-theme #homeResultsSection .home-result-status.draw{
+  color:#f0d08c !important;
+}
+html.christmas-theme #homeResultsSection .home-result-team strong{
+  color:#f3eadc !important;
+}
+html.christmas-theme #homeResultsSection .home-result-team img,
+html.christmas-theme #homeResultsSection .home-result-monogram{
+  border-color:rgba(218,184,113,.48) !important;
+  background:linear-gradient(145deg,#6f2932 0%,#19452d 100%) !important;
+}
+html.christmas-theme #homeResultsSection .home-result-monogram{
+  color:#fff1d5 !important;
+}
+html.christmas-theme #homeResultsSection .home-results-grid::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.08) !important;
+}
+html.christmas-theme #homeResultsSection .home-results-grid::-webkit-scrollbar-thumb{
+  background:linear-gradient(90deg,#9d2937,#286b49) !important;
+}
