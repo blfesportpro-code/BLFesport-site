@@ -11,7 +11,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
-  const cleanTeamName = value => String(value || "").replace(/\\s*\\([^)]*\\)/g, "").trim();
+  const cleanTeamName = value => String(value || "").replace(/\s*\([^)]*\)/g, "").trim();
   const normalizeTeamName = value => cleanTeamName(value).normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
