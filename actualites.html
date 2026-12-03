@@ -69,8 +69,6 @@
     <a href="staff.html">Staff</a>
     <a href="supporters.html">Supporters</a>
     <a href="boutique.html">Boutique</a>
-
-    <a class="nav-prediction-link" href="index.html#mon-espace-pronostics">Espace pronostics</a>
     <a
       class="nav-cta"
       href="https://discord.gg/Jg9G6TgAen"
@@ -81,7 +79,8 @@
         Rejoindre BLF <span>↗</span>
     </a>
   </nav>
-</header>
+    <a class="blf-user-avatar blf-user-avatar-link" id="blfUserAvatarLink" href="index.html#mon-profil" aria-label="Ouvrir mon profil" hidden><span id="blfUserAvatarLinkLabel">BLF</span></a>
+  </header>
 
   <main>
     <section class="hero">
@@ -173,6 +172,8 @@
     </div>
   </footer>
   <script defer src="js/assistant.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/profile-nav.js?v=1"></script>
 </body>
 </html>
 
