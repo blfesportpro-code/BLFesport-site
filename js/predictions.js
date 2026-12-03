@@ -12,6 +12,20 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
   const cleanTeamName = value => String(value || "").replace(/\s*\([^)]*\)/g, "").trim();
+  const extractMatchInfo = value => {
+    const source = String(value || "");
+    const rosterMatch = source.match(/\bROSTER\s*(DREAM|ACADEMIQUE|A|B|C)\b/i);
+    const formatMatch = source.match(/\bBO(3|5|7)\b/i);
+    const key = rosterMatch?.[1]?.toUpperCase();
+    return {
+      roster: key
+        ? key === "ACADEMIQUE" || key === "C"
+          ? "ROSTER ACADEMIQUE"
+          : "ROSTER " + key
+        : "",
+      format: formatMatch ? "BO" + formatMatch[1] : ""
+    };
+  };
   const normalizeTeamName = value => cleanTeamName(value).normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
@@ -220,6 +234,9 @@
     matchesHost.innerHTML = currentMatches.map(match => {
       const previous = myPredictions.find(item => item.matchId === match.id);
       const opponentName = cleanTeamName(match.opponent);
+      const metadata = extractMatchInfo(match.opponent);
+      const rosterLabel = metadata.roster || match.roster || "BLFesport";
+      const formatLabel = metadata.format || match.format || "BO5";
       const voteCounts = match.votes || {};
       const blfVotes = Math.max(0,Number(voteCounts.blf) || 0);
       const opponentVotes = Math.max(0,Number(voteCounts.opponent) || 0);
@@ -249,7 +266,7 @@
           logoButton(opponentName,"opponent",teamLogo(opponentName),"opponent",opponentPercent) +
           '</div>';
       return '<article class="prediction-match-card">' +
-        '<div class="prediction-match-meta"><span>' + esc(match.roster || "BLFesport") + '</span><span>' + esc(match.format || "BO5") + '</span></div>' +
+        '<div class="prediction-match-meta"><span>' + esc(rosterLabel) + '</span><span>' + esc(formatLabel) + '</span></div>' +
         '<div class="prediction-match-bottom"><time>' + esc(dateLabel(match.date)) + '</time><span class="prediction-vote-status">' + (closed ? "FERMÉ" : "VOTE OUVERT") + '</span></div>' +
         buttons + resultLine +
         (selected ? '<p class="prediction-vote-confirmation">Ton choix actuel : <strong>' + (selected === "blf" ? "BLFesport" : esc(opponentName)) + '</strong>. Tu peux le modifier avant le début du match.</p>' : '') +
