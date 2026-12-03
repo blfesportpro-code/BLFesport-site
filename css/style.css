@@ -4794,3 +4794,35 @@ html.christmas-theme .ticker{background:#101b16;border-color:rgba(190,151,94,.2)
 html.christmas-theme .profile-stat strong,html.christmas-theme .profile-section-title{color:#e7c98f}
 @media(max-width:700px){.christmas-theme-card{align-items:stretch;flex-direction:column;padding:19px}.christmas-theme-toggle{width:100%}}
 @media(prefers-reduced-motion:reduce){html.christmas-theme body:after{animation:none}}
+
+
+/* Décorations de Noël supplémentaires : guirlande et objets festifs */
+.christmas-garland{
+  position:relative;z-index:5;display:flex;align-items:center;justify-content:center;
+  gap:clamp(18px,5vw,58px);min-height:42px;padding:5px 16px;
+  color:#f3d58f;background:linear-gradient(90deg,rgba(95,25,38,.96),rgba(17,54,39,.96),rgba(95,25,38,.96));
+  border-bottom:1px solid rgba(226,190,117,.3);box-shadow:0 7px 22px rgba(0,0,0,.2);
+  font-size:19px;line-height:1;
+}
+.christmas-garland span:nth-child(2n){font-size:12px;color:#e8c77e}
+.christmas-garland span:nth-child(3){font-size:22px;filter:drop-shadow(0 2px 5px #0007)}
+.christmas-garland span:nth-child(5){font-size:20px;color:#f1d38b}
+html.christmas-theme .hero:after{
+  content:"🎄  ✦  🎁";position:absolute;right:clamp(14px,4vw,48px);bottom:14px;
+  font-size:clamp(20px,3vw,30px);letter-spacing:10px;opacity:.88;
+  filter:drop-shadow(0 3px 8px #0008);pointer-events:none;
+}
+html.christmas-theme .section-heading:after{
+  content:"✦  ❄  ✦";display:block;margin-top:8px;color:#d9bd7d;
+  font-size:12px;letter-spacing:8px;opacity:.75;
+}
+html.christmas-theme .site-footer:before{
+  content:"🎁  🎄  🔔  ❄  🎄  🎁";display:block;padding:18px 10px 4px;
+  color:#e7c98f;text-align:center;font-size:22px;letter-spacing:clamp(5px,2vw,15px);
+}
+@media(max-width:560px){
+ .christmas-garland{gap:clamp(10px,4vw,20px);min-height:36px;font-size:16px}
+ .christmas-garland span:nth-child(2n){font-size:10px}
+ html.christmas-theme .hero:after{right:12px;bottom:8px;letter-spacing:5px}
+}
+.christmas-theme-toggle:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.45)}
