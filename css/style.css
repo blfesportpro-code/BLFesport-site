@@ -4416,3 +4416,12 @@ body.blf-profile-open{overflow:hidden}
 .match-flame-button.is-bursting .match-flame-emoji{animation:blfFlameBurst .34s ease}
 @keyframes blfFlameBurst{0%{transform:scale(1)}45%{transform:scale(1.65) rotate(-12deg)}75%{transform:scale(.88) rotate(8deg)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.match-flame-button,.match-flame-button.is-bursting .match-flame-emoji{animation:none;transition:none}}
+
+
+/* Stabilité au rechargement : aucun contenu ne doit être masqué en attente
+   d'une animation JavaScript ou d'un observateur de défilement. */
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
