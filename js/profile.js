@@ -1,178 +1,155 @@
-/* BLFesport — page profil et statistiques personnelles */
+/* BLFesport — profil, pseudo verrouillé et photo de profil */
 (() => {
   "use strict";
   const API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
-  const $ = selector => document.querySelector(selector);
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-  const clean = value => String(value || "").replace(/\s*\([^)]*\)/g, "").trim();
-  const client = window.supabase?.createClient
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
-  const authPanel = $("#profileAuthPanel");
-  const dashboard = $("#profileDashboard");
-  const authMessage = $("#profileAuthMessage");
-  const emailInput = $("#profileEmail");
-  const sendButton = $("#profileSendLink");
-  const pseudoInput = $("#profilePseudo");
-  const saveMessage = $("#profileSaveMessage");
-  let authMode = "login";
-  let currentSession = null;
+  const AVATAR_BUCKET = "profile-avatars";
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  const authPanel=$("#profileAuthPanel"), dashboard=$("#profileDashboard"), authMessage=$("#profileAuthMessage");
+  const emailInput=$("#profileEmail"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
+  const saveMessage=$("#profileSaveMessage"), pseudoStatus=$("#profilePseudoStatus");
+  let authMode="login", currentSession=null, currentProfile=null;
 
-  const say = message => { if (authMessage) authMessage.textContent = message; };
-  const dateLabel = value => {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "Date non renseignée" :
-      new Intl.DateTimeFormat("fr-FR", {day:"2-digit",month:"short",year:"numeric"}).format(date);
-  };
-  document.querySelectorAll("[data-profile-mode]").forEach(button => {
-    button.addEventListener("click", () => {
-      authMode = button.dataset.profileMode === "signup" ? "signup" : "login";
-      document.querySelectorAll("[data-profile-mode]").forEach(item => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      say(authMode === "signup"
-        ? "Entre ton e-mail pour recevoir le lien de création de compte."
-        : "Entre l'adresse e-mail associée à ton compte.");
+  const say = m => { if(authMessage) authMessage.textContent=m; };
+  const saveSay = m => { if(saveMessage) saveMessage.textContent=m; };
+  const dateLabel = v => { const d=new Date(v); return Number.isNaN(d.getTime()) ? "Date non renseignée" : new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"short",year:"numeric"}).format(d); };
+  const setAvatar = url => {
+    ["#profileAvatar","#profileAvatarPreview"].forEach(sel=>{
+      const el=$(sel); if(!el) return;
+      el.textContent="";
+      el.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
+      el.classList.toggle("has-photo",Boolean(url));
+      if(!url) el.textContent=(currentProfile?.pseudo || "BLF").slice(0,2).toUpperCase();
     });
+  };
+  document.querySelectorAll("[data-profile-mode]").forEach(b=>b.addEventListener("click",()=>{
+    authMode=b.dataset.profileMode==="signup"?"signup":"login";
+    document.querySelectorAll("[data-profile-mode]").forEach(x=>{const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on));});
+    say(authMode==="signup"?"Entre ton e-mail pour recevoir le lien de création de compte.":"Entre l'adresse e-mail associée à ton compte.");
+  }));
+  sendButton?.addEventListener("click",async()=>{
+    const email=(emailInput?.value||"").trim();
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){say("Entre une adresse e-mail valide.");return;}
+    if(!client){say("Le service de connexion n'a pas pu être chargé.");return;}
+    sendButton.disabled=true;
+    try{
+      const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:authMode==="signup",emailRedirectTo:location.origin+location.pathname}});
+      if(error) throw error;
+      say("Lien envoyé. Consulte ta boîte mail et ouvre-le sur ce site.");
+    }catch(e){say(e.message||"Impossible d'envoyer le lien.");}
+    finally{sendButton.disabled=false;}
   });
 
-  sendButton?.addEventListener("click", async () => {
-    const email = (emailInput?.value || "").trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      say("Entre une adresse e-mail valide.");
-      return;
-    }
-    if (!client) {
-      say("Le service de connexion n'a pas pu être chargé. Actualise la page.");
-      return;
-    }
-    sendButton.disabled = true;
-    try {
-      const { error } = await client.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: authMode === "signup",
-          emailRedirectTo: window.location.origin + window.location.pathname
+  async function loadProfile(session){
+    currentSession=session||null;
+    const connected=Boolean(session?.user);
+    authPanel?.classList.toggle("profile-hidden",connected);
+    dashboard?.classList.toggle("profile-hidden",!connected);
+    if(!connected) return;
+    $("#profileEmailLabel") && ($("#profileEmailLabel").textContent=session.user.email||"");
+    const historyHost=$("#profileHistory");
+    if(historyHost) historyHost.innerHTML='<p class="profile-muted">Chargement de ton historique…</p>';
+    try{
+      const response=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
+      const payload=await response.json();
+      if(!response.ok) throw new Error(payload.error||"Impossible de charger tes statistiques.");
+      const predictions=Array.isArray(payload.myPredictions)?payload.myPredictions:[];
+      let {data:profile,error}=await client.from("profiles").select("id,pseudo,avatar_url").eq("id",session.user.id).maybeSingle();
+      if(error) throw error;
+      if(!profile){
+        const legacyPseudo=predictions.map(x=>String(x.pseudo||"").trim()).find(Boolean)||"";
+        if(legacyPseudo){
+          const inserted=await client.from("profiles").insert({id:session.user.id,pseudo:legacyPseudo}).select("id,pseudo,avatar_url").single();
+          if(inserted.error && inserted.error.code!=="23505") throw inserted.error;
+          if(inserted.data) profile=inserted.data;
+          else {
+            const retry=await client.from("profiles").select("id,pseudo,avatar_url").eq("id",session.user.id).single();
+            if(retry.error) throw retry.error;
+            profile=retry.data;
+          }
         }
-      });
-      if (error) throw error;
-      say(authMode === "signup"
-        ? "Lien de confirmation envoyé. Ouvre-le depuis ta boîte mail pour activer ton compte."
-        : "Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
-    } catch (error) {
-      say(error.message || "Impossible d'envoyer le lien de connexion.");
-    } finally {
-      sendButton.disabled = false;
-    }
-  });
-
-  $("#profileSavePseudo")?.addEventListener("click", () => {
-    const pseudo = (pseudoInput?.value || "").trim();
-    if (pseudo.length < 2 || pseudo.length > 18) {
-      if (saveMessage) saveMessage.textContent = "Ton pseudo doit contenir entre 2 et 18 caractères.";
-      return;
-    }
-    try { localStorage.setItem("blfesport_prediction_pseudo", pseudo); } catch {}
-    if ($("#profileDisplayName")) $("#profileDisplayName").textContent = pseudo;
-    if ($("#profileAvatar")) $("#profileAvatar").textContent = pseudo.slice(0,2).toUpperCase();
-    if (saveMessage) saveMessage.textContent = "Pseudo enregistré. Il sera utilisé pour tes prochains pronostics.";
-    loadProfile(currentSession);
-  });
-
-  $("#profileSignOut")?.addEventListener("click", async () => {
-    if (!client) return;
-    const { error } = await client.auth.signOut();
-    if (error) {
-      if (saveMessage) saveMessage.textContent = error.message;
-    } else {
-      currentSession = null;
-      if (dashboard) dashboard.classList.add("profile-hidden");
-      if (authPanel) authPanel.classList.remove("profile-hidden");
-      say("Tu es déconnecté. Les pronostics publics restent accessibles.");
-    }
-  });
-
-  function renderHistory(items) {
-    const host = $("#profileHistory");
-    if (!host) return;
-    if (!items.length) {
-      host.innerHTML = '<p class="profile-muted">Aucun pronostic enregistré pour le moment.</p>';
-      return;
-    }
-    host.innerHTML = items.map(item => {
-      const opponent = clean(item.opponent) || item.matchId || "Match";
-      const choice = item.winner === "blf" ? "BLFesport" : (clean(item.opponent) || "Adversaire");
-      const status = String(item.status || "En attente");
-      const resultClass = status.toLowerCase() === "gagné" ? "is-win" :
-        status.toLowerCase() === "perdu" ? "is-loss" : "";
-      return '<div class="profile-history-row"><span><strong>' + esc(opponent) +
-        '</strong><small>' + esc(dateLabel(item.date)) + '</small></span><span class="profile-history-choice">' +
-        esc(choice) + '</span><b class="profile-history-result ' + resultClass + '">' +
-        esc(status) + ' · ' + (Number(item.points) || 0) + ' pt</b></div>';
-    }).join("");
-  }
-
-  async function loadProfile(session) {
-    currentSession = session || null;
-    const connected = Boolean(session?.user);
-    if (authPanel) authPanel.classList.toggle("profile-hidden", connected);
-    if (dashboard) dashboard.classList.toggle("profile-hidden", !connected);
-    if (!connected) return;
-
-    if ($("#profileEmailLabel")) $("#profileEmailLabel").textContent = session.user.email || "";
-    const historyHost = $("#profileHistory");
-    if (historyHost) historyHost.innerHTML = '<p class="profile-muted">Chargement de ton historique…</p>';
-
-    try {
-      const response = await fetch(API, {
-        cache:"no-store",
-        headers: { authorization:"Bearer " + session.access_token }
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Impossible de charger tes statistiques.");
-      const predictions = Array.isArray(payload.myPredictions) ? payload.myPredictions : [];
-      const leaderboard = Array.isArray(payload.leaderboard) ? payload.leaderboard : [];
-      const oldPseudo = predictions.map(item => String(item.pseudo || "").trim()).find(Boolean) || "";
-      let savedPseudo = "";
-      try { savedPseudo = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
-      const pseudo = savedPseudo || oldPseudo;
-      if (pseudoInput && !pseudoInput.value) pseudoInput.value = pseudo;
-      const displayName = pseudo || "Mon profil";
-      if ($("#profileDisplayName")) $("#profileDisplayName").textContent = displayName;
-      if ($("#profileAvatar")) $("#profileAvatar").textContent = (pseudo || session.user.email || "BLF").slice(0,2).toUpperCase();
-
-      const points = predictions.reduce((sum,item) => sum + (Number(item.points) || 0), 0);
-      const wins = predictions.filter(item => String(item.status || "").toLowerCase() === "gagné").length;
-      const losses = predictions.filter(item => String(item.status || "").toLowerCase() === "perdu").length;
-      const completed = wins + losses;
-      const rate = completed ? Math.round((wins / completed) * 100) : 0;
-      const rankRow = pseudo ? leaderboard.find(item => String(item.pseudo || "").toLowerCase() === pseudo.toLowerCase()) : null;
-      if ($("#profilePoints")) $("#profilePoints").textContent = String(points);
-      if ($("#profileCount")) $("#profileCount").textContent = String(predictions.length);
-      if ($("#profileWins")) $("#profileWins").textContent = String(wins);
-      if ($("#profileRate")) $("#profileRate").textContent = rate + "%";
-      if ($("#profileRank")) $("#profileRank").textContent = rankRow?.rank ? "#" + rankRow.rank : "—";
-      renderHistory(predictions);
-    } catch (error) {
-      if (historyHost) historyHost.innerHTML = '<p class="profile-muted">' + esc(error.message || "Erreur de chargement.") + '</p>';
+      }
+      currentProfile=profile||null;
+      const pseudo=profile?.pseudo||"";
+      if(pseudoInput){pseudoInput.value=pseudo;pseudoInput.readOnly=Boolean(pseudo);pseudoInput.disabled=Boolean(pseudo);}
+      const savePseudo=$("#profileSavePseudo");
+      if(savePseudo) savePseudo.hidden=Boolean(pseudo);
+      if(pseudoStatus) pseudoStatus.textContent=pseudo?"Pseudo verrouillé définitivement.":"Choisis ton pseudo : il ne pourra plus être modifié après validation.";
+      $("#profileDisplayName") && ($("#profileDisplayName").textContent=pseudo||"Mon profil");
+      setAvatar(profile?.avatar_url||"");
+      const points=predictions.reduce((s,x)=>s+(Number(x.points)||0),0);
+      const wins=predictions.filter(x=>String(x.status||"").toLowerCase()==="gagné").length;
+      const losses=predictions.filter(x=>String(x.status||"").toLowerCase()==="perdu").length;
+      const completed=wins+losses, rate=completed?Math.round(wins/completed*100):0;
+      const leaderboard=Array.isArray(payload.leaderboard)?payload.leaderboard:[];
+      const rank=leaderboard.find(x=>String(x.pseudo||"").toLowerCase()===pseudo.toLowerCase());
+      $("#profilePoints") && ($("#profilePoints").textContent=String(points));
+      $("#profileCount") && ($("#profileCount").textContent=String(predictions.length));
+      $("#profileWins") && ($("#profileWins").textContent=String(wins));
+      $("#profileRate") && ($("#profileRate").textContent=rate+"%");
+      $("#profileRank") && ($("#profileRank").textContent=rank?.rank?"#"+rank.rank:"—");
+      if(!predictions.length){if(historyHost) historyHost.innerHTML='<p class="profile-muted">Aucun pronostic enregistré pour le moment.</p>';}
+      else if(historyHost) historyHost.innerHTML=predictions.map(x=>{
+        const opponent=String(x.opponent||x.matchId||"Match").replace(/\\s*\\([^)]*\\)/g,"").trim();
+        const status=String(x.status||"En attente"), cls=status.toLowerCase()==="gagné"?"is-win":status.toLowerCase()==="perdu"?"is-loss":"";
+        return '<div class="profile-history-row"><span><strong>'+esc(opponent)+'</strong><small>'+esc(dateLabel(x.date))+'</small></span><span class="profile-history-choice">'+(x.winner==="blf"?"BLFesport":esc(opponent))+'</span><b class="profile-history-result '+cls+'">'+esc(status)+' · '+(Number(x.points)||0)+' pt</b></div>';
+      }).join("");
+    }catch(e){
+      if(historyHost) historyHost.innerHTML='<p class="profile-muted">'+esc(e.message||"Erreur de chargement.")+'</p>';
     }
   }
 
-  if (!client) {
-    say("Le service de connexion n'a pas pu être chargé. Actualise la page.");
-    return;
-  }
-  client.auth.getSession().then(({data,error}) => {
-    if (error) say(error.message);
-    loadProfile(data?.session || null);
+  $("#profileSavePseudo")?.addEventListener("click",async()=>{
+    const pseudo=(pseudoInput?.value||"").trim();
+    if(!currentSession?.user){saveSay("Connecte-toi pour enregistrer ton pseudo.");return;}
+    if(pseudo.length<2||pseudo.length>18||! /^[\\p{L}\\p{N}_ .-]+$/u.test(pseudo)){saveSay("Pseudo invalide : 2 à 18 caractères, lettres, chiffres, espace, point, tiret ou underscore.");return;}
+    const button=$("#profileSavePseudo"); button.disabled=true;
+    try{
+      const {data,error}=await client.from("profiles").insert({id:currentSession.user.id,pseudo}).select("id,pseudo,avatar_url").single();
+      if(error){
+        if(error.code==="23505") throw new Error("Un profil existe déjà pour ce compte. Actualise la page.");
+        throw error;
+      }
+      currentProfile=data; pseudoInput.readOnly=true; pseudoInput.disabled=true; button.hidden=true;
+      if(pseudoStatus) pseudoStatus.textContent="Pseudo verrouillé définitivement.";
+      $("#profileDisplayName") && ($("#profileDisplayName").textContent=pseudo);
+      setAvatar(data.avatar_url||""); saveSay("Pseudo enregistré et verrouillé sur ton compte.");
+    }catch(e){saveSay(e.message||"Impossible d'enregistrer le pseudo.");}
+    finally{button.disabled=false;}
   });
-  client.auth.onAuthStateChange((_event, session) => loadProfile(session));
-  const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
+
+  $("#profileUploadAvatar")?.addEventListener("click",async()=>{
+    const file=$("#profileAvatarFile")?.files?.[0];
+    if(!currentSession?.user){saveSay("Connecte-toi pour modifier ta photo.");return;}
+    if(!file){saveSay("Choisis d'abord une image.");return;}
+    if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>2*1024*1024){saveSay("Image invalide : PNG, JPG ou WebP de 2 Mo maximum.");return;}
+    if(!currentProfile?.pseudo){saveSay("Enregistre d'abord ton pseudo.");return;}
+    const button=$("#profileUploadAvatar");button.disabled=true;
+    try{
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path=currentSession.user.id+"/avatar."+ext;
+      const {error:uploadError}=await client.storage.from(AVATAR_BUCKET).upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+      if(uploadError) throw uploadError;
+      const {data:publicData}=client.storage.from(AVATAR_BUCKET).getPublicUrl(path);
+      const avatarUrl=publicData.publicUrl+"?v="+Date.now();
+      const {data,error}=await client.from("profiles").update({avatar_url:avatarUrl}).eq("id",currentSession.user.id).select("id,pseudo,avatar_url").single();
+      if(error) throw error;
+      currentProfile=data;setAvatar(avatarUrl);saveSay("Photo de profil mise à jour.");
+      const picker=$("#profileAvatarFile");if(picker) picker.value="";
+    }catch(e){saveSay(e.message||"Impossible d'enregistrer la photo.");}
+    finally{button.disabled=false;}
+  });
+
+  $("#profileSignOut")?.addEventListener("click",async()=>{
+    const {error}=await client.auth.signOut();
+    if(error) saveSay(error.message);
+    else{currentSession=null;currentProfile=null;dashboard?.classList.add("profile-hidden");authPanel?.classList.remove("profile-hidden");say("Tu es déconnecté. Les pronostics publics restent accessibles.");}
+  });
+  if(!client){say("Le service de connexion n'a pas pu être chargé. Actualise la page.");return;}
+  client.auth.getSession().then(({data,error})=>{if(error)say(error.message);loadProfile(data?.session||null);});
+  client.auth.onAuthStateChange((_event,session)=>loadProfile(session));
+  $("#year") && ($("#year").textContent=new Date().getFullYear());
 })();
