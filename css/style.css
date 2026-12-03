@@ -4825,3 +4825,59 @@ html.christmas-theme .site-footer:before{
  html.christmas-theme .hero:after{right:12px;bottom:8px;letter-spacing:5px}
 }
 .christmas-theme-toggle:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.45)}
+
+
+/* Décorations de Noël élégantes : boules suspendues et bonnets */
+.christmas-garland{
+  overflow:hidden;
+  background-color:#17251d;
+  background-image:
+    radial-gradient(circle at 7% 72%,#c83b49 0 7px,#8d1e2d 8px,transparent 10px),
+    radial-gradient(circle at 20% 76%,#d9b66f 0 6px,#92703b 7px,transparent 9px),
+    radial-gradient(circle at 34% 72%,#2d8756 0 7px,#175236 8px,transparent 10px),
+    radial-gradient(circle at 66% 72%,#c83b49 0 7px,#8d1e2d 8px,transparent 10px),
+    radial-gradient(circle at 80% 76%,#d9b66f 0 6px,#92703b 7px,transparent 9px),
+    radial-gradient(circle at 93% 72%,#2d8756 0 7px,#175236 8px,transparent 10px),
+    linear-gradient(90deg,rgba(95,25,38,.96),rgba(17,54,39,.96),rgba(95,25,38,.96));
+}
+.christmas-garland:before,.christmas-garland:after{
+  content:"";position:absolute;top:0;width:100px;height:9px;opacity:.8;
+  border-top:1px solid rgba(232,199,126,.75);
+  background:linear-gradient(90deg,transparent 14%,#d9b66f 14% 17%,transparent 17% 48%,#c83b49 48% 51%,transparent 51% 82%,#2d8756 82% 85%,transparent 85%);
+  pointer-events:none;
+}
+.christmas-garland:before{left:0}
+.christmas-garland:after{right:0;transform:scaleX(-1)}
+html.christmas-theme .hero:after{content:none}
+html.christmas-theme .site-footer:before{
+  content:"";display:block;height:34px;margin:12px auto 4px;max-width:360px;
+  background:
+    radial-gradient(circle at 8% 60%,#c83b49 0 8px,#8d1e2d 9px,transparent 11px),
+    radial-gradient(circle at 25% 60%,#d9b66f 0 7px,#92703b 8px,transparent 10px),
+    radial-gradient(circle at 42% 60%,#2d8756 0 8px,#175236 9px,transparent 11px),
+    radial-gradient(circle at 59% 60%,#c83b49 0 8px,#8d1e2d 9px,transparent 11px),
+    radial-gradient(circle at 76% 60%,#d9b66f 0 7px,#92703b 8px,transparent 10px),
+    radial-gradient(circle at 93% 60%,#2d8756 0 8px,#175236 9px,transparent 11px);
+}
+html.christmas-theme .section-heading:after{content:none}
+html.christmas-theme .section-heading h2,
+html.christmas-theme .hero h1{position:relative;display:inline-block}
+html.christmas-theme .section-heading h2:after,
+html.christmas-theme .hero h1:after{
+  content:"";position:absolute;right:-20px;top:-11px;width:23px;height:21px;
+  background:linear-gradient(to bottom,#bd293b 0 68%,#fff0d9 69% 100%);
+  border-radius:70% 8% 0 0;clip-path:polygon(50% 0,100% 78%,100% 100%,0 100%,8% 78%);
+  filter:drop-shadow(0 2px 3px #0008);transform:rotate(18deg);
+}
+html.christmas-theme .section-heading h2:before,
+html.christmas-theme .hero h1:before{
+  content:"";position:absolute;z-index:1;right:-22px;top:-14px;width:7px;height:7px;
+  border-radius:50%;background:#fff5e5;box-shadow:0 1px 4px #0008;
+}
+@media(max-width:560px){
+  .christmas-garland{min-height:44px;padding:8px 10px}
+  .christmas-countdown-label{font-size:9px}
+  .christmas-countdown{font-size:12px;letter-spacing:.3px}
+  html.christmas-theme .section-heading h2:after,
+  html.christmas-theme .hero h1:after{right:-15px;top:-9px;width:18px;height:17px}
+}
