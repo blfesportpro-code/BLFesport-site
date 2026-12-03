@@ -141,7 +141,7 @@
       const oldPseudo = predictions.map(item => String(item.pseudo || "").trim()).find(Boolean) || "";
       let savedPseudo = "";
       try { savedPseudo = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
-      const pseudo = oldPseudo || savedPseudo;
+      const pseudo = savedPseudo || oldPseudo;
       if (pseudoInput && !pseudoInput.value) pseudoInput.value = pseudo;
       const displayName = pseudo || "Mon profil";
       if ($("#profileDisplayName")) $("#profileDisplayName").textContent = displayName;
