@@ -601,7 +601,7 @@ const renderMatchRows = items => items.map(match => {
         <span>${esc(match.format || "Format à confirmer")}</span>
       </div>
       <span class="match-status ${resultClass}">${statusLabel}</span>
-      ${match.status === "finished" && match.result && !normalizeOpponentName(match.competition || "").includes("scrim") && normalizeOpponentName(match.type || "") !== "friendly"
+      ${match.status === "finished" && match.result
         ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer une flamme à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">0</span></button>'
         : ""}
       <button type="button" class="match-details-toggle" onclick="
