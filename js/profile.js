@@ -21,6 +21,9 @@
       const el=$(sel); if(!el) return;
       el.textContent="";
       el.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
+      el.style.backgroundSize="cover";
+      el.style.backgroundPosition="center";
+      el.style.backgroundRepeat="no-repeat";
       el.classList.toggle("has-photo",Boolean(url));
       if(!url) el.textContent=(currentProfile?.pseudo || "BLF").slice(0,2).toUpperCase();
     });
