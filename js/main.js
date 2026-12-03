@@ -22,6 +22,7 @@
       toggle.classList.toggle("is-enabled", active);
       if (!christmasAvailable) toggle.setAttribute("aria-label", "Le thème de Noël est terminé pour cette année");
     }
+    syncChristmasGarland(active);
   };
 
   let christmasThemeEnabled = christmasAvailable;
@@ -37,16 +38,23 @@
   }
   setChristmasTheme(christmasThemeEnabled);
 
-  // Décorations festives visibles sur toutes les pages pendant la période.
-  if (christmasAvailable && !document.querySelector(".christmas-garland")) {
-    const garland = document.createElement("div");
-    garland.className = "christmas-garland";
-    garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
-    garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
-    const header = document.querySelector(".site-header");
-    if (header) header.insertAdjacentElement("afterend", garland);
+  // Décorations et compte à rebours visibles uniquement si le thème est activé.
+  function syncChristmasGarland(active) {
+    const existing = document.querySelector(".christmas-garland");
+    if (!active || !christmasAvailable) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (!existing) {
+      const garland = document.createElement("div");
+      garland.className = "christmas-garland";
+      garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
+      garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
+      const header = document.querySelector(".site-header");
+      if (header) header.insertAdjacentElement("afterend", garland);
+    }
+    updateChristmasCountdown();
   }
-
 
   // Compte à rebours jusqu'au 25 décembre à minuit (heure locale du visiteur).
   function updateChristmasCountdown() {
@@ -72,7 +80,9 @@
     host.setAttribute("aria-label", `Noël dans ${days} jours, ${hours} heures, ${minutes} minutes et ${seconds} secondes`);
   }
   updateChristmasCountdown();
-  window.setInterval(updateChristmasCountdown, 1000);
+  window.setInterval(() => {
+    if (document.documentElement.classList.contains("christmas-theme")) updateChristmasCountdown();
+  }, 1000);
 
   document.addEventListener("click", event => {
     const toggle = event.target.closest("#christmasThemeToggle");
