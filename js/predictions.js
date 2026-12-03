@@ -60,6 +60,7 @@
     if (accountMenu) accountMenu.hidden = false;
     if (scroll) window.setTimeout(() => accountSection?.scrollIntoView({ behavior:"smooth", block:"start" }), 60);
   };
+  guestLogin?.addEventListener("click", () => openAccountMenu({ scroll:true }));
   if (window.location.hash === "#mon-espace-pronostics") openAccountMenu({ scroll:true });
   document.querySelectorAll(".nav-prediction-link").forEach(link => {
     link.addEventListener("click", event => {
