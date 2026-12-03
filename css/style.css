@@ -4293,18 +4293,3 @@ body.blf-profile-open{overflow:hidden}
 }
 
 
-/* Profil utilisateur BLFesport */
-.blf-user-avatar{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(204,151,255,.7);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7b35ad,#251331);color:#fff;font:800 13px Inter,sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(151,70,204,.2);overflow:hidden}
-.blf-user-avatar[hidden]{display:none}
-.blf-user-avatar:hover{border-color:#e3c2ff;box-shadow:0 0 22px rgba(173,90,225,.42)}
-.blf-profile-overlay{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:rgba(5,3,9,.94);backdrop-filter:blur(14px);padding:clamp(20px,5vw,64px)}
-.blf-profile-overlay[hidden]{display:none}
-.blf-profile-page{width:min(100%,980px);min-height:calc(100vh - 2 * clamp(20px,5vw,64px));margin:0 auto;padding:clamp(20px,4vw,42px);border:1px solid rgba(180,111,220,.25);border-radius:14px;background:linear-gradient(145deg,#191020,#0c0911 72%);box-shadow:0 24px 90px #0009}
-.blf-profile-page-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid #ffffff14}
-.blf-profile-page-header h2{margin:8px 0 0;color:#fff;font:800 clamp(30px,5vw,48px) "Barlow Condensed",sans-serif}
-.blf-profile-close{width:42px;height:42px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff08;color:#fff;font-size:28px;cursor:pointer}
-.blf-profile-page .prediction-profile-dashboard{display:block;margin:0;padding:0;border:0;background:transparent}
-.blf-profile-page .prediction-profile-title{margin-bottom:22px}
-.blf-profile-page .prediction-profile-stats>div{min-height:105px;justify-content:center}
-body.blf-profile-open{overflow:hidden}
-@media(max-width:760px){.blf-user-avatar{position:absolute;right:66px;top:14px;width:40px;height:40px;flex-basis:40px}.blf-profile-overlay{padding:10px}.blf-profile-page{min-height:calc(100vh - 20px);padding:18px 14px;border-radius:10px}}
