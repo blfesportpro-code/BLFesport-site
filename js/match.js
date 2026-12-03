@@ -7,6 +7,73 @@
   const SCRIM_API =
   "https://blfesport-scrim-results.enzo-reuziault.workers.dev/api/matches";
   const $ = selector => document.querySelector(selector);
+  const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
+  const supabase = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    : null;
+  let flameSession = null;
+  const flameCounts = new Map();
+  const myFlames = new Set();
+  async function loadFlameState() {
+    if (!supabase) return;
+    const { data } = await supabase.auth.getSession();
+    flameSession = data?.session || null;
+    const { data: rows, error } = await supabase.from("match_flames").select("match_key,user_id");
+    if (error) { console.warn("BLF match flames:", error.message); return; }
+    flameCounts.clear(); myFlames.clear();
+    (rows || []).forEach(row => {
+      flameCounts.set(row.match_key, (flameCounts.get(row.match_key) || 0) + 1);
+      if (flameSession && row.user_id === flameSession.user.id) myFlames.add(row.match_key);
+    });
+    updateFlameButtons();
+  }
+  function updateFlameButtons() {
+    document.querySelectorAll(".match-flame-button").forEach(button => {
+      const key = button.dataset.flameKey;
+      const count = flameCounts.get(key) || 0;
+      const active = myFlames.has(key);
+      button.classList.toggle("is-active", active);
+      button.innerHTML = '<span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">' + count + '</span>';
+      button.setAttribute("aria-pressed", String(active));
+      button.title = flameSession ? (active ? "Retirer ta flamme" : "Envoyer une flamme") : "Connecte-toi pour envoyer une flamme";
+    });
+  }
+  async function handleFlameClick(button) {
+    const key = button.dataset.flameKey;
+    if (!flameSession) {
+      button.title = "Connecte-toi à ton compte BLFesport pour envoyer une flamme.";
+      window.location.href = "profil.html";
+      return;
+    }
+    if (button.disabled) return;
+    button.disabled = true;
+    button.classList.add("is-bursting");
+    try {
+      if (myFlames.has(key)) {
+        const { error } = await supabase.from("match_flames").delete()
+          .eq("match_key", key).eq("user_id", flameSession.user.id);
+        if (error) throw error;
+        myFlames.delete(key);
+        flameCounts.set(key, Math.max(0, (flameCounts.get(key) || 0) - 1));
+      } else {
+        const { error } = await supabase.from("match_flames")
+          .insert({ match_key: key, user_id: flameSession.user.id });
+        if (error && error.code !== "23505") throw error;
+        if (!error) {
+          myFlames.add(key);
+          flameCounts.set(key, (flameCounts.get(key) || 0) + 1);
+        }
+      }
+      updateFlameButtons();
+    } catch (error) {
+      console.error("Impossible d'enregistrer la flamme :", error);
+      button.title = "Impossible d'enregistrer. Réessaie.";
+    } finally {
+      window.setTimeout(() => { button.disabled = false; button.classList.remove("is-bursting"); }, 350);
+    }
+  }
+
 
   const esc = value =>
     String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -534,6 +601,9 @@ const renderMatchRows = items => items.map(match => {
         <span>${esc(match.format || "Format à confirmer")}</span>
       </div>
       <span class="match-status ${resultClass}">${statusLabel}</span>
+      ${match.status === "finished" && match.result && !normalizeOpponentName(match.competition || "").includes("scrim") && normalizeOpponentName(match.type || "") !== "friendly"
+        ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer une flamme à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">0</span></button>'
+        : ""}
       <button type="button" class="match-details-toggle" onclick="
         const panel = this.nextElementSibling;
         panel.hidden = !panel.hidden;
@@ -575,6 +645,10 @@ const openedMatchKeys = new Set(
 list.innerHTML = sections.length
   ? sections.join("")
   : empty("Aucun match ne correspond aux filtres sélectionnés.");
+list.querySelectorAll(".match-flame-button").forEach(button => {
+  button.addEventListener("click", () => handleFlameClick(button));
+});
+updateFlameButtons();
 
 // Restaure les détails ouverts après l'affichage de matchs supplémentaires.
 list.querySelectorAll(".match-row").forEach(row => {
@@ -701,6 +775,11 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
   }
 
    initMatchFilters();
+   loadFlameState();
+   if (supabase) supabase.auth.onAuthStateChange((_event, session) => {
+     flameSession = session;
+     loadFlameState();
+   });
    loadDiscordMatches();
   window.BLF_MATCH = {
     getStats,
