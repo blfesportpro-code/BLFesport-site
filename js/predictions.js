@@ -52,6 +52,9 @@
   const profileDashboard = $("#predictionProfileDashboard");
   const accountSection = $(".prediction-account");
   const accountMenu = $("#predictionAccountMenu");
+  const guestCta = $("#predictionGuestCta");
+  const guestLogin = $("#predictionGuestLogin");
+  let activeSession = null;
   const openAccountMenu = ({ scroll = false } = {}) => {
     if (accountSection) accountSection.hidden = false;
     if (accountMenu) accountMenu.hidden = false;
@@ -102,7 +105,9 @@
   const identitySection = $("#predictionIdentitySection");
   const pseudoInput = $("#predictionPseudo");
   const updateAuthUI = session => {
+    activeSession = session || null;
     const connected = Boolean(session?.user);
+    if (guestCta) guestCta.hidden = connected;
     if (accountSection && connected) accountSection.hidden = true;
     if (accountMenu && connected) accountMenu.hidden = true;
     if (loginFields) loginFields.hidden = connected;
