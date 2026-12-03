@@ -6,10 +6,12 @@
   const link=document.getElementById("blfUserAvatarLink");
   const label=document.getElementById("blfUserAvatarLinkLabel");
   if(!link||!window.supabase?.createClient)return;
+  // Cache le rond tant que les données du compte ne sont pas chargées.
+  link.hidden=true;
   const client=window.supabase.createClient(URL,KEY);
   const update=async session=>{
     const user=session?.user;
-    link.hidden=!user;
+    link.hidden=true;
     if(!user||!label)return;
     const {data}=await client.from("profiles").select("pseudo,avatar_url").eq("id",user.id).maybeSingle();
     if(data?.avatar_url){
@@ -21,6 +23,7 @@
       link.style.backgroundImage="";
       label.textContent=(data?.pseudo||user.email||"BLF").trim().slice(0,2).toUpperCase();
     }
+    link.hidden=false;
   };
   client.auth.getSession().then(({data,error})=>{if(!error)update(data?.session||null);});
   client.auth.onAuthStateChange((_event,session)=>update(session));
