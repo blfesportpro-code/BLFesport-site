@@ -4675,21 +4675,18 @@ body.blf-profile-open{overflow:hidden}
 
 
 
-/* Bouton détails et flamme sur une seule ligne, à la même hauteur */
+/* Bouton détails et flamme : même ligne sans couper le texte */
 .match-row.has-match-flame .match-details-toggle{
-  grid-column:1;
-  grid-row:auto;
+  grid-column:1 / 4;
   justify-self:start;
   align-self:center;
   width:max-content;
   max-width:none;
   white-space:nowrap;
-  flex-shrink:0;
   margin:0;
 }
 .match-row.has-match-flame .match-flame-button{
   grid-column:4;
-  grid-row:auto;
   justify-self:end;
   align-self:center;
   margin:0;
@@ -4700,15 +4697,28 @@ body.blf-profile-open{overflow:hidden}
 }
 @media(max-width:760px){
   .match-row.has-match-flame .match-details-toggle{
-    grid-column:1;
-    grid-row:auto;
+    grid-column:1 / 3;
     width:max-content;
     white-space:nowrap;
   }
   .match-row.has-match-flame .match-flame-button{
-    grid-column:2;
-    grid-row:auto;
+    grid-column:3;
     justify-self:end;
     align-self:center;
   }
+}
+
+/* Dans les anciens matchs, le cadre BLF a exactement la taille du cadre adverse.
+   Le logo conserve toute sa taille d'affichage dans ce cadre. */
+.competition-match-past .match-team-logo,
+.competition-match-past .match-opponent-logo{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+}
+.competition-match-past .match-team-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:3px;
 }
