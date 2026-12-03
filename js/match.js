@@ -34,15 +34,15 @@
       const count = flameCounts.get(key) || 0;
       const active = myFlames.has(key);
       button.classList.toggle("is-active", active);
-      button.innerHTML = '<span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">' + count + '</span>';
+      button.innerHTML = '<span class="match-flame-emoji" aria-hidden="true">❄️</span><span class="match-flame-count">' + count + '</span>';
       button.setAttribute("aria-pressed", String(active));
-      button.title = flameSession ? (active ? "Retirer ta flamme" : "Envoyer une flamme") : "Connecte-toi pour envoyer une flamme";
+      button.title = flameSession ? (active ? "Retirer ton flocon" : "Envoyer un flocon") : "Connecte-toi pour envoyer un flocon";
     });
   }
   async function handleFlameClick(button) {
     const key = button.dataset.flameKey;
     if (!flameSession) {
-      button.title = "Connecte-toi à ton compte BLFesport pour envoyer une flamme.";
+      button.title = "Connecte-toi à ton compte BLFesport pour envoyer un flocon.";
       window.location.href = "profil.html";
       return;
     }
@@ -623,7 +623,7 @@ const renderMatchRows = items => items.map(match => {
         this.textContent = panel.hidden ? 'EN SAVOIR PLUS' : 'MASQUER LES DÉTAILS';
       ">EN SAVOIR PLUS</button>
       ${match.status === "finished" && match.result
-        ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer une flamme à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">0</span></button>'
+        ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer un flocon à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">❄️</span><span class="match-flame-count">0</span></button>'
         : ""}
       <div class="match-details-content" hidden>${renderMatchDetails(match)}</div>
       ${replay}
