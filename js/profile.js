@@ -24,6 +24,15 @@
       el.classList.toggle("has-photo",Boolean(url));
       if(!url) el.textContent=(currentProfile?.pseudo || "BLF").slice(0,2).toUpperCase();
     });
+    const headerLink=$("#blfUserAvatarLink");
+    const headerLabel=$("#blfUserAvatarLinkLabel");
+    if(headerLink){
+      headerLink.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
+      headerLink.style.backgroundSize="cover";
+      headerLink.style.backgroundPosition="center";
+      headerLink.classList.toggle("has-photo",Boolean(url));
+      if(headerLabel) headerLabel.textContent=url ? "" : (currentProfile?.pseudo || "BLF").slice(0,2).toUpperCase();
+    }
   };
   document.querySelectorAll("[data-profile-mode]").forEach(b=>b.addEventListener("click",()=>{
     authMode=b.dataset.profileMode==="signup"?"signup":"login";
