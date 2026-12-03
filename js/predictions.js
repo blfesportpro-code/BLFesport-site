@@ -52,24 +52,46 @@
   let profileOpen = false;
   const profileButton = $("#predictionViewProfile");
   const profileDashboard = $("#predictionProfileDashboard");
-  const accountToggle = $("#predictionManageProfile");
+  const accountSection = $(".prediction-account");
   const accountMenu = $("#predictionAccountMenu");
-  let accountMenuOpen = false;
-  const openAccountMenu = () => {
-    accountMenuOpen = true;
+  let activeSession = null;
+  const openAccountMenu = ({ scroll = false } = {}) => {
+    if (accountSection) accountSection.hidden = false;
     if (accountMenu) accountMenu.hidden = false;
-    if (accountToggle) accountToggle.setAttribute("aria-expanded","true");
+    if (scroll) window.setTimeout(() => accountSection?.scrollIntoView({ behavior:"smooth", block:"start" }), 60);
   };
-  accountToggle?.addEventListener("click", () => {
-    accountMenuOpen = !accountMenuOpen;
-    if (accountMenu) accountMenu.hidden = !accountMenuOpen;
-    if (accountToggle) accountToggle.setAttribute("aria-expanded",String(accountMenuOpen));
+  if (window.location.hash === "#mon-espace-pronostics") openAccountMenu({ scroll:true });
+  document.querySelectorAll(".nav-prediction-link").forEach(link => {
+    link.addEventListener("click", event => {
+      const currentPage = window.location.pathname.split("/").pop() || "index.html";
+      if (currentPage !== "index.html") return;
+      event.preventDefault();
+      if (window.location.hash !== "#mon-espace-pronostics") window.location.hash = "mon-espace-pronostics";
+      openAccountMenu({ scroll:true });
+    });
   });
 
   const authStatus = $("#predictionAuthStatus");
   const emailInput = $("#predictionEmail");
   const sendMagicLinkButton = $("#predictionSendMagicLink");
   const signOutButton = $("#predictionSignOut");
+  const authModeButtons = document.querySelectorAll("[data-auth-mode]");
+  let authMode = "login";
+  authModeButtons.forEach(button => button.addEventListener("click", () => {
+    authMode = button.dataset.authMode === "signup" ? "signup" : "login";
+    authModeButtons.forEach(item => {
+      const selected = item.dataset.authMode === authMode;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    const hint = $("#predictionAuthHint");
+    if (hint) hint.textContent = authMode === "signup"
+      ? "Entre ton e-mail pour créer ton compte BLFesport."
+      : "Entre l'e-mail associé à ton compte pour te connecter.";
+    setAuthStatus(authMode === "signup"
+      ? "Tu vas recevoir un lien pour confirmer la création de ton compte."
+      : "Tu vas recevoir un lien sécurisé pour te connecter.");
+  }));
   const setAuthStatus = message => {
     if (authStatus) authStatus.textContent = message;
   };
@@ -83,13 +105,14 @@
   const identitySection = $("#predictionIdentitySection");
   const pseudoInput = $("#predictionPseudo");
   const updateAuthUI = session => {
+    activeSession = session || null;
     const connected = Boolean(session?.user);
     if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
     if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
     if (signOutButton) signOutButton.hidden = !connected;
     if (identitySection) {
-      identitySection.hidden = connected && Boolean((pseudoInput?.value || "").trim());
+      identitySection.hidden = !connected || Boolean((pseudoInput?.value || "").trim());
     }
     if (authStatus && connected) {
       authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
@@ -113,10 +136,15 @@
     try {
       const { error } = await supabaseClient.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: window.location.href.split("#")[0] }
+        options: {
+          shouldCreateUser: authMode === "signup",
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
       });
       if (error) throw error;
-      setAuthStatus("Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
+      setAuthStatus(authMode === "signup"
+        ? "Lien de confirmation envoyé. Ouvre-le depuis ta boîte mail pour activer ton compte."
+        : "Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
     } catch (error) {
       setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
     } finally {
@@ -130,9 +158,9 @@
     if (error) setAuthStatus(error.message);
     else {
       updateAuthUI(null);
-      setAuthStatus("Tu es déconnecté.");
-      matchesHost.innerHTML = '<div class="empty-state">Connecte-toi pour consulter les pronostics.</div>';
-      leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
+      myPredictions = [];
+      setAuthStatus("Tu es déconnecté. Les pronostics restent visibles.");
+      await loadPredictions();
     }
   });
 
@@ -154,7 +182,7 @@
     renderProfile();
   });
   const renderProfile = () => {
-    const hasIdentity = Boolean(supabaseClient);
+    const hasIdentity = Boolean(activeSession?.user);
     if (profileButton) profileButton.hidden = !hasIdentity;
     if (!profileDashboard || !profileOpen) return;
     const recoveredPseudo = myPredictions
@@ -188,13 +216,16 @@
   let busyMatchId = "";
   async function loadPredictions() {
     try {
-      const token = await getAccessToken();
-      if (!token) {
-        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
-        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
-        return;
-      }
-      const response = await fetch(API,{cache:"no-store",headers:{authorization:"Bearer " + token}});
+      const sessionResult = supabaseClient
+        ? await supabaseClient.auth.getSession()
+        : { data:{ session:null }, error:null };
+      if (sessionResult.error) throw sessionResult.error;
+      const session = sessionResult.data?.session || null;
+      updateAuthUI(session);
+      const url = session?.user?.id
+        ? API + "?participant=" + encodeURIComponent(session.user.id)
+        : API;
+      const response = await fetch(url,{cache:"no-store"});
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Service temporairement indisponible.");
       currentMatches = Array.isArray(payload.matches) ? payload.matches : [];
@@ -211,9 +242,6 @@
       } else if (pseudoInput && !pseudoInput.value) {
         try { pseudoInput.value = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
       }
-      const activeSession = (await supabaseClient.auth.getSession()).data?.session || null;
-      updateAuthUI(activeSession);
-
       renderMatches();
       renderProfile();
       renderLeaderboard(payload.leaderboard || []);
@@ -280,8 +308,21 @@
   async function submitVote(matchId,winner) {
     const match = currentMatches.find(item => item.id === matchId);
     if (!match || !["blf","opponent"].includes(winner) || busyMatchId) return;
-    const pseudo = ($("#predictionPseudo")?.value || "").trim();
     const message = matchesHost.querySelector('[data-message-for="' + CSS.escape(matchId) + '"]');
+    const sessionResult = supabaseClient
+      ? await supabaseClient.auth.getSession()
+      : { data:{ session:null }, error:null };
+    const session = sessionResult.data?.session || null;
+    if (!session?.user) {
+      openAccountMenu({ scroll:true });
+      setAuthStatus("Pour voter, crée un compte ou connecte-toi avec ton adresse e-mail.");
+      if (message) {
+        message.textContent = "Connecte-toi ou crée un compte pour enregistrer ton vote.";
+        message.className = "prediction-card-message is-error";
+      }
+      return;
+    }
+    const pseudo = ($("#predictionPseudo")?.value || "").trim();
     if (pseudo.length < 2 || pseudo.length > 18) {
       openAccountMenu();
       if (recoveryMessage) recoveryMessage.textContent = "Pour voter, commence par choisir ton pseudo (2 à 18 caractères) dans ton espace personnel.";
@@ -295,12 +336,11 @@
     busyMatchId = matchId;
     renderMatches();
     try {
-      const token = await getAccessToken();
-      if (!token) throw new Error("Connecte-toi avec le lien reçu par e-mail avant de voter.");
+      const token = session.access_token;
       const response = await fetch(API,{
         method:"POST",
         headers:{"content-type":"application/json","authorization":"Bearer " + token},
-        body:JSON.stringify({matchId,pseudo,winner})
+        body:JSON.stringify({matchId,pseudo,winner,participant:session.user.id})
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Impossible d’enregistrer le vote.");
@@ -338,24 +378,15 @@
     supabaseClient.auth.getSession().then(({ data, error }) => {
       if (error) setAuthStatus(error.message);
       updateAuthUI(data?.session || null);
-      if (data?.session) loadPredictions();
-      else {
-        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
-        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
-      }
+      loadPredictions();
     });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       updateAuthUI(session);
-      if (session) loadPredictions();
-      else {
-        matchesHost.innerHTML = '<div class="empty-state">Connecte-toi dans « Gérer mon profil » pour consulter les pronostics.</div>';
-        leaderboardHost.innerHTML = '<div class="empty-state">Connecte-toi pour voir le classement.</div>';
-      }
+      loadPredictions();
     });
   } else {
-    setAuthStatus("Le service de connexion n'a pas pu être chargé. Actualise la page.");
+    setAuthStatus("La connexion est momentanément indisponible. Les pronostics restent consultables.");
+    loadPredictions();
   }
-  window.setInterval(() => {
-    if (supabaseClient) loadPredictions();
-  },20000);
+  window.setInterval(loadPredictions,20000);
 })();
