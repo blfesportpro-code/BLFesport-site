@@ -11,7 +11,8 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
-  const normalizeTeamName = value => String(value || "").normalize("NFD")
+  const cleanTeamName = value => String(value || "").replace(/\\s*\\([^)]*\\)/g, "").trim();
+  const normalizeTeamName = value => cleanTeamName(value).normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
   const teamLogo = name => {
@@ -160,10 +161,10 @@
     if (el("predictionProfileLosses")) el("predictionProfileLosses").textContent = losses;
     const history = el("predictionProfileHistory");
     if (history) history.innerHTML = myPredictions.length ? myPredictions.map(item =>
-      '<div class="prediction-history-row"><span><strong>' + esc(item.opponent || item.matchId || "Match") +
+      '<div class="prediction-history-row"><span><strong>' + esc(cleanTeamName(item.opponent) || item.matchId || "Match") +
       '</strong><small>' + esc(item.date ? dateLabel(item.date) : "Date non renseignée") +
       '</small></span><span class="prediction-history-choice">' +
-      (item.winner === "blf" ? "BLFesport" : esc(item.opponent || "Adversaire")) +
+      (item.winner === "blf" ? "BLFesport" : esc(cleanTeamName(item.opponent) || "Adversaire")) +
       '</span><b class="prediction-history-result ' +
       (String(item.status || "").toLowerCase() === "gagné" ? "is-win" :
        String(item.status || "").toLowerCase() === "perdu" ? "is-loss" : "") + '">' +
@@ -218,6 +219,7 @@
     }
     matchesHost.innerHTML = currentMatches.map(match => {
       const previous = myPredictions.find(item => item.matchId === match.id);
+      const opponentName = cleanTeamName(match.opponent);
       const voteCounts = match.votes || {};
       const blfVotes = Math.max(0,Number(voteCounts.blf) || 0);
       const opponentVotes = Math.max(0,Number(voteCounts.opponent) || 0);
@@ -231,7 +233,7 @@
       const resultLine = '<div class="prediction-vote-results">' +
         '<div class="prediction-vote-label"><strong>Votes de la communauté</strong><b>' + total + '</b></div>' +
         '<div class="prediction-vote-track"><span style="width:' + blfPercent + '%"></span></div>' +
-        '<div class="prediction-vote-percentages"><span>BLF ' + blfPercent + '%</span><span>' + esc(match.opponent) + ' ' + opponentPercent + '%</span></div>' +
+        '<div class="prediction-vote-percentages"><span>BLF ' + blfPercent + '%</span><span>' + esc(opponentName) + ' ' + opponentPercent + '%</span></div>' +
         '</div>';
       const logoButton = (team, winner, logo, extraClass, percent) =>
         '<button type="button" class="prediction-team-choice ' + extraClass +
@@ -244,13 +246,13 @@
         ? '<div class="prediction-vote-closed">Pronostics fermés</div>'
         : '<div class="prediction-team-choices">' +
           logoButton("BLFesport","blf","assets/blflogoneww.png","blf",blfPercent) +
-          logoButton(match.opponent,"opponent",teamLogo(match.opponent),"opponent",opponentPercent) +
+          logoButton(opponentName,"opponent",teamLogo(opponentName),"opponent",opponentPercent) +
           '</div>';
       return '<article class="prediction-match-card">' +
         '<div class="prediction-match-meta"><span>' + esc(match.roster || "BLFesport") + '</span><span>' + esc(match.format || "BO5") + '</span></div>' +
         '<div class="prediction-match-bottom"><time>' + esc(dateLabel(match.date)) + '</time><span class="prediction-vote-status">' + (closed ? "FERMÉ" : "VOTE OUVERT") + '</span></div>' +
         buttons + resultLine +
-        (selected ? '<p class="prediction-vote-confirmation">Ton choix actuel : <strong>' + (selected === "blf" ? "BLFesport" : esc(match.opponent)) + '</strong>. Tu peux le modifier avant le début du match.</p>' : '') +
+        (selected ? '<p class="prediction-vote-confirmation">Ton choix actuel : <strong>' + (selected === "blf" ? "BLFesport" : esc(opponentName)) + '</strong>. Tu peux le modifier avant le début du match.</p>' : '') +
         '<p class="prediction-card-message" data-message-for="' + esc(match.id) + '" aria-live="polite"></p>' +
         '</article>';
     }).join("");
