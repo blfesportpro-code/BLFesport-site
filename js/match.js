@@ -692,6 +692,11 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
     const host = $("#homeResultsGrid");
     if (!host) return;
 
+    if (discordMatchesLoadError) {
+      host.innerHTML = empty("Problème de connexion : impossible de récupérer les résultats depuis Discord. Réessaie plus tard.");
+      return;
+    }
+
    const results = activeMatches()
       .filter(match => match.status === "finished" && !match.example)
       .sort(sortMatchesNewestFirst)
