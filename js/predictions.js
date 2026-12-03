@@ -315,23 +315,21 @@
       : { data:{ session:null }, error:null };
     const session = sessionResult.data?.session || null;
     if (!session?.user) {
-      openAccountMenu({ scroll:true });
-      setAuthStatus("Pour voter, crée un compte ou connecte-toi avec ton adresse e-mail.");
+      setAuthStatus("Pour voter, ouvre le menu ☰ puis « Espace pronostics » pour créer un compte ou te connecter.");
       if (message) {
-        message.textContent = "Connecte-toi ou crée un compte pour enregistrer ton vote.";
+        message.textContent = "Ouvre le menu ☰ puis « Espace pronostics » pour te connecter ou créer un compte.";
         message.className = "prediction-card-message is-error";
       }
       return;
     }
     const pseudo = ($("#predictionPseudo")?.value || "").trim();
     if (pseudo.length < 2 || pseudo.length > 18) {
-      openAccountMenu();
-      if (recoveryMessage) recoveryMessage.textContent = "Pour voter, choisis ton pseudo (2 à 18 caractères) dans ton espace pronostics.";
+      setAuthStatus("Ouvre le menu ☰ puis « Espace pronostics » pour choisir ton pseudo.");
+      if (recoveryMessage) recoveryMessage.textContent = "Choisis ton pseudo (2 à 18 caractères) dans ton espace pronostics.";
       if (message) {
         message.textContent = "Indique ton pseudo dans ton espace pronostics pour voter.";
         message.className = "prediction-card-message is-error";
       }
-      window.setTimeout(() => $("#predictionPseudo")?.focus(),80);
       return;
     }
     busyMatchId = matchId;
