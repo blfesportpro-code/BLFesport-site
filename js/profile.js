@@ -17,7 +17,7 @@
   const saveSay = m => { if(saveMessage) saveMessage.textContent=m; };
   const dateLabel = v => { const d=new Date(v); return Number.isNaN(d.getTime()) ? "Date non renseignée" : new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"short",year:"numeric"}).format(d); };
   const setAvatar = url => {
-    ["#profileAvatar"].forEach(sel=>{
+    ["#profileAvatar","#profileAvatarPreview"].forEach(sel=>{
       const el=$(sel); if(!el) return;
       el.textContent="";
       el.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
