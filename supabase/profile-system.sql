@@ -9,6 +9,10 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Droits SQL nécessaires en plus des politiques RLS.
+grant usage on schema public to authenticated;
+grant select, insert, update on table public.profiles to authenticated;
+
 drop policy if exists "Profiles are readable by authenticated users" on public.profiles;
 create policy "Profiles are readable by authenticated users"
 on public.profiles for select to authenticated using (true);
