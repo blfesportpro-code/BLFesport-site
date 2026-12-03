@@ -4730,3 +4730,67 @@ body.blf-profile-open{overflow:hidden}
   transform:scale(1.2);
   transform-origin:center;
 }
+
+
+/* =========================
+   THÈME DE NOËL — ACTIVABLE DEPUIS LE PROFIL
+========================= */
+.christmas-theme-card{
+  margin:0 0 22px;padding:24px;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;border-color:rgba(207,74,83,.34);
+  background:linear-gradient(115deg,rgba(115,24,39,.2),rgba(18,38,31,.42));
+}
+.christmas-theme-copy{min-width:0}
+.christmas-theme-copy .eyebrow{color:#e4b66e;margin-bottom:9px}
+.christmas-theme-copy h2{font:800 30px "Barlow Condensed",sans-serif;margin:0 0 7px}
+.christmas-theme-copy h2 span{color:#df6870}
+.christmas-theme-copy p{margin:0;max-width:570px}
+.christmas-theme-toggle{
+  min-width:190px;min-height:58px;padding:10px 15px;display:flex;align-items:center;
+  gap:10px;border:1px solid rgba(220,177,104,.45);border-radius:4px;
+  color:#f8f2e9;background:linear-gradient(120deg,#69212d,#183d30);
+  cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.christmas-theme-toggle:hover{transform:translateY(-2px);border-color:#e5c17e;box-shadow:0 8px 24px #0004}
+.christmas-toggle-icon{font-size:21px;color:#e8c77e}
+.christmas-toggle-label{font-size:11px;font-weight:800}
+.christmas-toggle-state{margin-left:auto;font-size:10px;font-weight:800;color:#d8c8a9}
+.christmas-theme-toggle.is-enabled{border-color:#79bd8b;box-shadow:0 0 20px #2c9c5833}
+.christmas-theme-toggle.is-enabled .christmas-toggle-state{color:#a7e4b5}
+
+html.christmas-theme{--purple:#d65a63;--purple2:#8f2938;--pink:#e5bd75;--line:rgba(210,190,150,.19)}
+html.christmas-theme body:before{
+  background:radial-gradient(ellipse at 82% 5%,rgba(164,38,52,.2),transparent 36%),
+  radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.17),transparent 30%),
+  radial-gradient(ellipse at 50% 100%,rgba(193,145,67,.08),transparent 45%);
+}
+html.christmas-theme body:after{
+  content:"";position:fixed;inset:-12% 0 0;z-index:45;pointer-events:none;opacity:.46;
+  background-image:radial-gradient(2px 2px at 24px 32px,#fff 98%,transparent),
+  radial-gradient(2px 2px at 88px 112px,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 142px 58px,#fff 98%,transparent),
+  radial-gradient(2.5px 2.5px at 198px 154px,#fff 98%,transparent);
+  background-size:230px 190px;animation:christmasSnowfall 16s linear infinite;
+}
+@keyframes christmasSnowfall{from{background-position:0 -190px}to{background-position:0 190px}}
+html.christmas-theme .site-header{border-bottom-color:rgba(210,166,100,.32);box-shadow:0 5px 25px rgba(0,0,0,.16)}
+html.christmas-theme .site-header:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#9d2937 0 34%,#286b49 34% 67%,#d1a85f 67% 100%);
+  opacity:.75;pointer-events:none;
+}
+html.christmas-theme .brand .accent,html.christmas-theme .section-heading h2 span,
+html.christmas-theme .community h2 span,html.christmas-theme .hero h1 span{color:#e17b7d}
+html.christmas-theme .eyebrow,html.christmas-theme .match-kicker,html.christmas-theme .tag-icon{color:#e3bd78}
+html.christmas-theme .button-primary,html.christmas-theme .main-nav .nav-cta{
+  background:linear-gradient(110deg,#8c2939,#236143);box-shadow:0 8px 25px rgba(90,25,38,.22);
+}
+html.christmas-theme .button-primary:hover,html.christmas-theme .main-nav .nav-cta:hover{box-shadow:0 8px 30px rgba(63,137,83,.32)}
+html.christmas-theme .news-card,html.christmas-theme .roster-card,
+html.christmas-theme .profile-panel,html.christmas-theme .next-match{border-color:rgba(196,151,91,.25)}
+html.christmas-theme .category-pill,html.christmas-theme .match-status{border-color:rgba(190,151,94,.34);color:#e7c98f}
+html.christmas-theme .live-dot,html.christmas-theme .status-square{background:#5dbb79;box-shadow:0 0 12px #5dbb79}
+html.christmas-theme .ticker{background:#101b16;border-color:rgba(190,151,94,.2)}
+html.christmas-theme .profile-stat strong,html.christmas-theme .profile-section-title{color:#e7c98f}
+@media(max-width:700px){.christmas-theme-card{align-items:stretch;flex-direction:column;padding:19px}.christmas-theme-toggle{width:100%}}
+@media(prefers-reduced-motion:reduce){html.christmas-theme body:after{animation:none}}
