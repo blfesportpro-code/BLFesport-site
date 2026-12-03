@@ -234,11 +234,18 @@
         .find(Boolean);
       let storedPseudo = "";
       try { storedPseudo = localStorage.getItem("blfesport_prediction_pseudo") || ""; } catch {}
-      const recoveredPseudo = storedPseudo || historicalPseudo;
+      let accountPseudo = "";
+      if (session?.user && supabaseClient) {
+        const profileResult = await supabaseClient.from("profiles").select("pseudo").eq("id", session.user.id).maybeSingle();
+        if (profileResult.error) throw profileResult.error;
+        accountPseudo = String(profileResult.data?.pseudo || "").trim();
+      }
+      const recoveredPseudo = accountPseudo || historicalPseudo || storedPseudo;
       const pseudoInput = $("#predictionPseudo");
       if (pseudoInput && recoveredPseudo) {
         pseudoInput.value = recoveredPseudo;
-        if (!storedPseudo) { try { localStorage.setItem("blfesport_prediction_pseudo", recoveredPseudo); } catch {} }
+        pseudoInput.readOnly = Boolean(accountPseudo);
+        pseudoInput.disabled = Boolean(accountPseudo);
       }
       updateAuthUI(session);
       renderMatches();
@@ -320,7 +327,12 @@
       }
       return;
     }
-    const pseudo = ($("#predictionPseudo")?.value || "").trim();
+    const profileResult = await supabaseClient.from("profiles").select("pseudo").eq("id", session.user.id).maybeSingle();
+    if (profileResult.error) {
+      if (message) { message.textContent = "Impossible de vérifier ton pseudo. Réessaie."; message.className = "prediction-card-message is-error"; }
+      return;
+    }
+    const pseudo = String(profileResult.data?.pseudo || "").trim();
     if (pseudo.length < 2 || pseudo.length > 18) {
       setAuthStatus("Ouvre ton profil avec le rond en haut à droite pour choisir ton pseudo.");
       if (recoveryMessage) recoveryMessage.textContent = "Choisis ton pseudo (2 à 18 caractères) depuis ton profil, avec le rond en haut à droite.";
