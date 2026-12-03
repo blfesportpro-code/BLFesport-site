@@ -325,9 +325,9 @@
     const pseudo = ($("#predictionPseudo")?.value || "").trim();
     if (pseudo.length < 2 || pseudo.length > 18) {
       openAccountMenu();
-      if (recoveryMessage) recoveryMessage.textContent = "Pour voter, commence par choisir ton pseudo (2 à 18 caractères) dans ton espace personnel.";
+      if (recoveryMessage) recoveryMessage.textContent = "Pour voter, choisis ton pseudo (2 à 18 caractères) dans ton espace pronostics.";
       if (message) {
-        message.textContent = "Ouvre « Gérer mon profil » et indique ton pseudo pour voter.";
+        message.textContent = "Indique ton pseudo dans ton espace pronostics pour voter.";
         message.className = "prediction-card-message is-error";
       }
       window.setTimeout(() => $("#predictionPseudo")?.focus(),80);
