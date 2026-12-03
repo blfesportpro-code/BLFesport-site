@@ -57,7 +57,8 @@ window.BLF_DATA = {
     { nickname: "Astr_", avatar: "assets/Foymi.png", role: "Joueur", bio: "", stats: "stats: Grand Champion • 2v2 • Compétitif", social: "https://www.tiktok.com/@elowan_athle?_r=1&_t=ZN-9AsxkZuKJYE" }
   ]
 },
-    { id: "roster-c", name: "Roster ACADEMIQUE", subtitle: "Projet compétitif", game: "Rocket League", status: "Composition à renseigner", accent: "dark", description: "Ce roster sera présenté lorsque ses informations seront confirmées.", players: [] }
+    { id: "roster-c", name: "Roster ACADEMIQUE", subtitle: "Projet compétitif", game: "Rocket League", status: "Composition à renseigner", accent: "dark", description: "Ce roster sera présenté lorsque ses informations seront confirmées.", players: [] },
+    { id: "roster-d", name: "ROSTER ALKARAB", subtitle: "Équipe compétitive", game: "Rocket League", status: "Composition à renseigner", accent: "violet", description: "Le ROSTER ALKARAB de BLFesport sera présenté prochainement.", players: [] }
   ],
  matches: [
   {
