@@ -5064,3 +5064,10 @@ html.christmas-theme .hero-logo-frame{
   0%,100%{opacity:.72;filter:drop-shadow(0 0 3px rgba(255,221,125,.65))}
   50%{opacity:1;filter:drop-shadow(0 0 9px rgba(255,221,125,1))}
 }
+
+
+/* Bannière de Noël des actualités : l'ancienne image revient hors mode Noël */
+.news-banner .news-banner-christmas{display:none}
+html.christmas-theme .news-banner .news-banner-default{display:none}
+html.christmas-theme .news-banner .news-banner-christmas{display:block}
+html.christmas-theme .news-banner{border-color:rgba(207,181,125,.42);box-shadow:0 12px 35px rgba(0,0,0,.2)}
