@@ -29,14 +29,18 @@
     updateFlameButtons();
   }
   function updateFlameButtons() {
+    const christmasMode = document.documentElement.classList.contains("christmas-theme");
+    const reactionEmoji = christmasMode ? "❄️" : "🔥";
+    const reactionName = christmasMode ? "flocon" : "flamme";
     document.querySelectorAll(".match-flame-button").forEach(button => {
       const key = button.dataset.flameKey;
       const count = flameCounts.get(key) || 0;
       const active = myFlames.has(key);
       button.classList.toggle("is-active", active);
-      button.innerHTML = '<span class="match-flame-emoji" aria-hidden="true">❄️</span><span class="match-flame-count">' + count + '</span>';
+      button.innerHTML = '<span class="match-flame-emoji" aria-hidden="true">' + reactionEmoji + '</span><span class="match-flame-count">' + count + '</span>';
       button.setAttribute("aria-pressed", String(active));
-      button.title = flameSession ? (active ? "Retirer ton flocon" : "Envoyer un flocon") : "Connecte-toi pour envoyer un flocon";
+      button.title = flameSession ? (active ? "Retirer ta " + reactionName : "Envoyer une " + reactionName) : "Connecte-toi pour envoyer une " + reactionName;
+      button.setAttribute("aria-label", "Envoyer une " + reactionName + " à ce match");
     });
   }
   async function handleFlameClick(button) {
@@ -789,6 +793,8 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
   }
 
    initMatchFilters();
+   const themeObserver = new MutationObserver(() => updateFlameButtons());
+   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
    loadFlameState();
    if (supabase) supabase.auth.onAuthStateChange((_event, session) => {
      flameSession = session;
