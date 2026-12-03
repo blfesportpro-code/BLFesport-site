@@ -5071,3 +5071,35 @@ html.christmas-theme .hero-logo-frame{
 html.christmas-theme .news-banner .news-banner-default{display:none}
 html.christmas-theme .news-banner .news-banner-christmas{display:block}
 html.christmas-theme .news-banner{border-color:rgba(207,181,125,.42);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+
+
+/* Mode Noël — fonds des cartes d'annonces : neutralise les anciens dégradés violets */
+html.christmas-theme #newsGrid .news-card{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(151,42,52,.28),transparent 48%),
+    linear-gradient(145deg,rgba(35,67,46,.98),rgba(17,35,25,.99) 72%) !important;
+  border-color:rgba(207,181,125,.3) !important;
+}
+html.christmas-theme #newsGrid .news-card-important{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(157,43,53,.34),transparent 48%),
+    linear-gradient(145deg,rgba(92,35,42,.96),rgba(20,62,40,.99) 72%) !important;
+  border-color:rgba(218,184,113,.58) !important;
+}
+html.christmas-theme #newsGrid .news-card:after{
+  background:#2e8756 !important;
+  opacity:.22 !important;
+}
+html.christmas-theme #newsGrid .news-card-important:before{
+  background:linear-gradient(90deg,#9d2937,#d8b66f,#286b49) !important;
+}
+html.christmas-theme #newsGrid .news-kind-important{
+  background:rgba(143,41,56,.3) !important;
+  border-color:rgba(218,184,113,.42) !important;
+  color:#f0d39a !important;
+}
+html.christmas-theme #newsGrid .news-arrow{
+  background:rgba(35,105,64,.28) !important;
+  border-color:rgba(207,181,125,.32) !important;
+  color:#e4c27e !important;
+}
