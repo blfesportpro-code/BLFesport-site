@@ -820,107 +820,18 @@ nav?.querySelectorAll("a").forEach(link => {
    COMPTEURS ANIMÉS
 ========================= */
 
-const counters = document.querySelectorAll(".count-up");
-
-const counterObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-
-    const counter = entry.target;
-    const target = Number(counter.dataset.target);
-    const duration = 1200;
-    const start = performance.now();
-
-    const updateCounter = now => {
-      const progress = Math.min((now - start) / duration, 1);
-      const value = Math.floor(progress * target);
-
-      counter.textContent = String(value).padStart(2, "0");
-
-      if (progress < 1) {
-        requestAnimationFrame(updateCounter);
-      } else {
-        counter.textContent = String(target).padStart(2, "0");
-      }
-    };
-
-    requestAnimationFrame(updateCounter);
-    counterObserver.unobserve(counter);
-  });
-}, {
-  threshold: 0.5
+// Les compteurs gardent directement leur valeur finale au chargement.
+// Cela évite le retour visuel à zéro à chaque actualisation.
+document.querySelectorAll(".count-up").forEach(counter => {
+  const target = Number(counter.dataset.target);
+  if (Number.isFinite(target)) {
+    counter.textContent = String(target).padStart(2, "0");
+  }
 });
-
-counters.forEach(counter => counterObserver.observe(counter));
     
-    /* =========================
-       ANIMATIONS AU DÉFILEMENT
-    ========================= */
+    // Pas d'animation qui masque puis révèle les textes au rechargement.
+    // Les contenus restent visibles immédiatement sur toutes les pages.
 
-    const revealTargets = [
-      ".hero-copy",
-      ".hero-visual",
-      ".hero-logo-frame",
-      ".section-heading",
-      ".news-card",
-      ".next-match",
-      ".match-row",
-      ".stat-box",
-      ".roster-card",
-      ".media-card",
-      ".video-card",
-      ".staff-card",
-      ".partner-card",
-      ".shop-card",
-      ".community-panel",
-      ".supporter-card",
-      ".decal-content",
-      ".supporters-community",
-      ".live-event-box",
-      ".home-result-card"
-    ].join(", ");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.08,
-        rootMargin: "0px 0px -35px 0px"
-      });
-
-     const observeRevealElements = () => {
-  document.querySelectorAll(revealTargets).forEach(element => {
-    if (!element.classList.contains("reveal")) {
-      element.classList.add("reveal");
-    }
-
-    if (!element.classList.contains("visible")) {
-      observer.observe(element);
-    }
-  });
-};
-
-      observeRevealElements();
-
-      const mutationObserver = new MutationObserver(() => {
-        observeRevealElements();
-      });
-
-      mutationObserver.observe(document.body, {
-        childList: true,
-        subtree: true
-      });
-
-    } else {
-      document.querySelectorAll(revealTargets).forEach(element => {
-        element.classList.add("visible");
-      });
-    }
   }
 
   document.addEventListener("DOMContentLoaded", setup);
