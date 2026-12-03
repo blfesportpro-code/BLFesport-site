@@ -250,6 +250,7 @@
       updateAuthUI(session);
       renderMatches();
       renderProfile();
+      await loadLeaderboardAvatars();
       renderLeaderboard(payload.leaderboard || []);
       const totals = $("#predictionTotals");
       if (totals) totals.textContent = (payload.totals?.participants || 0) + " participants · " +
@@ -371,17 +372,34 @@
       renderMatches();
     }
   }
+  let leaderboardAvatars = {};
+  async function loadLeaderboardAvatars() {
+    if (!supabaseClient) return;
+    const { data, error } = await supabaseClient.from("profiles").select("pseudo,avatar_url");
+    if (error) {
+      console.warn("BLF leaderboard avatars:", error.message);
+      return;
+    }
+    leaderboardAvatars = Object.fromEntries((data || [])
+      .filter(profile => profile.pseudo)
+      .map(profile => [String(profile.pseudo).trim().toLowerCase(), profile.avatar_url || ""]));
+  }
   function renderLeaderboard(rows) {
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
       return;
     }
-    leaderboardHost.innerHTML = rows.map(item =>
-      '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
-      '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
-      '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
-      '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>'
-    ).join("");
+    leaderboardHost.innerHTML = rows.map(item => {
+      const avatar = leaderboardAvatars[String(item.pseudo || "").trim().toLowerCase()];
+      const initials = String(item.pseudo || "BLF").trim().slice(0,2).toUpperCase();
+      return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
+        '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
+        (avatar
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy">'
+          : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
+        '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
+        '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
+    }).join("");
   }
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(({ data, error }) => {
