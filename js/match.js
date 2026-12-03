@@ -166,6 +166,7 @@
   };
 
  let discordMatches = [];
+  let discordMatchesLoadError = false;
   let discordScheduledEvents = [];
   let airtableMatches = [];
   let selectedMatchDetails = null;
@@ -181,6 +182,8 @@ async function loadDiscordMatches() {
     }
 
     const matches = await response.json();
+    if (!Array.isArray(matches)) throw new Error("Réponse Discord invalide.");
+    discordMatchesLoadError = false;
 
     discordMatches = Array.isArray(matches)
       ? matches.map(match => ({
@@ -198,7 +201,8 @@ console.log("Résultats Discord chargés :", discordMatches.length);
     render();
   } catch (error) {
     console.error("Impossible de charger les résultats Discord :", error);
-    // Même si l'API Discord est indisponible, afficher les données locales/Airtable.
+    discordMatches = [];
+    discordMatchesLoadError = true;
     render();
   }
 }
@@ -231,29 +235,12 @@ function sortMatchesNewestFirst(a, b) {
   
    
 function activeMatches() {
-  const local = (data.matches || [])
-    .filter(match => !match.example);
-
-  const scheduledEvents = discordScheduledEvents
-    .filter(event => {
-      const start = new Date(event.date).getTime();
-      return Number.isFinite(start) && start > 0 && ![3, 4].includes(Number(event.discordStatus));
-    });
-  const externalMatches = [...airtableMatches, ...discordMatches, ...scheduledEvents];
-  const localWithoutExternalDuplicate = local.filter(localMatch => {
-    return !externalMatches.some(externalMatch => {
-      const sameOpponent =
-        String(localMatch.opponent || "").trim().toLowerCase() ===
-        String(externalMatch.opponent || "").trim().toLowerCase();
-      const sameResult = String(localMatch.result || "") === String(externalMatch.result || "");
-      const sameDate = Math.abs(
-        new Date(localMatch.date).getTime() - new Date(externalMatch.date).getTime()
-      ) < 60000;
-      return sameOpponent && sameResult && sameDate;
-    });
-  });
-
-  return [...externalMatches, ...localWithoutExternalDuplicate];
+  // Seules les données fraîchement récupérées depuis Discord sont affichées.
+  // Aucun ancien match local ou Airtable ne sert de solution de secours.
+  return [...discordMatches, ...discordScheduledEvents.filter(event => {
+    const start = new Date(event.date).getTime();
+    return Number.isFinite(start) && start > 0 && ![3, 4].includes(Number(event.discordStatus));
+  })];
 }
 
 
@@ -503,6 +490,11 @@ function renderMatchDetails(match) {
     let statsMatches = matches;
 
     if (list) {
+      if (discordMatchesLoadError) {
+        list.innerHTML = empty("Problème de connexion : impossible de récupérer les matchs depuis Discord. Réessaie plus tard.");
+        const toggle = $("#matchListToggle");
+        if (toggle) toggle.style.display = "none";
+      } else {
       const recent = matches
         .filter(match => match.status === "finished" || (Number.isFinite(new Date(match.date).getTime()) && new Date(match.date).getTime() < now.getTime()))
         .sort(sortMatchesNewestFirst);
@@ -677,6 +669,8 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
     renderMatches();
   };
 }
+      }
+    }
 
 }
     
