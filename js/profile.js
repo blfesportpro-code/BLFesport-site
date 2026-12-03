@@ -53,16 +53,13 @@
     const historyHost=$("#profileHistory");
     if(historyHost) historyHost.innerHTML='<p class="profile-muted">Chargement de ton historique…</p>';
     try{
-      const response=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
-      const payload=await response.json();
-      if(!response.ok) throw new Error(payload.error||"Impossible de charger tes statistiques.");
-      const predictions=Array.isArray(payload.myPredictions)?payload.myPredictions:[];
       let {data:profile,error}=await client.from("profiles").select("id,pseudo,avatar_url").eq("id",session.user.id).maybeSingle();
       if(error) throw error;
       if(!profile){
-        const legacyPseudo=predictions.map(x=>String(x.pseudo||"").trim()).find(Boolean)||"";
+        let legacyPseudo="";
+        try { legacyPseudo=localStorage.getItem("blfesport_prediction_pseudo")||""; } catch {}
         if(legacyPseudo){
-          const inserted=await client.from("profiles").insert({id:session.user.id,pseudo:legacyPseudo}).select("id,pseudo,avatar_url").single();
+          const inserted=await client.from("profiles").insert({id:session.user.id,pseudo:legacyPseudo.trim()}).select("id,pseudo,avatar_url").single();
           if(inserted.error && inserted.error.code!=="23505") throw inserted.error;
           if(inserted.data) profile=inserted.data;
           else {
@@ -72,6 +69,10 @@
           }
         }
       }
+      const response=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
+      const payload=await response.json();
+      if(!response.ok) throw new Error(payload.error||"Impossible de charger tes statistiques.");
+      const predictions=Array.isArray(payload.myPredictions)?payload.myPredictions:[];
       currentProfile=profile||null;
       const pseudo=profile?.pseudo||"";
       if(pseudoInput){pseudoInput.value=pseudo;pseudoInput.readOnly=Boolean(pseudo);pseudoInput.disabled=Boolean(pseudo);}
