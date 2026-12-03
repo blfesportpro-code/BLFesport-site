@@ -4522,3 +4522,57 @@ body.blf-profile-open{overflow:hidden}
 .blf-discord-header:hover{border-color:#d8a4ff;color:#fff;box-shadow:0 0 20px rgba(173,90,225,.35)}
 .site-header>.blf-discord-header+.blf-user-avatar{margin-left:10px}
 @media(max-width:760px){.site-header>.blf-discord-header{position:absolute;right:116px;top:14px;width:40px;height:40px;flex-basis:40px;margin:0}.site-header>.blf-user-avatar{right:68px}}
+
+
+/* BLFesport — pronostics épurés, inspiration interface sportive */
+#predictionCenter.predictions-section{padding-top:58px}
+#predictionCenter>.section-heading{margin-bottom:20px}
+#predictionCenter>.section-heading h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em}
+#predictionCenter>.section-heading p{max-width:520px;color:#b8c5d9;font-size:13px}
+#predictionCenter .prediction-rules{gap:8px;margin-bottom:16px}
+#predictionCenter .prediction-rules>span{flex:0 1 auto;padding:8px 12px;border:1px solid rgba(151,177,218,.16);border-radius:6px;background:rgba(13,31,62,.62);color:#c5d0e2;font-size:10px}
+#predictionCenter .prediction-rules strong{min-width:22px;height:22px;border-radius:4px;background:rgba(105,150,219,.16);color:#d8e6ff;font-size:11px}
+#predictionCenter .prediction-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+#predictionCenter .prediction-main,#predictionCenter .prediction-side{padding:18px 20px;border:1px solid rgba(148,174,214,.16);border-radius:8px;background:#0b1d3d;box-shadow:none}
+#predictionCenter .prediction-panel-heading{margin-bottom:14px}
+#predictionCenter .prediction-panel-heading small{color:#8da9d4;font-size:9px;letter-spacing:1.2px}
+#predictionCenter .prediction-panel-heading h3{font-size:21px;color:#fff}
+#predictionCenter .prediction-live-mark{padding:6px 9px;border-radius:4px;background:rgba(67,180,128,.12);color:#8de0b5}
+#predictionCenter .prediction-matches{gap:12px}
+#predictionCenter .prediction-match-card{padding:16px 18px;border:1px solid rgba(148,174,214,.15);border-radius:6px;background:#10264d;box-shadow:none}
+#predictionCenter .prediction-match-card:hover{transform:none;border-color:rgba(126,171,237,.4)}
+#predictionCenter .prediction-match-meta{color:#aabbd6;font-size:10px}
+#predictionCenter .prediction-match-meta span:first-child{padding:4px 7px;border-radius:3px;background:rgba(110,153,216,.12);color:#cbdcff}
+#predictionCenter .prediction-match-bottom{display:flex;justify-content:space-between;align-items:center;margin:8px 0 15px;color:#d9e3f3;font-size:11px}
+#predictionCenter .prediction-vote-status{color:#8de0b5;font-size:9px}
+#predictionCenter .prediction-team-choices{gap:10px}
+#predictionCenter .prediction-team-choice{min-height:112px;padding:12px 10px;border:1px solid rgba(171,193,226,.22);border-radius:5px;background:#0b1d3d;box-shadow:none}
+#predictionCenter .prediction-team-choice.opponent{background:#0b1d3d;border-color:rgba(171,193,226,.22)}
+#predictionCenter .prediction-team-choice:hover:not(:disabled){transform:none;border-color:#9bbcf0;background:#17345f}
+#predictionCenter .prediction-team-choice.is-selected{border-color:#9bc1ff;background:#183761}
+#predictionCenter .prediction-team-choice img{width:58px;height:58px}
+#predictionCenter .prediction-team-choice strong{font-size:12px;color:#fff}
+#predictionCenter .prediction-team-choice small{font-size:8px;color:#9eb8e0;letter-spacing:.8px}
+#predictionCenter .prediction-vote-results{margin-top:12px;padding:10px 12px;border-radius:4px;background:rgba(4,15,34,.35)}
+#predictionCenter .prediction-vote-label{font-size:10px;color:#c7d4e8}
+#predictionCenter .prediction-vote-track{height:5px}
+#predictionCenter .prediction-vote-percentages{font-size:9px;color:#aabbd6}
+#predictionCenter .prediction-vote-closed{padding:13px;text-align:center;border:1px solid rgba(171,193,226,.16);border-radius:4px;color:#aabbd6}
+#predictionCenter .prediction-privacy,#predictionCenter .prediction-footnote{color:#9eafca;font-size:10px}
+#predictionCenter .prediction-side{padding:15px 18px}
+#predictionCenter .prediction-side .prediction-panel-heading{margin-bottom:10px}
+#predictionCenter .prediction-leaderboard-toggle{width:auto;min-width:190px;min-height:38px;padding:9px 14px;border:1px solid rgba(171,193,226,.35);border-radius:4px;background:transparent;color:#e5edfa;font-size:10px}
+#predictionCenter .prediction-leaderboard-toggle:hover{background:rgba(130,166,220,.12)}
+#predictionCenter .prediction-leaderboard-content{margin-top:10px}
+#predictionCenter .prediction-account-toggle{border-radius:5px;background:rgba(255,255,255,.025)}
+@media(max-width:760px){
+ #predictionCenter.predictions-section{padding-top:40px}
+ #predictionCenter>.section-heading h2{font-size:32px}
+ #predictionCenter .prediction-main,#predictionCenter .prediction-side{padding:13px}
+ #predictionCenter .prediction-rules>span{flex:1 1 100%}
+ #predictionCenter .prediction-match-card{padding:13px 11px}
+ #predictionCenter .prediction-team-choice{min-height:104px;padding:10px 5px}
+ #predictionCenter .prediction-team-choice img{width:50px;height:50px}
+ #predictionCenter .prediction-team-choice strong{font-size:10px}
+ #predictionCenter .prediction-leaderboard-toggle{width:100%}
+}
