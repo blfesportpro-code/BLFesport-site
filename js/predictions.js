@@ -222,10 +222,10 @@
       if (sessionResult.error) throw sessionResult.error;
       const session = sessionResult.data?.session || null;
       updateAuthUI(session);
-      const url = session?.user?.id
-        ? API + "?participant=" + encodeURIComponent(session.user.id)
-        : API;
-      const response = await fetch(url,{cache:"no-store"});
+      const headers = session?.access_token
+        ? { authorization:"Bearer " + session.access_token }
+        : {};
+      const response = await fetch(API,{cache:"no-store",headers});
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Service temporairement indisponible.");
       currentMatches = Array.isArray(payload.matches) ? payload.matches : [];
