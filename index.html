@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
 
   
-  <link rel="stylesheet" href="css/style.css?v=20261203-user-profile2">
+  <link rel="stylesheet" href="css/style.css?v=20261203-reset-profile">
 
   <script defer src="js/data.js"></script>
   <script defer src="js/match.js?v=20261202-render-fix2"></script>
@@ -96,19 +96,7 @@
         <svg class="discord-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-4 0l-.5-1a17 17 0 0 0-4.2 1.3C3.7 9 3 12.7 3.3 16.4a17 17 0 0 0 5.2 2.6l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.3-.7-7.9-5-11.2ZM8.8 14.2c-.7 0-1.3-.7-1.3-1.6S8.1 11 8.8 11s1.3.7 1.3 1.6-.6 1.6-1.3 1.6Zm6.4 0c-.7 0-1.3-.7-1.3-1.6s.6-1.6 1.3-1.6 1.3.7 1.3 1.6-.6 1.6-1.3 1.6Z"/></svg>
         Rejoindre BLF <span>↗</span>
       </a>
-    </nav>
-
-    <button class="blf-user-avatar" id="blfUserAvatar" type="button" aria-label="Ouvrir mon profil" hidden><span id="blfUserAvatarLabel">BLF</span></button>
-    <section class="blf-profile-overlay" id="blfProfileOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="blfProfilePageTitle">
-      <div class="blf-profile-page">
-        <div class="blf-profile-page-header">
-          <div><span class="eyebrow">ESPACE PERSONNEL BLFESPORT</span><h2 id="blfProfilePageTitle">Mon profil</h2></div>
-          <button type="button" class="blf-profile-close" id="blfProfileClose" aria-label="Fermer mon profil">×</button>
-        </div>
-        <div id="blfProfilePageContent"></div>
-      </div>
-    </section>
-  </header>
+    </nav>  </header>
 
   <main>
     <!-- ACCUEIL -->
@@ -224,12 +212,7 @@
           </div>
           <div id="predictionMatches" class="prediction-matches">
             <div class="empty-state">Chargement des prochains matchs…</div>
-          </div>
-          <div class="prediction-guest-cta" id="predictionGuestCta" hidden>
-            <p>Connecte-toi pour voter et retrouver tes statistiques personnelles.</p>
-            <button type="button" class="button button-primary" id="predictionGuestLogin">SE CONNECTER / CRÉER UN COMPTE</button>
-          </div>
-          <div class="prediction-account" id="mon-espace-pronostics" hidden>
+          </div>          <div class="prediction-account" id="mon-espace-pronostics" hidden>
             <div class="prediction-account-menu" id="predictionAccountMenu" hidden>
               <section class="prediction-profile-recovery" aria-label="Gestion du profil">
                 <div class="recovery-heading">
@@ -461,6 +444,5 @@
     </div>
   </footer>
   <script defer src="js/assistant.js"></script>
-  <script defer src="js/profile-page.js?v=2"></script>
 </body>
 </html>
