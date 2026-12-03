@@ -4293,3 +4293,71 @@ body.blf-profile-open{overflow:hidden}
 }
 
 
+
+
+/* PROFIL UTILISATEUR — navigation et page dédiée */
+.blf-user-avatar{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border:1px solid rgba(204,151,255,.72);border-radius:50%;
+  background:linear-gradient(135deg,#7b35ad,#251331);color:#fff;
+  font:800 13px Inter,sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:0 0 18px rgba(151,70,204,.2);overflow:hidden;
+}
+.blf-user-avatar[hidden]{display:none}
+.blf-user-avatar:hover{border-color:#e3c2ff;box-shadow:0 0 22px rgba(173,90,225,.42)}
+.site-header>.blf-user-avatar{margin-left:14px}
+.prediction-guest-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin-top:20px;padding:20px 22px;border:1px solid rgba(180,111,220,.25);
+  border-radius:8px;background:linear-gradient(120deg,rgba(108,48,143,.2),rgba(255,255,255,.025));
+}
+.prediction-guest-cta[hidden]{display:none}
+.prediction-guest-cta>div{display:grid;gap:5px}
+.prediction-guest-cta strong{color:#fff;font:700 19px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.prediction-guest-cta span{color:#b9adbf;font-size:12px;line-height:1.6}
+.profile-page{padding:54px 0 90px;min-height:70vh}
+.profile-shell{width:min(100% - 36px,1000px);margin:0 auto}
+.profile-heading{margin-bottom:30px}
+.profile-heading h1{margin:8px 0 10px;color:#fff;font:800 clamp(38px,6vw,64px) "Barlow Condensed",sans-serif;text-transform:uppercase}
+.profile-heading p{max-width:620px;color:#b9adbf;line-height:1.7}
+.profile-panel{padding:clamp(20px,4vw,34px);border:1px solid rgba(180,111,220,.24);border-radius:10px;background:linear-gradient(145deg,#191020,#0c0911 78%);box-shadow:0 20px 60px #0005}
+.profile-auth{max-width:560px;margin:0 auto}
+.profile-auth h2,.profile-section-title{margin:0 0 8px;color:#fff;font:700 25px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.profile-muted{color:#a99daf;font-size:13px;line-height:1.65}
+.profile-label{display:block;margin:20px 0 8px;color:#c9b8d5;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.profile-input{width:100%;min-height:46px;padding:12px 14px;border:1px solid rgba(183,132,226,.3);border-radius:5px;background:#0b0810;color:#fff;font:14px Inter,sans-serif}
+.profile-auth-modes{display:flex;gap:8px;margin:20px 0}
+.profile-auth-modes button{flex:1;padding:12px;border:1px solid rgba(183,132,226,.25);border-radius:5px;background:#ffffff06;color:#b9adbf;font-size:11px;font-weight:800;cursor:pointer}
+.profile-auth-modes button.is-active{border-color:#ad68df;background:rgba(133,65,177,.2);color:#f1ddff}
+.profile-message{min-height:22px;margin-top:16px;color:#cbb6db;font-size:12px;line-height:1.5}
+.profile-user-top{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.profile-user-avatar{width:70px;height:70px;flex:0 0 70px;display:grid;place-items:center;border:2px solid #a95bd6;border-radius:50%;background:linear-gradient(135deg,#7b35ad,#251331);color:#fff;font:800 22px Inter,sans-serif}
+.profile-user-meta h2{margin:0 0 5px;color:#fff;font:800 28px "Barlow Condensed",sans-serif}
+.profile-user-meta p{margin:0;color:#a99daf;font-size:12px}
+.profile-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 32px}
+.profile-stat{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:16px;border:1px solid rgba(180,111,220,.2);border-radius:7px;background:#ffffff05}
+.profile-stat strong{color:#fff;font:800 30px "Barlow Condensed",sans-serif}
+.profile-stat span{color:#a99daf;font-size:9px;font-weight:800;letter-spacing:1px}
+.profile-history{margin-top:24px}
+.profile-history-list{display:grid;gap:9px;margin-top:14px}
+.profile-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:13px 15px;border:1px solid #ffffff12;border-radius:6px;background:#ffffff04}
+.profile-history-row strong{display:block;color:#fff;font-size:13px}
+.profile-history-row small{display:block;margin-top:4px;color:#988ba1;font-size:10px}
+.profile-history-choice{color:#cdb6e0;font-size:11px}
+.profile-history-result{font-size:11px;color:#b8a9c2;white-space:nowrap}
+.profile-history-result.is-win{color:#83d9a5}
+.profile-history-result.is-loss{color:#e89a9a}
+.profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.profile-divider{height:1px;margin:26px 0;background:#ffffff12}
+.profile-hidden{display:none!important}
+@media(max-width:760px){
+  .site-header>.blf-user-avatar{position:absolute;right:68px;top:14px;width:40px;height:40px;flex-basis:40px;margin:0}
+  .prediction-guest-cta{align-items:stretch;flex-direction:column;padding:17px}
+  .prediction-guest-cta .button{width:100%}
+  .profile-page{padding:36px 0 65px}
+  .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-stat:last-child{grid-column:span 2}
+  .profile-history-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .profile-history-choice{grid-column:1}
+  .profile-history-result{grid-column:2;grid-row:1 / span 2}
+}
