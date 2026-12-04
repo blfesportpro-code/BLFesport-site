@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
 
   
-  <link rel="stylesheet" href="css/style.css?v=20261204-christmas-auth-panel1">
+  <link rel="stylesheet" href="css/style.css?v=20261204-index-theme-toggle1">
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="js/data.js?v=20261203-matchfix4"></script>
@@ -100,6 +100,14 @@
     </nav>
     <a class="blf-user-avatar blf-user-avatar-link" id="blfUserAvatarLink" href="profil.html" aria-label="Ouvrir mon profil" hidden><span id="blfUserAvatarLinkLabel">BLF</span></a>
   </header>
+
+  <div class="christmas-theme-control-wrap section-wrap" aria-label="Préférences d’affichage">
+    <button type="button" class="christmas-theme-control" id="christmasThemeToggle" aria-pressed="true" aria-label="Désactiver le mode Noël">
+      <span aria-hidden="true">🎄</span>
+      <span>MODE NOËL</span>
+      <strong data-theme-state>Activé</strong>
+    </button>
+  </div>
 
   <main>
     <!-- ACCUEIL -->
