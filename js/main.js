@@ -17,10 +17,13 @@
     if (toggle) {
       toggle.setAttribute("aria-pressed", String(active));
       toggle.disabled = !christmasAvailable;
+      toggle.setAttribute("aria-label", christmasAvailable
+        ? (active ? "Désactiver le mode Noël" : "Activer le mode Noël")
+        : "Le thème de Noël est terminé pour cette année");
       const state = toggle.querySelector("[data-theme-state]");
       if (state) state.textContent = christmasAvailable ? (active ? "Activé" : "Désactivé") : "Terminé";
       toggle.classList.toggle("is-enabled", active);
-      if (!christmasAvailable) toggle.setAttribute("aria-label", "Le thème de Noël est terminé pour cette année");
+
     }
     syncChristmasGarland(active);
   };
