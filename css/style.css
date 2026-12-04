@@ -5212,3 +5212,74 @@ html.christmas-theme #homeResultsSection .home-results-grid::-webkit-scrollbar-t
 html.christmas-theme #homeResultsSection .home-results-grid::-webkit-scrollbar-thumb{
   background:linear-gradient(90deg,#9d2937,#286b49) !important;
 }
+
+
+/* MODE NOËL — bloc « Rejoins la compétition » et connexion/inscription */
+html.christmas-theme #predictionCenter .prediction-guest-cta{
+  background:linear-gradient(115deg,rgba(111,35,45,.42) 0%,rgba(22,76,47,.48) 100%) !important;
+  border-color:rgba(218,184,113,.48) !important;
+  box-shadow:0 10px 28px rgba(8,25,15,.2),inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+html.christmas-theme #predictionCenter .prediction-guest-cta strong,
+html.christmas-theme #predictionCenter .prediction-guest-cta span{
+  color:#f3eadc !important;
+}
+html.christmas-theme #predictionCenter .prediction-profile-recovery,
+html.christmas-theme #predictionCenter .prediction-account-menu{
+  color:#f3eadc !important;
+}
+html.christmas-theme #predictionCenter .recovery-icon{
+  background:linear-gradient(145deg,rgba(143,41,56,.48),rgba(35,99,66,.52)) !important;
+  border:1px solid rgba(218,184,113,.42) !important;
+  color:#f0d08c !important;
+}
+html.christmas-theme #predictionCenter .recovery-heading h3,
+html.christmas-theme #predictionCenter .prediction-profile-title h3{
+  color:#f7f0e5 !important;
+}
+html.christmas-theme #predictionCenter .recovery-heading p,
+html.christmas-theme #predictionCenter .recovery-restore-card>div>p,
+html.christmas-theme #predictionCenter .prediction-identity small,
+html.christmas-theme #predictionCenter .prediction-account-hint{
+  color:#c8d8c6 !important;
+}
+html.christmas-theme #predictionCenter .recovery-restore-card,
+html.christmas-theme #predictionCenter .prediction-profile-dashboard{
+  background:linear-gradient(145deg,rgba(105,37,46,.32),rgba(20,68,42,.38)) !important;
+  border-color:rgba(218,184,113,.34) !important;
+}
+html.christmas-theme #predictionCenter .recovery-restore-card label,
+html.christmas-theme #predictionCenter .prediction-identity label{
+  color:#e7c98e !important;
+}
+html.christmas-theme #predictionCenter .prediction-auth-modes button{
+  background:rgba(10,31,20,.72) !important;
+  border-color:rgba(207,181,125,.3) !important;
+  color:#d5dfd1 !important;
+}
+html.christmas-theme #predictionCenter .prediction-auth-modes button.is-active{
+  background:linear-gradient(110deg,#842936,#1d603d) !important;
+  border-color:rgba(224,190,120,.72) !important;
+  color:#fff5e3 !important;
+  box-shadow:0 4px 14px rgba(18,70,42,.22) !important;
+}
+html.christmas-theme #predictionCenter #predictionSendMagicLink,
+html.christmas-theme #predictionCenter #predictionGuestLogin{
+  background:linear-gradient(110deg,#8f2938 0%,#236342 100%) !important;
+  border-color:rgba(222,190,126,.52) !important;
+  color:#fff9ed !important;
+}
+html.christmas-theme #predictionCenter #predictionAuthStatus,
+html.christmas-theme #predictionCenter #predictionRecoveryMessage{
+  color:#d5dfd1 !important;
+}
+html.christmas-theme #predictionCenter .prediction-profile-stats>div{
+  background:linear-gradient(135deg,rgba(105,37,46,.28),rgba(20,68,42,.34)) !important;
+  border:1px solid rgba(218,184,113,.24) !important;
+}
+html.christmas-theme #predictionCenter .prediction-profile-stats strong{
+  color:#f0d08c !important;
+}
+html.christmas-theme #predictionCenter .prediction-profile-stats small{
+  color:#c8d8c6 !important;
+}
