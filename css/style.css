@@ -5283,3 +5283,51 @@ html.christmas-theme #predictionCenter .prediction-profile-stats strong{
 html.christmas-theme #predictionCenter .prediction-profile-stats small{
   color:#c8d8c6 !important;
 }
+
+
+/* Commande du thème de Noël visible dès le haut de l'accueil, sans compte requis */
+.christmas-theme-control-wrap{
+  display:flex;
+  justify-content:flex-end;
+  padding-top:14px;
+  padding-bottom:0;
+}
+.christmas-theme-control{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:38px;
+  padding:8px 13px;
+  border:1px solid rgba(179,75,255,.42);
+  border-radius:999px;
+  background:rgba(20,16,26,.88);
+  color:#e9d8f8;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.8px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.christmas-theme-control:hover{transform:translateY(-1px);border-color:rgba(179,75,255,.8)}
+.christmas-theme-control strong{
+  padding:4px 8px;
+  border-radius:999px;
+  background:rgba(179,75,255,.16);
+  color:#d7a2ff;
+  font-size:9px;
+}
+.christmas-theme-control:focus-visible{outline:2px solid #d7a2ff;outline-offset:3px}
+html.christmas-theme .christmas-theme-control-wrap{color:#f3eadc}
+html.christmas-theme .christmas-theme-control{
+  border-color:rgba(218,184,113,.52);
+  background:linear-gradient(110deg,rgba(105,37,46,.88),rgba(20,68,42,.92));
+  color:#fff5e3;
+}
+html.christmas-theme .christmas-theme-control strong{
+  background:rgba(218,184,113,.18);
+  color:#f0d08c;
+}
+@media(max-width:600px){
+  .christmas-theme-control-wrap{padding-top:10px}
+  .christmas-theme-control{min-height:36px;font-size:9px}
+}
