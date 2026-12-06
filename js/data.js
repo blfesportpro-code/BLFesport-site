@@ -17,7 +17,8 @@ window.BLF_DATA = {
     "nova esport": "assets/nova.png",
     "spiny esport": "assets/spiny.png",
     "shadow esport": "assets/shadow.png",
-    "voltrik esport": "assets/voltrik.png"
+    "voltrik esport": "assets/voltrik.png",
+    "atom esport": "assets/atom-esport.svg"
   },
   announcements: [
     {
