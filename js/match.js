@@ -160,6 +160,19 @@
     return value || "Roster à confirmer";
   };
 
+  // Le BO est déterminé par le nombre de manches gagnées dans le score final.
+  // 2 manches = BO3, 3 = BO5, 4 = BO7.
+  const getSeriesFormat = match => {
+    const score = String(match?.result || "").match(/^\s*(\d+)\s*[-–:]\s*(\d+)\s*$/);
+    if (score) {
+      const wins = Math.max(Number(score[1]), Number(score[2]));
+      if (wins === 2) return "BO3";
+      if (wins === 3) return "BO5";
+      if (wins === 4) return "BO7";
+    }
+    return match?.format || "";
+  };
+
   const getOpponentLogo = match => {
     const opponent = normalizeOpponentName(match?.opponent);
     const logos = data.opponentLogos || {};
@@ -216,7 +229,7 @@ async function loadDiscordMatches() {
         status: "finished",
         type: "friendly",
         competition: match.competition || "Scrim",
-        format: match.format || `BO${Array.isArray(match.games) ? match.games.length : 0}`
+        format: getSeriesFormat(match) || match.format || ""
       }));
 
 console.log("Résultats Discord chargés :", discordMatches.length);
@@ -361,7 +374,7 @@ function renderMatchDetails(match) {
       }).format(date)
     : "Heure non renseignée";
   const competition = match.competition || (match.type === "friendly" ? "Scrim" : "");
-  const format = match.format || (games.length ? `BO${games.length}` : "");
+  const format = getSeriesFormat(match) || (games.length ? "" : "");
   const statusLabel = match.status === "finished" ? "MATCH TERMINÉ" : "MATCH À VENIR";
   const playerNames = players.map(player => {
     if (typeof player === "string" || typeof player === "number") return String(player);
@@ -623,7 +636,7 @@ const renderMatchRows = items => items.map(match => {
       <div class="match-info match-extra">
         <span>${esc(rosterLabel)}</span>
         <span>${esc(match.competition || "Scrim")}</span>
-        <span>${esc(match.format || "Format à confirmer")}</span>
+        <span>${esc(getSeriesFormat(match) || "Format à confirmer")}</span>
       </div>
       <span class="match-status ${resultClass}">${statusLabel}</span>
       <button type="button" class="match-details-toggle" aria-expanded="false" onclick="
