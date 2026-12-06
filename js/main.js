@@ -259,22 +259,28 @@ const validUrl = value => {
 
     render(cached.length ? cached : normalize(localAnnouncements));
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    let requestInFlight = false;
+    let lastSuccessfulFetch = 0;
 
-    fetch(
-      "https://api.dispresso.co/api/espresso/servers/1305208753150365697/site-feed",
-      { signal: controller.signal, cache: "no-store" }
-    )
-      .then(response => {
+    const syncAnnouncements = async () => {
+      if (requestInFlight || document.visibilityState === "hidden") return;
+      requestInFlight = true;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const response = await fetch(
+          "https://api.dispresso.co/api/espresso/servers/1305208753150365697/site-feed",
+          { signal: controller.signal, cache: "no-store" }
+        );
         if (!response.ok) throw new Error("Flux Discord indisponible : " + response.status);
-        return response.json();
-      })
-      .then(feed => {
+
+        const feed = await response.json();
         const announcements = feed.announcements || feed.data?.announcements;
-        if (!Array.isArray(announcements) || !announcements.length) {
-          throw new Error("Aucune annonce exploitable.");
+        if (!Array.isArray(announcements)) {
+          throw new Error("Format du flux Discord invalide.");
         }
+
         const items = normalize(announcements);
         render(items);
         try {
@@ -282,9 +288,26 @@ const validUrl = value => {
         } catch (error) {
           console.warn("Impossible de sauvegarder les annonces.", error);
         }
-      })
-      .catch(error => console.warn("Flux Discord indisponible :", error))
-      .finally(() => clearTimeout(timeout));
+        lastSuccessfulFetch = Date.now();
+      } catch (error) {
+        console.warn("Synchronisation des annonces Discord impossible :", error);
+      } finally {
+        window.clearTimeout(timeout);
+        requestInFlight = false;
+      }
+    };
+
+    // Vérification immédiate, puis toutes les 15 secondes tant que la page est ouverte.
+    syncAnnouncements();
+    window.setInterval(syncAnnouncements, 15000);
+
+    // Actualisation immédiate lorsque le visiteur revient sur l'onglet.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" &&
+          Date.now() - lastSuccessfulFetch >= 15000) {
+        syncAnnouncements();
+      }
+    });
   }
 
   /* =========================
