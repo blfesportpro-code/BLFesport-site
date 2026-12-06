@@ -95,8 +95,65 @@
       : "Tu vas recevoir un lien sécurisé pour te connecter.");
   }));
   const setAuthStatus = message => {
-    if (authStatus) authStatus.textContent = message;
+    if (emailRateLimitUntil > Date.now()) return;
+    if (authStatus) {
+      authStatus.classList.remove("is-rate-limited");
+      authStatus.textContent = message;
+    }
   };
+  const EMAIL_RATE_LIMIT_KEY = "blfesport_email_rate_limit_until";
+  const EMAIL_RATE_LIMIT_ESTIMATE_MS = 60 * 60 * 1000;
+  let emailRateLimitUntil = 0;
+  let emailRateLimitTimer = null;
+  const formatCountdown = milliseconds => {
+    const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  };
+  const startEmailRateLimitCountdown = () => {
+    let savedUntil = 0;
+    try { savedUntil = Number(localStorage.getItem(EMAIL_RATE_LIMIT_KEY)) || 0; } catch {}
+    emailRateLimitUntil = savedUntil > Date.now()
+      ? savedUntil
+      : Date.now() + EMAIL_RATE_LIMIT_ESTIMATE_MS;
+    try { localStorage.setItem(EMAIL_RATE_LIMIT_KEY, String(emailRateLimitUntil)); } catch {}
+    if (!authStatus) return;
+    if (emailRateLimitTimer) window.clearInterval(emailRateLimitTimer);
+    authStatus.classList.add("is-rate-limited");
+    authStatus.innerHTML =
+      '<span class="prediction-rate-limit-message">L\'envoi de cet e-mail est momentanément indisponible.</span>' +
+      '<span class="prediction-rate-limit-countdown">Une nouvelle tentative sera possible dans : <strong id="predictionEmailRateLimitTimer">60:00</strong></span>' +
+      '<span class="prediction-rate-limit-thanks">Merci de votre compréhension.</span>' +
+      '<small class="prediction-rate-limit-note">Délai indicatif ; le rétablissement du service peut intervenir plus tôt.</small>';
+    const timerNode = $("#predictionEmailRateLimitTimer");
+    const updateCountdown = () => {
+      const remaining = emailRateLimitUntil - Date.now();
+      if (remaining <= 0) {
+        window.clearInterval(emailRateLimitTimer);
+        emailRateLimitTimer = null;
+        emailRateLimitUntil = 0;
+        try { localStorage.removeItem(EMAIL_RATE_LIMIT_KEY); } catch {}
+        if (sendMagicLinkButton) sendMagicLinkButton.disabled = false;
+        setAuthStatus("Le délai estimé est écoulé. Une nouvelle tentative peut être effectuée.");
+        return;
+      }
+      if (timerNode) timerNode.textContent = formatCountdown(remaining);
+    };
+    if (sendMagicLinkButton) sendMagicLinkButton.disabled = true;
+    updateCountdown();
+    emailRateLimitTimer = window.setInterval(updateCountdown, 1000);
+  };
+  const isEmailRateLimitError = error => {
+    const details = String(error?.message || "") + " " + String(error?.code || "");
+    return error?.status === 429 ||
+      /email.*rate.?limit|rate.?limit.*email|over_email_send_rate_limit/i.test(details);
+  };
+  try {
+    const savedUntil = Number(localStorage.getItem(EMAIL_RATE_LIMIT_KEY)) || 0;
+    if (savedUntil > Date.now()) startEmailRateLimitCountdown();
+    else localStorage.removeItem(EMAIL_RATE_LIMIT_KEY);
+  } catch {}
   const getAccessToken = async () => {
     if (!supabaseClient) throw new Error("Le service de connexion n'a pas pu être chargé. Actualise la page.");
     const { data, error } = await supabaseClient.auth.getSession();
@@ -151,9 +208,10 @@
         ? "Lien de confirmation envoyé. Ouvre-le depuis ta boîte mail pour activer ton compte."
         : "Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
     } catch (error) {
-      setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
+      if (isEmailRateLimitError(error)) startEmailRateLimitCountdown();
+      else setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
     } finally {
-      sendMagicLinkButton.disabled = false;
+      if (emailRateLimitUntil <= Date.now()) sendMagicLinkButton.disabled = false;
     }
   });
 
