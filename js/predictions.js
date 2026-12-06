@@ -212,7 +212,9 @@
     if (history) history.innerHTML = myPredictions.length ? myPredictions.map(item =>
       '<div class="prediction-history-row"><span><strong>' + esc(predictionMatchLabel(item)) +
       '</strong><small>' + esc(item.date ? dateLabel(item.date) : "Date non renseignée") +
-      '</small></span><span class="prediction-history-choice">' +
+      '</small><small class="prediction-history-roster">' +
+      esc(item.roster || "Roster non renseigné") +
+      '</small></span><span class="prediction-history-choice">'
       (item.winner === "blf" ? "BLFesport" : esc(cleanTeamName(item.opponent) || "Adversaire")) +
       '</span><b class="prediction-history-result ' +
       (String(item.status || "").toLowerCase() === "gagné" ? "is-win" :
