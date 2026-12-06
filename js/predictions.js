@@ -394,7 +394,10 @@
     }
     leaderboardAvatars = Object.fromEntries((data || [])
       .filter(profile => profile.pseudo)
-      .map(profile => [String(profile.pseudo).trim().toLowerCase(), profile.avatar_url || ""]));
+      .map(profile => [
+        String(profile.pseudo).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase(),
+        String(profile.avatar_url || "").trim()
+      ]));
   }
   function renderLeaderboard(rows) {
     if (!rows.length) {
@@ -402,12 +405,13 @@
       return;
     }
     leaderboardHost.innerHTML = rows.map(item => {
-      const avatar = leaderboardAvatars[String(item.pseudo || "").trim().toLowerCase()];
+      const avatarKey = String(item.pseudo || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
+      const avatar = leaderboardAvatars[avatarKey];
       const initials = String(item.pseudo || "BLF").trim().slice(0,2).toUpperCase();
       return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
         '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy">'
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'prediction-rank-avatar prediction-rank-avatar-fallback\',textContent:\' ' + esc(initials) + '\'}))">'
           : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
         '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
