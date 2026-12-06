@@ -5331,3 +5331,12 @@ html.christmas-theme .christmas-theme-control strong{
   .christmas-theme-control-wrap{padding-top:10px}
   .christmas-theme-control{min-height:36px;font-size:9px}
 }
+
+
+/* BLF Predictions — professional email rate-limit notice */
+.prediction-message.is-rate-limited{display:grid;gap:7px;padding:13px 15px;border:1px solid rgba(198,155,228,.22);border-left:2px solid #bd8df0;border-radius:5px;background:linear-gradient(110deg,rgba(117,48,158,.12),rgba(255,255,255,.018));color:#e9e0ef}
+.prediction-rate-limit-message{font-size:12px;font-weight:650;line-height:1.5;color:#f2eaf7}
+.prediction-rate-limit-countdown{font-size:11px;line-height:1.5;color:#b9a9c5}
+.prediction-rate-limit-countdown strong{display:inline-block;margin-left:4px;color:#d9b8f4;font:700 17px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.6px}
+.prediction-rate-limit-thanks{font-size:10px;color:#a99daf}
+.prediction-rate-limit-note{font-size:9px;line-height:1.45;color:#85788f}
