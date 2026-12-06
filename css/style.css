@@ -5397,3 +5397,80 @@ html.christmas-theme .christmas-theme-control strong{
   .match-row > .match-details-content,
   .match-row > .match-replay { grid-column: 1 / -1; }
 }
+
+
+/* BLFesport — espacement des matchs et résultats desktop */
+@media (min-width: 761px) {
+  .match-row {
+    row-gap: 15px !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .match-details-toggle {
+    margin-top: 5px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Sur ordinateur, les résultats sont présentés en grille,
+     tandis que le carrousel mobile reste inchangé. */
+  #homeResultsGrid.home-results-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    scroll-snap-type: none !important;
+    padding: 0 !important;
+  }
+
+  #homeResultsGrid .home-result-card {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+    padding: 20px !important;
+  }
+
+  #homeResultsGrid .home-result-teams {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 8px !important;
+  }
+
+  #homeResultsGrid .home-result-team {
+    min-width: 0;
+    gap: 7px !important;
+  }
+
+  #homeResultsGrid .home-result-team--opponent {
+    justify-content: flex-end;
+  }
+
+  #homeResultsGrid .home-result-team strong {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  #homeResultsGrid .home-result-team img,
+  #homeResultsGrid .home-result-monogram {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  #homeResultsGrid .home-result-score {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  #homeResultsGrid.home-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
