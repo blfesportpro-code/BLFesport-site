@@ -155,6 +155,8 @@
     const roster = normalizeOpponentName(value);
     if (roster === "roster alkarab") return "ROSTER DREAM";
     if (["roster c", "roster academique"].includes(roster)) return "ROSTER ACADEMIQUE";
+    if (roster === "roster a") return "ROSTER A";
+    if (roster === "roster b") return "ROSTER B";
     return value || "Roster à confirmer";
   };
 
