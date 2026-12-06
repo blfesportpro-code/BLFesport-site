@@ -214,7 +214,7 @@
       '</strong><small>' + esc(item.date ? dateLabel(item.date) : "Date non renseignée") +
       '</small><small class="prediction-history-roster">' +
       esc(item.roster || "Roster non renseigné") +
-      '</small></span><span class="prediction-history-choice">'
+      '</small></span><span class="prediction-history-choice">' +
       (item.winner === "blf" ? "BLFesport" : esc(cleanTeamName(item.opponent) || "Adversaire")) +
       '</span><b class="prediction-history-result ' +
       (String(item.status || "").toLowerCase() === "gagné" ? "is-win" :
