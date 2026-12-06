@@ -133,9 +133,11 @@
     const rosterKey = rosterMatch?.[1]?.toUpperCase();
     return {
       roster: rosterKey
-        ? rosterKey === "ACADEMIQUE" || rosterKey === "C"
-          ? "ROSTER ACADEMIQUE"
-          : "ROSTER " + rosterKey
+        ? rosterKey === "ALKARAB"
+          ? "ROSTER DREAM"
+          : rosterKey === "ACADEMIQUE" || rosterKey === "C"
+            ? "ROSTER ACADEMIQUE"
+            : "ROSTER " + rosterKey
         : "BLFesport",
       format: formatMatch ? "BO" + formatMatch[1] : "Événement"
     };
@@ -148,6 +150,13 @@
       .replace(/[^a-z0-9]+/g, " ")
       .trim()
       .replace(/\s+/g, " ");
+
+  const formatRosterLabel = value => {
+    const roster = normalizeOpponentName(value);
+    if (roster === "roster alkarab") return "ROSTER DREAM";
+    if (["roster c", "roster academique"].includes(roster)) return "ROSTER ACADEMIQUE";
+    return value || "Roster à confirmer";
+  };
 
   const getOpponentLogo = match => {
     const opponent = normalizeOpponentName(match?.opponent);
@@ -335,9 +344,7 @@ function renderMatchDetails(match) {
   const players = Array.isArray(match.players) ? match.players : [];
   const games = Array.isArray(match.games) ? match.games : [];
   const rosterKey = normalizeOpponentName(match.roster || "");
-  const roster = ["roster c", "roster academique"].includes(rosterKey)
-    ? "ROSTER ACADEMIQUE"
-    : (match.roster || "Roster non renseigné");
+  const roster = formatRosterLabel(match.roster || "Roster non renseigné");
   const opponent = match.opponent || "Adversaire non renseigné";
   const date = match.date ? new Date(match.date) : null;
   const validDate = date && !Number.isNaN(date.getTime());
@@ -581,9 +588,7 @@ const renderMatchRows = items => items.map(match => {
   const statusLabel = match.status === "finished"
     ? esc(match.result || "Résultat à renseigner")
     : "À venir";
-  const rosterLabel = ["roster c", "roster academique"].includes(normalizeOpponentName(match.roster))
-    ? "ROSTER ACADEMIQUE"
-    : (match.roster || "Roster à confirmer");
+  const rosterLabel = formatRosterLabel(match.roster);
 
   let replay = "";
   if (match.replayUrl && validUrl(match.replayUrl)) {
@@ -778,7 +783,7 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
                 <span class="home-result-status ${status}">${statusText}</span>
               </div>
               <div class="home-result-info">
-                <span>${esc(["roster c", "roster academique"].includes(normalizeOpponentName(match.roster)) ? "ROSTER ACADEMIQUE" : (match.roster || "BLFesport"))}</span>
+                <span>${esc(formatRosterLabel(match.roster || "BLFesport"))}</span>
                 <span>${esc(formatDate(match.date))}</span>
               </div>
             </article>
