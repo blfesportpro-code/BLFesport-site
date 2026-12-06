@@ -387,7 +387,7 @@
   let leaderboardAvatars = {};
   async function loadLeaderboardAvatars() {
     if (!supabaseClient) return;
-    const { data, error } = await supabaseClient.from("profiles").select("pseudo,avatar_url");
+    const { data, error } = await supabaseClient.from("public_profiles").select("pseudo,avatar_url");
     if (error) {
       console.warn("BLF leaderboard avatars:", error.message);
       return;
