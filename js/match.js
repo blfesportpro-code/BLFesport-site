@@ -778,7 +778,7 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
                 <span class="home-result-status ${status}">${statusText}</span>
               </div>
               <div class="home-result-info">
-                <span>${esc(match.roster || "BLFesport")}</span>
+                <span>${esc(["roster c", "roster academique"].includes(normalizeOpponentName(match.roster)) ? "ROSTER ACADEMIQUE" : (match.roster || "BLFesport"))}</span>
                 <span>${esc(formatDate(match.date))}</span>
               </div>
             </article>
