@@ -777,14 +777,16 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
 
           return `
             <article class="home-result-card">
+              <div class="home-result-heading">
+                <span class="home-result-competition">${esc(match.competition || "Compétition")}</span>
+                <span class="home-result-status ${status}">${statusText}</span>
+              </div>
               <div class="home-result-teams">
                 <div class="home-result-team home-result-team--blf">
                   <img src="assets/blflogoneww.png" alt="Logo BLFesport">
                   <strong>BLFesport</strong>
                 </div>
-
                 <div class="home-result-score">${esc(score)}</div>
-
                 <div class="home-result-team home-result-team--opponent">
                   ${opponentLogo
                     ? `<img src="${esc(opponentLogo)}" alt="Logo ${esc(opponentName)}">`
@@ -793,13 +795,9 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
                   <strong>${esc(opponentName)}</strong>
                 </div>
               </div>
-              <div class="home-result-info">
-                <span>${esc(match.competition || "Compétition")}</span>
-                <span class="home-result-status ${status}">${statusText}</span>
-              </div>
-              <div class="home-result-info">
-                <span>${esc(formatRosterLabel(match.roster || "BLFesport"))}</span>
-                <span>${esc(formatDate(match.date))}</span>
+              <div class="home-result-footer">
+                <span class="home-result-roster">${esc(formatRosterLabel(match.roster || "BLFesport"))}</span>
+                <span class="home-result-date">${esc(formatDate(match.date))}</span>
               </div>
             </article>
           `;
