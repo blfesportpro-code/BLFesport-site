@@ -12,6 +12,7 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
   const cleanTeamName = value => String(value || "").replace(/\s*\([^)]*\)/g, "").trim();
+  const normalizeRosterLabel = value => /^(?:roster\s*)?c$/i.test(String(value || "").trim()) || /^roster\s*c$/i.test(String(value || "").trim()) || /^roster\s*academique$/i.test(String(value || "").trim()) ? "ROSTER ACADEMIQUE" : String(value || "").trim();
   const extractMatchInfo = value => {
     const source = String(value || "");
     const rosterMatch = source.match(/\bROSTER\s*(DREAM|ACADEMIQUE|A|B|C)\b/i);
@@ -279,7 +280,7 @@
       const previous = myPredictions.find(item => item.matchId === match.id);
       const opponentName = cleanTeamName(match.opponent);
       const metadata = extractMatchInfo(match.opponent);
-      const rosterLabel = metadata.roster || match.roster || "BLFesport";
+      const rosterLabel = metadata.roster || normalizeRosterLabel(match.roster) || "BLFesport";
       const formatLabel = metadata.format || match.format || "BO5";
       const voteCounts = match.votes || {};
       const blfVotes = Math.max(0,Number(voteCounts.blf) || 0);
