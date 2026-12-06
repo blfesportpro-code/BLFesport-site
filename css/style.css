@@ -5754,3 +5754,67 @@ html.christmas-theme .christmas-theme-control strong{
   #predictionCenter .prediction-team-choice.opponent { min-height: 118px; }
   #predictionCenter .prediction-team-choice img { width: 44px; height: 44px; }
 }
+
+
+/* Accueil — refonte complète des cartes de résultats */
+#homeResultsGrid .home-result-card {
+  min-width: 0; overflow: hidden; gap: 0; padding: 17px !important;
+  border: 1px solid rgba(164, 133, 255, .2); border-radius: 15px;
+  background: radial-gradient(ellipse at 50% -25%, rgba(139,92,246,.2), transparent 68%), linear-gradient(155deg,#1b1a2a 0%,#11121d 72%);
+}
+#homeResultsGrid .home-result-card::before {
+  content: ""; display: block; height: 2px; margin: -17px -17px 14px;
+  background: linear-gradient(90deg,transparent,#9b79ff 24%,#c4b1ff 50%,#9b79ff 76%,transparent); opacity: .8;
+}
+#homeResultsGrid .home-result-heading, #homeResultsGrid .home-result-footer {
+  display:flex; align-items:center; justify-content:space-between; min-width:0; gap:8px;
+}
+#homeResultsGrid .home-result-heading { margin-bottom:17px; }
+#homeResultsGrid .home-result-competition {
+  min-width:0; overflow:hidden; color:#c9c0e8; font-size:10px; font-weight:750;
+  letter-spacing:.09em; text-overflow:ellipsis; text-transform:uppercase; white-space:nowrap;
+}
+#homeResultsGrid .home-result-status { flex:0 0 auto; padding:5px 8px; font-size:8px; letter-spacing:.07em; }
+#homeResultsGrid .home-result-teams {
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:7px; min-height:122px;
+}
+#homeResultsGrid .home-result-team, #homeResultsGrid .home-result-team--opponent {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:0; gap:9px; text-align:center;
+}
+#homeResultsGrid .home-result-team img, #homeResultsGrid .home-result-monogram {
+  width:52px; height:52px; flex:0 0 52px; padding:5px; border:1px solid rgba(255,255,255,.09);
+  border-radius:13px; background:rgba(255,255,255,.045); object-fit:contain;
+}
+#homeResultsGrid .home-result-team strong {
+  display:-webkit-box; width:100%; max-width:100%; min-height:2.5em; overflow:hidden;
+  color:#f5f2ff; font-size:11px; font-weight:800; line-height:1.25;
+  overflow-wrap:break-word; text-overflow:ellipsis; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+}
+#homeResultsGrid .home-result-score {
+  padding:9px 10px; border:1px solid rgba(169,139,255,.22); border-radius:10px;
+  background:rgba(123,87,205,.14); box-shadow:0 0 22px rgba(139,92,246,.1);
+  color:#fff; font-size:clamp(20px,2vw,27px); font-weight:900; letter-spacing:.015em; line-height:1;
+}
+#homeResultsGrid .home-result-footer {
+  margin-top:15px; padding-top:12px; border-top:1px solid rgba(255,255,255,.09);
+  color:#aaa5bd; font-size:9px;
+}
+#homeResultsGrid .home-result-roster {
+  min-width:0; overflow:hidden; color:#d7ccff; font-weight:800; letter-spacing:.06em;
+  text-overflow:ellipsis; white-space:nowrap;
+}
+#homeResultsGrid .home-result-date { flex:0 0 auto; text-align:right; white-space:nowrap; }
+@media (max-width:760px) {
+  #homeResultsGrid .home-result-card { padding:15px !important; }
+  #homeResultsGrid .home-result-card::before { margin:-15px -15px 13px; }
+  #homeResultsGrid .home-result-teams { min-height:116px; gap:5px; }
+  #homeResultsGrid .home-result-team img, #homeResultsGrid .home-result-monogram { width:46px; height:46px; flex-basis:46px; }
+  #homeResultsGrid .home-result-team strong { font-size:10px; }
+  #homeResultsGrid .home-result-score { padding:8px 7px; font-size:21px; }
+}
+@media (max-width:360px) {
+  #homeResultsGrid .home-result-teams { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:3px; }
+  #homeResultsGrid .home-result-team img, #homeResultsGrid .home-result-monogram { width:40px; height:40px; flex-basis:40px; }
+  #homeResultsGrid .home-result-score { font-size:18px; }
+}
