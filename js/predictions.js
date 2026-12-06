@@ -257,13 +257,17 @@
       leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
     }
   });
-  const predictionMatchLabel = item => {
-    const knownMatch = [...currentMatches, ...(window.BLF_DATA?.matches || [])]
-      .find(match => String(match.id || "") === String(item.matchId || ""));
-    const opponent = cleanTeamName(
-      item.opponent || item.matchName || item.matchTitle ||
-      knownMatch?.opponent || knownMatch?.matchName || knownMatch?.title || ""
+  const getPredictionMatch = item => [...currentMatches, ...(window.BLF_DATA?.matches || [])]
+    .find(match => String(match.id || "") === String(item.matchId || ""));
+  const predictionOpponent = item => {
+    const knownMatch = getPredictionMatch(item);
+    return cleanTeamName(
+      knownMatch?.opponent || knownMatch?.matchName || knownMatch?.title ||
+      item.opponent || item.matchName || item.matchTitle || ""
     );
+  };
+  const predictionMatchLabel = item => {
+    const opponent = predictionOpponent(item);
     return opponent ? "BLFesport VS " + opponent : "Match BLFesport";
   };
   const renderProfile = () => {
@@ -292,7 +296,7 @@
       '</small><small class="prediction-history-roster">' +
       esc(item.roster || "Roster non renseigné") +
       '</small></span><span class="prediction-history-choice">' +
-      (item.winner === "blf" ? "BLFesport" : esc(cleanTeamName(item.opponent) || "Adversaire")) +
+      (item.winner === "blf" ? "BLFesport" : esc(predictionOpponent(item) || "Adversaire")) +
       '</span><b class="prediction-history-result ' +
       (String(item.status || "").toLowerCase() === "gagné" ? "is-win" :
        String(item.status || "").toLowerCase() === "perdu" ? "is-loss" : "") + '">' +
