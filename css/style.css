@@ -5340,3 +5340,60 @@ html.christmas-theme .christmas-theme-control strong{
 .prediction-rate-limit-countdown strong{display:inline-block;margin-left:4px;color:#d9b8f4;font:700 17px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.6px}
 .prediction-rate-limit-thanks{font-size:10px;color:#a99daf}
 .prediction-rate-limit-note{font-size:9px;line-height:1.45;color:#85788f}
+
+
+/* BLFesport — correction définitive des retours à la ligne dans les matchs */
+.match-team-name {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  gap: 5px;
+}
+.match-team-name strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-team-name span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.main-nav > a { white-space: nowrap; }
+
+@media (min-width: 761px) {
+  .match-row {
+    grid-template-columns: 100px minmax(210px, 1.25fr) minmax(170px, 1fr) 88px auto 34px !important;
+    gap: 12px;
+  }
+  .match-row > .match-date { grid-column: 1; }
+  .match-row > .match-teams { grid-column: 2; min-width: 0; flex-wrap: nowrap; }
+  .match-row > .match-extra { grid-column: 3; min-width: 0; }
+  .match-row > .match-status { grid-column: 4; white-space: nowrap; }
+  .match-row > .match-details-toggle { grid-column: 5; white-space: nowrap; }
+  .match-row > .match-flame-button { grid-column: 6; }
+  .match-row > .match-details-content,
+  .match-row > .match-replay { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .match-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto auto auto;
+    gap: 9px 10px !important;
+  }
+  .match-row > .match-date { grid-column: 1; grid-row: 1; }
+  .match-row > .match-teams {
+    grid-column: 1; grid-row: 2; flex-wrap: nowrap; min-width: 0;
+  }
+  .match-row > .match-info,
+  .match-row > .match-extra { grid-column: 1; grid-row: 3; min-width: 0; }
+  .match-row > .match-status { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .match-row > .match-details-toggle { grid-column: 1; grid-row: 4; justify-self: start; }
+  .match-row > .match-flame-button { grid-column: 2; grid-row: 4; justify-self: end; }
+  .match-row > .match-details-content,
+  .match-row > .match-replay { grid-column: 1 / -1; }
+}
