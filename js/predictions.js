@@ -505,6 +505,12 @@
     "thiboolt": 5
   };
   const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").split("").filter(char => { const code = char.charCodeAt(0); return code < 768 || code > 879; }).join("").trim().toLowerCase();
+  const leaderboardRole = pseudo => {
+    const key = normalizeLeaderboardPseudo(pseudo);
+    if (key === "bifyud_" || key === "bifyud") return "FONDATEUR";
+    if (key === "zaiox" || key === "zaiox_gaming") return "GÉRANT STAFF";
+    return "";
+  };
   function closeLeaderboardProfile() {
     document.getElementById("predictionLeaderboardProfileModal")?.remove();
   }
@@ -531,7 +537,7 @@
         '<div class="prediction-player-top">' +
           (avatar ? '<img src="' + esc(avatar) + '" alt="Photo de ' + esc(pseudo) + '">' :
             '<span class="prediction-player-avatar-fallback">' + esc(pseudo.trim().slice(0,2).toUpperCase()) + '</span>') +
-          '<div><small>PROFIL PRONOSTIQUEUR</small><h2 id="predictionPlayerTitle">' + esc(pseudo) + '</h2><p>Classement de la communauté BLFesport</p></div>' +
+          '<div><small>PROFIL PRONOSTIQUEUR</small><h2 id="predictionPlayerTitle">' + esc(pseudo) + '</h2><p>Classement de la communauté BLFesport</p>' + (leaderboardRole(pseudo) ? '<span class="blf-role-badge">' + esc(leaderboardRole(pseudo)) + '</span>' : '') + '</div>' +
         '</div>' +
         '<div class="prediction-player-stats">' +
           '<article><small>POSITION ACTUELLE</small><strong>#' + rank + '</strong></article>' +
@@ -596,16 +602,16 @@
         (avatar
           ? '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'
           : '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span></button>') +
-        '<button type="button" class="prediction-rank-name prediction-rank-name-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></button>' +
+        '<button type="button" class="prediction-rank-name prediction-rank-name-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><strong>' + esc(pseudo) + (leaderboardRole(pseudo) ? ' <span class="blf-role-badge">' + esc(leaderboardRole(pseudo)) + '</span>' : '') + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></button>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
     }).join("") + (() => {
       const myKey = normalizeLeaderboardPseudo(leaderboardMyPseudo);
       const myRow = myKey ? rows.find(row => normalizeLeaderboardPseudo(row.pseudo) === myKey) : null;
       if (!myRow || Number(myRow.rank) <= 10) return "";
       return '<div class="prediction-my-rank">' +
-        '<div><small>TON CLASSEMENT</small><strong>#' + Number(myRow.rank) + '</strong></div>' +
+        '<div><small>TA POSITION HORS TOP 10</small><strong>#' + Number(myRow.rank) + '</strong></div>' +
         '<div class="prediction-my-rank-name"><strong>' + esc(myRow.pseudo) + '</strong><small>' + esc(myRow.points) + ' PTS</small></div>' +
-        '<button type="button" data-leaderboard-profile="' + esc(myKey) + '">MON PROFIL</button>' +
+        '<button type="button" data-leaderboard-profile="' + esc(myKey) + '">VOIR MON PROFIL</button>' +
       '</div>';
     })() + (rows.length > 10
       ? '<button type="button" class="prediction-leaderboard-more" data-leaderboard-show-all aria-expanded="' + String(leaderboardShowAll) + '">' +
