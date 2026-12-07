@@ -8,8 +8,11 @@
   let userMovedAfterRestore = false;
   let scrollRestored = false;
   const readScrollPosition = () => {
-    try { return Math.max(0, Number(sessionStorage.getItem(SCROLL_POSITION_KEY)) || 0); }
-    catch { return 0; }
+    try {
+      const saved = sessionStorage.getItem(SCROLL_POSITION_KEY)
+        ?? sessionStorage.getItem("blfesport_scroll_position_v2:" + location.pathname + location.search);
+      return Math.max(0, Number(saved) || 0);
+    } catch { return 0; }
   };
   const saveScrollPosition = () => {
     try {
