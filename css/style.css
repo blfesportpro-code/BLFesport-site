@@ -7465,3 +7465,15 @@ html.christmas-theme .opponent-history-team-opponent img{border-color:rgba(218,1
 html.christmas-theme .opponent-history-score span{color:#e1bd79}
 html.christmas-theme .opponent-history-meta span{border-color:rgba(218,184,113,.2);background:rgba(35,99,66,.13);color:#d5d9c9}
 html.christmas-theme .opponent-history-result.draw{color:#f0d08c;border-color:rgba(218,184,113,.38);background:rgba(143,41,56,.1)}
+
+
+/* Historique adversaire — logos symétriques et score parfaitement centré */
+.opponent-history-matchup{grid-template-columns:minmax(0,1fr) minmax(72px,.48fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(7px,1.3vw,16px)!important}
+.opponent-history-team{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:7px!important;min-width:0!important;text-align:center!important}
+.opponent-history-team img,.opponent-history-team-opponent img{box-sizing:border-box!important;width:clamp(48px,5.5vw,62px)!important;height:clamp(48px,5.5vw,62px)!important;padding:7px!important;flex:0 0 auto!important;border:1px solid rgba(190,145,255,.28)!important;border-radius:13px!important;background:rgba(255,255,255,.055)!important;object-fit:contain!important}
+.opponent-history-team strong{display:block!important;max-width:100%!important;text-align:center!important}
+.opponent-history-score{width:100%!important;min-width:0!important;justify-items:center!important;align-content:center!important;text-align:center!important}
+.opponent-history-score strong{display:block!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+.opponent-history-hero-logos .opponent-history-opponent-logo{box-sizing:border-box;padding:7px;border:1px solid rgba(190,145,255,.32);border-radius:13px;background:rgba(255,255,255,.06)}
+html.christmas-theme .opponent-history-team img,html.christmas-theme .opponent-history-team-opponent img,html.christmas-theme .opponent-history-hero-logos .opponent-history-opponent-logo{border-color:rgba(218,184,113,.38)!important;background:rgba(35,99,66,.2)!important}
+@media(max-width:560px){.opponent-history-matchup{grid-template-columns:minmax(0,1fr) minmax(58px,.55fr) minmax(0,1fr)!important;gap:6px!important}.opponent-history-team img,.opponent-history-team-opponent img{width:44px!important;height:44px!important;padding:5px!important}}
