@@ -478,6 +478,7 @@
     }
   }
   let leaderboardAvatars = {};
+  let currentLeaderboardRows = [];
   async function loadLeaderboardAvatars() {
     if (!supabaseClient) return;
     const { data, error } = await supabaseClient.from("public_profiles").select("pseudo,avatar_url");
@@ -501,6 +502,54 @@
     "thiboolt": 5
   };
   const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").split("").filter(char => { const code = char.charCodeAt(0); return code < 768 || code > 879; }).join("").trim().toLowerCase();
+  function closeLeaderboardProfile() {
+    document.getElementById("predictionLeaderboardProfileModal")?.remove();
+  }
+  function openLeaderboardProfile(key) {
+    const item = currentLeaderboardRows.find(row => normalizeLeaderboardPseudo(row.pseudo) === key);
+    if (!item) return;
+    closeLeaderboardProfile();
+    const pseudo = String(item.pseudo || "Joueur");
+    const avatar = leaderboardAvatars[key];
+    const rank = Number(item.rank) || 0;
+    const points = Number(item.points) || 0;
+    const completed = Number(item.pronostics) || 0;
+    const initialRank = FIRST_MATCH_RANKS[key];
+    const difference = Number.isFinite(initialRank) ? initialRank - rank : null;
+    const movement = difference === null ? "Nouveau joueur" :
+      difference > 0 ? "↑ " + difference + " place(s) gagnée(s)" :
+      difference < 0 ? "↓ " + Math.abs(difference) + " place(s) perdue(s)" : "Position inchangée";
+    const modal = document.createElement("div");
+    modal.id = "predictionLeaderboardProfileModal";
+    modal.className = "prediction-player-modal";
+    modal.innerHTML =
+      '<section class="prediction-player-card" role="dialog" aria-modal="true" aria-labelledby="predictionPlayerTitle">' +
+        '<button type="button" class="prediction-player-close" aria-label="Fermer">×</button>' +
+        '<div class="prediction-player-top">' +
+          (avatar ? '<img src="' + esc(avatar) + '" alt="Photo de ' + esc(pseudo) + '">' :
+            '<span class="prediction-player-avatar-fallback">' + esc(pseudo.trim().slice(0,2).toUpperCase()) + '</span>') +
+          '<div><small>PROFIL PRONOSTIQUEUR</small><h2 id="predictionPlayerTitle">' + esc(pseudo) + '</h2><p>Classement de la communauté BLFesport</p></div>' +
+        '</div>' +
+        '<div class="prediction-player-stats">' +
+          '<article><small>POSITION ACTUELLE</small><strong>#' + rank + '</strong></article>' +
+          '<article><small>POINTS</small><strong>' + points + ' <em>PTS</em></strong></article>' +
+          '<article><small>VOTES TERMINÉS</small><strong>' + completed + '</strong></article>' +
+          '<article><small>ÉVOLUTION</small><strong class="prediction-player-movement">' + esc(movement) + '</strong></article>' +
+        '</div>' +
+        '<p class="prediction-player-note">Statistiques calculées à partir des données disponibles dans le classement des pronostics.</p>' +
+      '</section>';
+    modal.addEventListener("click", event => { if (event.target === modal) closeLeaderboardProfile(); });
+    modal.querySelector(".prediction-player-close").addEventListener("click", closeLeaderboardProfile);
+    document.body.appendChild(modal);
+    modal.querySelector(".prediction-player-close").focus();
+  }
+  leaderboardHost.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-leaderboard-profile]");
+    if (trigger) openLeaderboardProfile(trigger.dataset.leaderboardProfile);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLeaderboardProfile();
+  });
   function renderLeaderboard(rows) {
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
@@ -534,9 +583,9 @@
       return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
         '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + movement + '</span>' +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
-          : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
-        '<span class="prediction-rank-name"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
+          ? '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'
+          : '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span></button>') +
+        '<button type="button" class="prediction-rank-name prediction-rank-name-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></button>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
     }).join("");
   }
