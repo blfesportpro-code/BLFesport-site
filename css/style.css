@@ -5865,3 +5865,13 @@ html.christmas-theme .christmas-theme-control strong{
 #predictionCenter .prediction-leaderboard-more:focus-visible{
   outline:2px solid #c58be9;outline-offset:3px;
 }
+
+
+/* Badges de responsabilité BLFesport et compte pronostics du staff */
+.blf-role-badge{display:inline-flex;align-items:center;width:max-content;margin-top:6px;padding:5px 9px;border:1px solid rgba(185,119,255,.55);border-radius:4px;background:linear-gradient(110deg,rgba(124,58,173,.25),rgba(70,38,100,.18));color:#e4c2ff;font-size:9px;font-weight:900;letter-spacing:1px;line-height:1.2;vertical-align:middle}
+.prediction-rank-name .blf-role-badge{margin:0 0 0 6px;padding:3px 6px;font-size:7px}
+.prediction-player-top .blf-role-badge{margin-top:8px}
+.staff-prediction-account{margin-top:7px;color:#a99caf;font-size:9px;letter-spacing:.35px}
+.staff-prediction-account strong{color:#d7b0f3;font-weight:800}
+.prediction-my-rank{gap:12px}
+.prediction-my-rank>div:first-child strong{font-size:23px}
