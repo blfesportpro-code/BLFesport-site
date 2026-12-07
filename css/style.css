@@ -7399,3 +7399,69 @@ html.christmas-theme #matchList .competition-match-upcoming .match-row{
 #homeResultsSection .home-result-opponent-logo-button .home-result-monogram{
   width:100%;height:100%;object-fit:contain;border-radius:50%;
 }
+
+
+/* HISTORIQUE DES CONFRONTATIONS — refonte esport, thèmes normal et Noël */
+.opponent-history-backdrop{padding:clamp(10px,3vw,28px);background:rgba(3,5,10,.84);backdrop-filter:blur(12px)}
+.opponent-history-dialog{width:min(900px,100%);max-height:min(90vh,900px);border:1px solid rgba(174,112,255,.42);border-radius:22px;background:linear-gradient(145deg,#171322 0%,#0b0c13 72%);box-shadow:0 28px 100px rgba(0,0,0,.72),0 0 42px rgba(151,75,225,.16)}
+.opponent-history-header{padding:clamp(18px,3vw,30px);background:linear-gradient(110deg,rgba(101,54,151,.22),rgba(17,17,28,.98) 60%);border-bottom:1px solid rgba(190,140,255,.2)}
+.opponent-history-hero{display:flex;align-items:center;gap:clamp(16px,3vw,30px);min-width:0}
+.opponent-history-hero-logos{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;padding:16px;border:1px solid rgba(185,135,255,.24);border-radius:18px;background:linear-gradient(145deg,rgba(112,65,166,.18),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+.opponent-history-hero-logos img{width:clamp(54px,9vw,88px);height:clamp(54px,9vw,88px);object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.4))}
+.opponent-history-hero-logos>span{font:900 13px "Barlow Condensed",sans-serif;color:#c49af2}
+.opponent-history-hero-copy{min-width:0}
+.opponent-history-header h2{margin:5px 0 3px;color:#fff;font:900 clamp(28px,5vw,46px)/.98 "Barlow Condensed",sans-serif;overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:.02em}
+.opponent-history-header p{margin:5px 0 0;color:#b8b2c5;font-size:12px}
+.opponent-history-total{display:inline-flex;align-items:baseline;gap:7px;margin-top:12px;padding:5px 10px;border:1px solid rgba(185,135,255,.3);border-radius:8px;background:rgba(141,83,199,.12)}
+.opponent-history-total strong{font:900 22px "Barlow Condensed",sans-serif;color:#d7b4ff}
+.opponent-history-total span{font-size:9px;font-weight:900;letter-spacing:.13em;color:#c9bdd8}
+.opponent-history-close{flex:0 0 38px;width:38px;height:38px;border-radius:11px;border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:26px}
+.opponent-history-list{gap:12px;padding:clamp(12px,2.4vw,22px)}
+.opponent-history-row{position:relative;display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,2fr) auto;align-items:center;gap:12px 18px;padding:17px;border:1px solid rgba(168,143,198,.19);border-radius:15px;background:linear-gradient(110deg,rgba(108,70,151,.12),rgba(255,255,255,.025) 55%,rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.opponent-history-row:hover{transform:translateY(-2px);border-color:rgba(190,145,255,.5);background:linear-gradient(110deg,rgba(108,70,151,.2),rgba(255,255,255,.035) 60%)}
+.opponent-history-date{display:grid;gap:5px;color:#eee;font-size:12px;font-weight:800}
+.opponent-history-date span{color:#9e8caf;font-size:8px;letter-spacing:.14em}
+.opponent-history-matchup{display:grid;grid-template-columns:minmax(62px,1fr) auto minmax(100px,1.3fr);align-items:center;gap:12px;min-width:0}
+.opponent-history-team{display:flex;align-items:center;gap:9px;min-width:0}
+.opponent-history-team img{width:clamp(38px,5vw,54px);height:clamp(38px,5vw,54px);flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 4px 9px rgba(0,0,0,.35))}
+.opponent-history-team strong{color:#f7f3ff;font:800 clamp(11px,1.5vw,15px)/1.1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.opponent-history-team-opponent img{width:clamp(48px,6vw,66px);height:clamp(48px,6vw,66px);padding:4px;border:1px solid rgba(190,145,255,.22);border-radius:13px;background:rgba(255,255,255,.045)}
+.opponent-history-score{display:grid;justify-items:center;gap:3px}
+.opponent-history-score strong{color:#fff;font:900 clamp(23px,3vw,34px)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.opponent-history-score span{color:#a990c4;font-size:8px;font-weight:900;letter-spacing:.15em}
+.opponent-history-meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.opponent-history-meta span{padding:4px 7px;border:1px solid rgba(168,143,198,.16);border-radius:5px;background:rgba(255,255,255,.035);color:#bcb3c9;font-size:9px;font-weight:750}
+.opponent-history-result{justify-self:end;padding:8px 10px;border-radius:7px;font-size:9px;letter-spacing:.08em}
+.opponent-history-result.win{color:#9cf0bd;border-color:rgba(93,194,139,.42);background:rgba(40,160,100,.1)}
+.opponent-history-result.loss{color:#ffaaaa;border-color:rgba(255,107,107,.4);background:rgba(200,55,65,.1)}
+.opponent-history-result.draw{color:#d5c2f3;border-color:rgba(155,123,255,.38);background:rgba(130,90,200,.1)}
+@media(max-width:650px){
+ .opponent-history-backdrop{padding:8px}.opponent-history-dialog{max-height:92vh;border-radius:16px}
+ .opponent-history-header{padding:15px}.opponent-history-hero{gap:12px}
+ .opponent-history-hero-logos{gap:5px;padding:8px;border-radius:12px}.opponent-history-hero-logos img{width:48px;height:48px}
+ .opponent-history-hero-logos>span{font-size:10px}.opponent-history-header h2{font-size:clamp(23px,7vw,34px)}.opponent-history-header p{font-size:10px}
+ .opponent-history-list{padding:10px;gap:9px}.opponent-history-row{grid-template-columns:1fr auto;gap:10px;padding:12px}
+ .opponent-history-date{grid-column:1;font-size:10px}
+ .opponent-history-matchup{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:7px}
+ .opponent-history-team{gap:5px}.opponent-history-team img{width:38px;height:38px}
+ .opponent-history-team-opponent img{width:44px;height:44px}.opponent-history-team strong{font-size:11px}
+ .opponent-history-score strong{font-size:25px}.opponent-history-meta{grid-column:1/-1;grid-row:3}
+ .opponent-history-result{grid-column:2;grid-row:1;align-self:center}
+}
+@media(max-width:380px){.opponent-history-hero-logos img{width:40px;height:40px}.opponent-history-hero-logos{padding:6px}.opponent-history-team img{width:32px;height:32px}.opponent-history-team-opponent img{width:38px;height:38px}}
+
+/* Palette Noël de la même fenêtre : seule la palette change, la mise en page reste identique */
+html.christmas-theme .opponent-history-dialog{border-color:rgba(218,184,113,.42);background:linear-gradient(145deg,#17271d 0%,#0c1710 72%)}
+html.christmas-theme .opponent-history-header{background:linear-gradient(110deg,rgba(143,41,56,.25),rgba(18,39,26,.98) 60%);border-bottom-color:rgba(218,184,113,.25)}
+html.christmas-theme .opponent-history-hero-logos{border-color:rgba(218,184,113,.35);background:linear-gradient(145deg,rgba(143,41,56,.17),rgba(35,99,66,.15))}
+html.christmas-theme .opponent-history-hero-logos>span{color:#e6c982}
+html.christmas-theme .opponent-history-total{border-color:rgba(218,184,113,.38);background:rgba(35,99,66,.2)}
+html.christmas-theme .opponent-history-total strong{color:#f0d08c}
+html.christmas-theme .opponent-history-total span{color:#d8cba9}
+html.christmas-theme .opponent-history-row{border-color:rgba(218,184,113,.22);background:linear-gradient(110deg,rgba(143,41,56,.12),rgba(35,99,66,.16) 58%,rgba(255,255,255,.015))}
+html.christmas-theme .opponent-history-row:hover{border-color:rgba(218,184,113,.56);background:linear-gradient(110deg,rgba(143,41,56,.2),rgba(35,99,66,.2) 60%)}
+html.christmas-theme .opponent-history-date span{color:#d4bd87}
+html.christmas-theme .opponent-history-team-opponent img{border-color:rgba(218,184,113,.3)}
+html.christmas-theme .opponent-history-score span{color:#e1bd79}
+html.christmas-theme .opponent-history-meta span{border-color:rgba(218,184,113,.2);background:rgba(35,99,66,.13);color:#d5d9c9}
+html.christmas-theme .opponent-history-result.draw{color:#f0d08c;border-color:rgba(218,184,113,.38);background:rgba(143,41,56,.1)}
