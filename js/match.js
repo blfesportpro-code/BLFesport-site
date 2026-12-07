@@ -470,10 +470,9 @@ function renderMatchDetails(match) {
       .map(selector => $(selector))
       .filter(Boolean);
     const reset = $("#matchFiltersReset");
-    const matchList = $("#matchList");
-    if (matchList && !matchList.dataset.opponentHistoryBound) {
-      matchList.dataset.opponentHistoryBound = "true";
-      matchList.addEventListener("click", event => {
+    if (!document.documentElement.dataset.opponentHistoryBound) {
+      document.documentElement.dataset.opponentHistoryBound = "true";
+      document.addEventListener("click", event => {
         const logoButton = event.target.closest("[data-opponent-history]");
         if (!logoButton) return;
         event.preventDefault();
@@ -827,10 +826,12 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
                 </div>
                 <div class="home-result-score">${esc(score)}</div>
                 <div class="home-result-team home-result-team--opponent">
-                  ${opponentLogo
-                    ? `<img src="${esc(opponentLogo)}" alt="Logo ${esc(opponentName)}">`
-                    : `<span class="home-result-monogram" aria-hidden="true">${esc(opponentInitials || "?")}</span>`
-                  }
+                  <button type="button" class="home-result-opponent-logo-button" data-opponent-history="${esc(opponentName)}" aria-label="Voir tous les matchs contre ${esc(opponentName)}" title="Voir l’historique contre cette équipe">
+                    ${opponentLogo
+                      ? `<img src="${esc(opponentLogo)}" alt="">`
+                      : `<span class="home-result-monogram" aria-hidden="true">${esc(opponentInitials || "?")}</span>`
+                    }
+                  </button>
                   <strong>${esc(opponentName)}</strong>
                 </div>
               </div>
