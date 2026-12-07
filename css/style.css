@@ -7252,3 +7252,51 @@ html.christmas-theme #nextMatch .countdown-unit{
 html.christmas-theme #nextMatch .countdown-unit strong{color:#fff0d8;text-shadow:none}
 html.christmas-theme #nextMatch .countdown-unit small{color:#e6c982}
 html.christmas-theme #nextMatch .countdown-wrap .match-note{color:#d5d9c9}
+
+
+/* Cadrage commun du compte à rebours — identique en mode normal et Noël */
+#nextMatch .countdown-wrap,
+html.christmas-theme #nextMatch .countdown-wrap{
+  box-sizing:border-box!important;
+  width:min(100%,760px)!important;
+  min-width:0!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding:18px 22px!important;
+  text-align:center!important;
+}
+#nextMatch .countdown,
+html.christmas-theme #nextMatch .countdown{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  gap:12px!important;
+  margin:14px 0!important;
+}
+#nextMatch .countdown:has([data-seconds]),
+html.christmas-theme #nextMatch .countdown:has([data-seconds]){
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+#nextMatch .countdown-unit,
+html.christmas-theme #nextMatch .countdown-unit{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  padding:14px 8px!important;
+  text-align:center!important;
+}
+#nextMatch .countdown-unit strong,
+html.christmas-theme #nextMatch .countdown-unit strong{
+  display:block!important;
+  line-height:1.1!important;
+}
+@media(max-width:760px){
+  #nextMatch .countdown-wrap,
+  html.christmas-theme #nextMatch .countdown-wrap{
+    width:100%!important;max-width:760px!important;padding:14px 12px!important;
+  }
+  #nextMatch .countdown,
+  html.christmas-theme #nextMatch .countdown{gap:7px!important}
+  #nextMatch .countdown-unit,
+  html.christmas-theme #nextMatch .countdown-unit{padding:12px 4px!important}
+}
