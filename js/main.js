@@ -825,8 +825,25 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
     if (modalAvatar) {
       const pseudo = normalizeStaffPseudo(modalAvatar.dataset.staffPseudo || "");
       const url = staffAvatarMap[pseudo];
-      if (url && modalAvatar.tagName === "IMG") applyStaffAvatar(modalAvatar, url);
+      if (url) applyStaffModalAvatar(modalAvatar, url, pseudo);
     }
+  }
+
+  function applyStaffModalAvatar(current, url, pseudo) {
+    if (!current || !url || current.dataset.currentAvatar === url) return;
+    const probe = new Image();
+    probe.onload = () => {
+      const img = current.tagName === "IMG" ? current : document.createElement("img");
+      img.alt = "Photo de profil de " + pseudo;
+      img.dataset.staffModalAvatar = "true";
+      img.dataset.staffPseudo = pseudo;
+      img.dataset.currentAvatar = url;
+      img.referrerPolicy = "no-referrer";
+      img.src = url;
+      if (img !== current) current.replaceWith(img);
+    };
+    probe.onerror = () => {};
+    probe.src = url;
   }
 
   function startStaffAvatarSync() {
@@ -904,11 +921,15 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
       img.dataset.staffModalAvatar = "true";
       img.dataset.staffPseudo = key;
       img.referrerPolicy = "no-referrer";
-      img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("span"), {
-        className: "prediction-player-avatar-fallback",
-        textContent: initials(pseudo),
-        dataset: { staffModalAvatar: "true", staffPseudo: key }
-      })), { once: true });
+      img.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "prediction-player-avatar-fallback";
+        fallback.textContent = initials(pseudo);
+        fallback.dataset.staffModalAvatar = "true";
+        fallback.dataset.staffPseudo = key;
+        img.replaceWith(fallback);
+      }, { once: true });
+      img.dataset.currentAvatar = avatar;
       img.src = avatar;
       avatarHost.replaceWith(img);
     }
