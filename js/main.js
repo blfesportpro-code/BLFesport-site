@@ -3,35 +3,48 @@
 (() => {
   "use strict";
 
-  // Restaure précisément la position de lecture après un rechargement.
-  const SCROLL_POSITION_KEY = "blfesport_scroll_position_v1:" + location.pathname + location.search + location.hash;
-  let savedScrollPosition = 0;
+  // Mémorise et restaure la position de défilement par page, y compris au retour depuis une autre page.
+  const SCROLL_POSITION_KEY = "blfesport_scroll_position_v2:" + location.pathname + location.search;
   let userMovedAfterRestore = false;
-  try {
-    savedScrollPosition = Number(sessionStorage.getItem(SCROLL_POSITION_KEY)) || 0;
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  } catch {}
+  const readScrollPosition = () => {
+    try { return Math.max(0, Number(sessionStorage.getItem(SCROLL_POSITION_KEY)) || 0); }
+    catch { return 0; }
+  };
   const saveScrollPosition = () => {
     try {
-      sessionStorage.setItem(SCROLL_POSITION_KEY, String(window.scrollY || window.pageYOffset || 0));
+      sessionStorage.setItem(SCROLL_POSITION_KEY, String(Math.max(0, window.scrollY || window.pageYOffset || 0)));
     } catch {}
   };
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("scroll", saveScrollPosition, { passive:true });
   window.addEventListener("pagehide", saveScrollPosition);
-  const markUserScroll = () => { userMovedAfterRestore = true; };
-  window.addEventListener("wheel", markUserScroll, { passive:true, once:true });
-  window.addEventListener("touchstart", markUserScroll, { passive:true, once:true });
-  window.addEventListener("pointerdown", markUserScroll, { passive:true, once:true });
+  window.addEventListener("beforeunload", saveScrollPosition);
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = link.getAttribute("target");
+    if (target && target !== "_self") return;
+    saveScrollPosition();
+  }, true);
+  const markUserMovement = () => { userMovedAfterRestore = true; };
+  window.addEventListener("wheel", markUserMovement, { passive:true });
+  window.addEventListener("touchstart", markUserMovement, { passive:true });
   window.addEventListener("keydown", event => {
-    if (["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key)) markUserScroll();
-  }, { once:true });
+    if (["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key)) markUserMovement();
+  });
   const restoreScrollPosition = () => {
-    if (!savedScrollPosition || userMovedAfterRestore) return;
-    window.scrollTo(0, savedScrollPosition);
+    if (userMovedAfterRestore) return;
+    const position = readScrollPosition();
+    if (position > 0) window.scrollTo(0, position);
   };
   document.addEventListener("DOMContentLoaded", restoreScrollPosition, { once:true });
   window.addEventListener("load", restoreScrollPosition, { once:true });
-  [80, 250, 600, 1100, 1800].forEach(delay => window.setTimeout(restoreScrollPosition, delay));
+  window.addEventListener("pageshow", () => {
+    userMovedAfterRestore = false;
+    restoreScrollPosition();
+    [100, 350, 800].forEach(delay => window.setTimeout(restoreScrollPosition, delay));
+  });
+  [100, 350, 800, 1400].forEach(delay => window.setTimeout(restoreScrollPosition, delay));
   if (document.fonts?.ready) document.fonts.ready.then(restoreScrollPosition).catch(() => {});
 
   // Thème de Noël : actif par défaut du 1er au 30 décembre 2026.
