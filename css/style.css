@@ -7346,3 +7346,38 @@ html.christmas-theme #matchList .competition-match-upcoming .competition-match-g
 html.christmas-theme #matchList .competition-match-upcoming .competition-match-group-heading p{
   color:#d5d9c9!important;
 }
+
+
+/* COMPETITION — réactions grises au repos, colorées après clic */
+#matchList .match-flame-button{
+  color:#aeb3b9!important;
+  background:rgba(148,156,166,.08)!important;
+  border-color:rgba(148,156,166,.28)!important;
+  filter:grayscale(1);
+}
+#matchList .match-flame-button .match-flame-emoji{filter:grayscale(1);opacity:.78}
+#matchList .match-flame-button.is-active{
+  color:#fff!important;
+  background:rgba(255,132,48,.18)!important;
+  border-color:#ff8b45!important;
+  filter:none;
+}
+#matchList .match-flame-button.is-active .match-flame-emoji{filter:none;opacity:1}
+html.christmas-theme #matchList .match-flame-button.is-active{
+  color:#f4fbff!important;
+  background:rgba(65,153,220,.2)!important;
+  border-color:#65b9f2!important;
+  box-shadow:0 0 14px rgba(65,153,220,.16)!important;
+}
+html.christmas-theme #matchList .match-flame-button.is-active .match-flame-emoji{filter:none}
+
+/* MODE NOËL — neutralise aussi les fonds violets résiduels des matchs à venir */
+html.christmas-theme #matchList .competition-match-upcoming .match-row,
+html.christmas-theme #matchList .competition-match-upcoming .match-row::before,
+html.christmas-theme #matchList .competition-match-upcoming .match-row::after{
+  background-color:#14251b!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-row{
+  background-image:linear-gradient(125deg,rgba(111,35,45,.24),rgba(22,76,47,.34) 62%,rgba(13,28,19,.98))!important;
+  border-color:rgba(218,184,113,.34)!important;
+}
