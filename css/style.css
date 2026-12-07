@@ -7300,3 +7300,49 @@ html.christmas-theme #nextMatch .countdown-unit strong{
   #nextMatch .countdown-unit,
   html.christmas-theme #nextMatch .countdown-unit{padding:12px 4px!important}
 }
+
+
+/* MODE NOËL — cartes des matchs à venir : aucun violet */
+html.christmas-theme #matchList .competition-match-upcoming .match-row{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(143,41,56,.20),transparent 52%),
+    linear-gradient(135deg,rgba(25,65,43,.98),rgba(14,32,23,.98))!important;
+  border-color:rgba(218,184,113,.34)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-row:hover{
+  border-color:rgba(218,184,113,.68)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.22),0 0 20px rgba(35,99,66,.14)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-date,
+html.christmas-theme #matchList .competition-match-upcoming .match-team-name,
+html.christmas-theme #matchList .competition-match-upcoming .match-team-name strong{
+  color:#fff0dc!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-info,
+html.christmas-theme #matchList .competition-match-upcoming .match-info span{
+  color:#d5d9c9!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-status{
+  color:#f0d99f!important;
+  border-color:rgba(218,184,113,.48)!important;
+  background:rgba(35,99,66,.32)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-details-toggle{
+  color:#fff8e9!important;
+  border-color:rgba(218,184,113,.42)!important;
+  background:linear-gradient(110deg,#8f2938,#236342)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .match-opponent-logo{
+  border-color:rgba(218,184,113,.32)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .competition-match-group-indicator{
+  background:linear-gradient(180deg,#e6c982,#8f2938)!important;
+  box-shadow:0 0 12px rgba(143,41,56,.18)!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .competition-match-group-heading h3{
+  color:#f5e6c8!important;
+}
+html.christmas-theme #matchList .competition-match-upcoming .competition-match-group-heading p{
+  color:#d5d9c9!important;
+}
