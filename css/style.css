@@ -6960,3 +6960,44 @@ html.christmas-theme #nextMatch .countdown-unit strong {
     padding: 12px 4px;
   }
 }
+
+
+/* MODE NOËL — aucun accent violet hors visuels/images */
+html.christmas-theme{
+  --purple:#c94b55!important;
+  --purple2:#8d2635!important;
+  --pink:#e1bd79!important;
+  --accent:#c94b55!important;
+  --accent-2:#236342!important;
+  --glow:rgba(35,99,66,.22)!important;
+}
+html.christmas-theme a:not(.brand),
+html.christmas-theme .text-link,
+html.christmas-theme .nav-link,
+html.christmas-theme .profile-link{color:#e2c17e}
+html.christmas-theme :is(.accent,.purple,.text-purple,.highlight-purple,.glow-purple){color:#df7778!important}
+html.christmas-theme :is(.accent-bg,.purple-bg,.bg-purple,.highlight-bg){
+  background:linear-gradient(110deg,#8f2938,#236342)!important;
+  border-color:rgba(222,190,126,.38)!important;
+}
+html.christmas-theme :is(.card,.panel,.tile,.stat-card,.feature-card,.player-card,.roster-card,.staff-card,.media-card,.supporter-card,.shop-card,.match-card,.competition-card,.profile-card,.profile-panel,.prediction-main,.prediction-side,.prediction-match-card,.prediction-leaderboard-content,.prediction-rank-row){
+  border-color:rgba(207,181,125,.26);
+}
+html.christmas-theme :is(.card,.panel,.tile,.stat-card,.feature-card,.player-card,.prediction-leaderboard-content,.prediction-rank-row){
+  background-color:#14251b;
+}
+html.christmas-theme :is(.button-primary,.nav-cta,.supporter-button,.prediction-leaderboard-toggle,.prediction-account-toggle){
+  background-image:linear-gradient(110deg,#8f2938,#236342)!important;
+  border-color:rgba(222,190,126,.38)!important;
+}
+html.christmas-theme :is(.eyebrow,.section-index,.tag-icon,.news-arrow,.profile-stat strong,.profile-section-title,.prediction-panel-heading small){
+  color:#e1bd79!important;
+}
+html.christmas-theme :is(.active,.selected,[aria-current="page"]){
+  border-color:rgba(225,189,121,.65)!important;
+}
+html.christmas-theme :is(.active,.selected,[aria-current="page"]):not(img){
+  color:#f0d79f!important;
+}
+html.christmas-theme :is(.purple-glow,.logo-glow){background:#a52d3b!important;box-shadow:0 0 28px rgba(35,99,66,.2)!important}
+/* Les images, logos et illustrations conservent leurs couleurs d'origine. */
