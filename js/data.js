@@ -155,12 +155,14 @@ window.BLF_DATA = {
   {
     nickname: "Bifyud_",
     role: "Fondateur",
+    predictionPseudo: "Bifyud_",
     avatar: "assets/Bifyud.png",
     bio: "Fondateur de BLFesport et streamer."
   },
   {
     nickname: "Zaiox_gaming",
     role: "Gérant STAFF",
+    predictionPseudo: "Zaiox",
     avatar: "assets/Zaiox.png",
     bio: "Gérant STAFF de la BLFesport, fondateur de la Shadow Esport et streamer."
   },
