@@ -29,9 +29,8 @@
     updateFlameButtons();
   }
   function updateFlameButtons() {
-    const christmasMode = document.documentElement.classList.contains("christmas-theme");
-    const reactionEmoji = christmasMode ? "❄️" : "🔥";
-    const reactionName = christmasMode ? "flocon" : "flamme";
+    const reactionEmoji = "🔥";
+    const reactionName = "flamme";
     document.querySelectorAll(".match-flame-button").forEach(button => {
       const key = button.dataset.flameKey;
       const count = flameCounts.get(key) || 0;
