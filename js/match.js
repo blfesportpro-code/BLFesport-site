@@ -29,8 +29,9 @@
     updateFlameButtons();
   }
   function updateFlameButtons() {
-    const reactionEmoji = "🔥";
-    const reactionName = "flamme";
+    const christmasMode = document.documentElement.classList.contains("christmas-theme");
+    const reactionEmoji = christmasMode ? "❄️" : "🔥";
+    const reactionName = christmasMode ? "flocon" : "flamme";
     document.querySelectorAll(".match-flame-button").forEach(button => {
       const key = button.dataset.flameKey;
       const count = flameCounts.get(key) || 0;
@@ -696,7 +697,7 @@ const renderMatchRows = items => items.map(match => {
         this.textContent = panel.hidden ? 'EN SAVOIR PLUS' : 'MASQUER LES DÉTAILS';
       ">EN SAVOIR PLUS</button>
       ${match.status === "finished" && match.result
-        ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer un flocon à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">❄️</span><span class="match-flame-count">0</span></button>'
+        ? '<button type="button" class="match-flame-button" data-flame-key="' + esc(matchKey) + '" aria-label="Envoyer une flamme à ce match" aria-pressed="false"><span class="match-flame-emoji" aria-hidden="true">🔥</span><span class="match-flame-count">0</span></button>'
         : ""}
       <div class="match-details-content" hidden>${renderMatchDetails(match)}</div>
       ${replay}
