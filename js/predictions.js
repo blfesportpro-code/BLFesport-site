@@ -248,7 +248,16 @@
 
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
+  const LEADERBOARD_OPEN_KEY = "blfesport_prediction_leaderboard_open_v1";
   let leaderboardOpen = false;
+  try {
+    leaderboardOpen = localStorage.getItem(LEADERBOARD_OPEN_KEY) === "true";
+  } catch {}
+  if (leaderboardContent) leaderboardContent.hidden = !leaderboardOpen;
+  if (leaderboardButton) {
+    leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
+    leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
+  }
   leaderboardButton?.addEventListener("click", () => {
     leaderboardOpen = !leaderboardOpen;
     if (leaderboardContent) leaderboardContent.hidden = !leaderboardOpen;
@@ -256,6 +265,9 @@
       leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
       leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
     }
+    try {
+      localStorage.setItem(LEADERBOARD_OPEN_KEY, String(leaderboardOpen));
+    } catch {}
   });
   const getPredictionMatch = item => [...currentMatches, ...(window.BLF_DATA?.matches || [])]
     .find(match => String(match.id || "") === String(item.matchId || ""));
