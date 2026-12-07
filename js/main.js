@@ -773,6 +773,7 @@ function renderStaff() {
             <span class="staff-label">BLFESPORT STAFF</span>
             <h3>${esc(member.nickname || "Pseudo à renseigner")}</h3>
             <div class="staff-role">${esc(member.role || "Fonction à renseigner")}</div>
+            ${member.predictionPseudo ? `<div class="staff-prediction-account">COMPTE PRONOSTICS · <strong>${esc(member.predictionPseudo)}</strong></div>` : ""}
             <p>${esc(member.bio || "Présentation à venir.")}</p>
           </div>
         </article>
