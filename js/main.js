@@ -748,78 +748,183 @@ let lastLiveEventSignature = null;
   ========================= */
 
  
-function renderStaff() {
-  const host = $("#staffGrid");
-  if (!host) return;
+const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
+  const STAFF_SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
+  const STAFF_PREDICTIONS_API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
+  const staffSupabase = window.supabase?.createClient
+    ? window.supabase.createClient(STAFF_SUPABASE_URL, STAFF_SUPABASE_KEY)
+    : null;
+  const normalizeStaffPseudo = value => String(value || "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  let staffPublicProfilesPromise = null;
+  let staffLeaderboardPromise = null;
+  let staffAvatarMap = {};
 
-  const items = Array.isArray(data.staff) ? data.staff : [];
-
-  host.innerHTML = items.length
-    ? items.map((member, index) => {
-        const memberName = member.nickname || "membre du staff";
-        const detailsId = `staffDetails-${index}`;
-        return `
-          <article class="staff-card" data-staff-card role="button" tabindex="0"
-            aria-expanded="false" aria-controls="${detailsId}"
-            aria-label="Afficher le compte pronostics et la description de ${esc(memberName)}">
-            <div class="staff-avatar">
-              ${validUrl(member.avatar)
-                ? `<img loading="lazy" src="${esc(validUrl(member.avatar))}" alt="Photo de ${esc(memberName)}"><span class="staff-avatar-fallback" hidden>${esc(initials(memberName))}</span>`
-                : `<span class="staff-avatar-fallback">${esc(initials(memberName))}</span>`}
-            </div>
-
-            <div class="staff-info">
-              <span class="staff-label">BLFESPORT STAFF</span>
-              <h3>${esc(member.nickname || "Pseudo à renseigner")}</h3>
-              <div class="staff-role">${esc(member.role || "Fonction à renseigner")}</div>
-              <div class="staff-card-hint">
-                <span data-staff-toggle-label>VOIR LE COMPTE ET LA DESCRIPTION</span>
-                <span class="staff-card-hint-icon" aria-hidden="true">+</span>
-              </div>
-              <div class="staff-details" id="${detailsId}" hidden>
-                ${member.predictionPseudo ? `<div class="staff-prediction-account"><span>COMPTE PRONOSTICS</span><strong>${esc(member.predictionPseudo)}</strong></div>` : ""}
-                <p class="staff-description">${esc(member.bio || "Présentation à venir.")}</p>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("")
-    : empty("Les responsables seront présentés ici.");
-
-  host.querySelectorAll(".staff-avatar img").forEach(img => {
-    img.addEventListener("error", () => {
-      img.hidden = true;
-      if (img.nextElementSibling) img.nextElementSibling.hidden = false;
-    }, { once: true });
-  });
-
-  const toggleCard = card => {
-    const details = card.querySelector(".staff-details");
-    if (!details) return;
-    const opening = details.hidden;
-    details.hidden = !opening;
-    card.setAttribute("aria-expanded", String(opening));
-    const label = card.querySelector("[data-staff-toggle-label]");
-    const icon = card.querySelector(".staff-card-hint-icon");
-    if (label) label.textContent = opening ? "MASQUER LES INFORMATIONS" : "VOIR LE COMPTE ET LA DESCRIPTION";
-    if (icon) icon.textContent = opening ? "−" : "+";
-  };
-
-  if (!host.dataset.staffInteractionsReady) {
-    host.addEventListener("click", event => {
-      const card = event.target.closest("[data-staff-card]");
-      if (card && host.contains(card)) toggleCard(card);
-    });
-    host.addEventListener("keydown", event => {
-      const card = event.target.closest("[data-staff-card]");
-      if (!card || !host.contains(card) || !["Enter", " "].includes(event.key)) return;
-      event.preventDefault();
-      toggleCard(card);
-    });
-    host.dataset.staffInteractionsReady = "true";
+  async function loadStaffPublicProfiles() {
+    if (!staffSupabase) return [];
+    if (!staffPublicProfilesPromise) {
+      staffPublicProfilesPromise = staffSupabase.from("public_profiles")
+        .select("pseudo,avatar_url")
+        .then(({ data, error }) => {
+          if (error) throw error;
+          return data || [];
+        }).catch(error => {
+          console.warn("BLF Staff — photos de profil :", error.message);
+          staffPublicProfilesPromise = null;
+          return [];
+        });
+    }
+    return staffPublicProfilesPromise;
   }
-}
 
+  async function loadStaffLeaderboard() {
+    if (!staffLeaderboardPromise) {
+      staffLeaderboardPromise = fetch(STAFF_PREDICTIONS_API, { cache: "no-store" })
+        .then(async response => {
+          const payload = await response.json();
+          if (!response.ok) throw new Error(payload.error || "Statistiques indisponibles.");
+          return Array.isArray(payload.leaderboard) ? payload.leaderboard : [];
+        }).catch(error => {
+          console.warn("BLF Staff — classement des pronostics :", error.message);
+          staffLeaderboardPromise = null;
+          throw error;
+        });
+    }
+    return staffLeaderboardPromise;
+  }
+
+  function closeStaffProfile() {
+    document.getElementById("staffProfileModal")?.remove();
+    document.body.classList.remove("staff-profile-open");
+  }
+
+  async function openStaffProfile(member) {
+    closeStaffProfile();
+    const pseudo = String(member.predictionPseudo || member.nickname || "").trim();
+    const key = normalizeStaffPseudo(pseudo);
+    const modal = document.createElement("div");
+    modal.id = "staffProfileModal";
+    modal.className = "prediction-player-modal staff-profile-modal";
+    modal.innerHTML =
+      '<section class="prediction-player-card staff-profile-card" role="dialog" aria-modal="true" aria-labelledby="staffProfileTitle">' +
+        '<button type="button" class="prediction-player-close" aria-label="Fermer">×</button>' +
+        '<div class="prediction-player-top">' +
+          '<span class="prediction-player-avatar-fallback" data-staff-modal-avatar>' + esc(initials(pseudo)) + '</span>' +
+          '<div><small>PROFIL STAFF · PRONOSTICS</small><h2 id="staffProfileTitle">' + esc(member.nickname || pseudo) + '</h2>' +
+          '<p>' + esc(member.role || "Membre du staff") + ' · Compte : ' + esc(pseudo) + '</p></div>' +
+        '</div>' +
+        '<div class="staff-profile-description"><small>À PROPOS</small><p>' + esc(member.bio || "Présentation à venir.") + '</p></div>' +
+        '<div class="staff-profile-stats-heading">STATISTIQUES DE PRONOSTICS</div>' +
+        '<div class="prediction-player-stats staff-profile-stats" data-staff-stats>' +
+          '<p class="staff-profile-loading">Chargement des statistiques…</p>' +
+        '</div>' +
+      '</section>';
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeStaffProfile();
+    });
+    modal.querySelector(".prediction-player-close").addEventListener("click", closeStaffProfile);
+    document.body.appendChild(modal);
+    document.body.classList.add("staff-profile-open");
+    modal.querySelector(".prediction-player-close").focus();
+
+    const avatar = staffAvatarMap[key];
+    if (avatar) {
+      const avatarHost = modal.querySelector("[data-staff-modal-avatar]");
+      const img = document.createElement("img");
+      img.alt = "Photo de profil de " + pseudo;
+      img.src = avatar;
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("span"), {
+        className: "prediction-player-avatar-fallback",
+        textContent: initials(pseudo)
+      })), { once: true });
+      avatarHost.replaceWith(img);
+    }
+
+    const statsHost = modal.querySelector("[data-staff-stats]");
+    try {
+      const rows = await loadStaffLeaderboard();
+      const row = rows.find(item => normalizeStaffPseudo(item.pseudo) === key);
+      if (!modal.isConnected) return;
+      if (!row) {
+        statsHost.innerHTML = '<p class="staff-profile-loading">Aucune statistique de pronostics trouvée pour ce compte.</p>';
+        return;
+      }
+      statsHost.innerHTML =
+        '<article><small>CLASSEMENT</small><strong>#' + esc(row.rank ?? "—") + '</strong></article>' +
+        '<article><small>POINTS</small><strong>' + esc(row.points ?? 0) + ' <em>PTS</em></strong></article>' +
+        '<article><small>PRONOSTICS TERMINÉS</small><strong>' + esc(row.pronostics ?? 0) + '</strong></article>';
+    } catch (error) {
+      if (modal.isConnected) statsHost.innerHTML = '<p class="staff-profile-loading">Les statistiques ne sont pas disponibles pour le moment.</p>';
+    }
+  }
+
+  function renderStaff() {
+    const host = $("#staffGrid");
+    if (!host) return;
+    const items = Array.isArray(data.staff) ? data.staff : [];
+    host.innerHTML = items.length
+      ? items.map((member, index) => {
+          const pseudo = member.predictionPseudo || member.nickname || "BLF";
+          return `
+            <article class="staff-card" data-staff-card data-staff-index="${index}" role="button" tabindex="0"
+              aria-label="Ouvrir le profil et les statistiques de ${esc(member.nickname || pseudo)}">
+              <div class="staff-avatar">
+                <span class="staff-avatar-fallback">${esc(initials(pseudo))}</span>
+                <img data-staff-avatar-for="${esc(normalizeStaffPseudo(pseudo))}" alt="Photo de profil de ${esc(pseudo)}" loading="lazy" referrerpolicy="no-referrer" hidden>
+              </div>
+              <div class="staff-info">
+                <span class="staff-label">BLFESPORT STAFF</span>
+                <h3>${esc(member.nickname || "Pseudo à renseigner")}</h3>
+                <div class="staff-role">${esc(member.role || "Fonction à renseigner")}</div>
+                <div class="staff-card-hint"><span>VOIR LE PROFIL & LES STATS</span><span class="staff-card-hint-icon" aria-hidden="true">↗</span></div>
+              </div>
+            </article>
+          `;
+        }).join("")
+      : empty("Les responsables seront présentés ici.");
+
+    loadStaffPublicProfiles().then(profiles => {
+      staffAvatarMap = Object.fromEntries(profiles
+        .filter(profile => profile.pseudo)
+        .map(profile => [normalizeStaffPseudo(profile.pseudo), validUrl(profile.avatar_url)]));
+      host.querySelectorAll("[data-staff-avatar-for]").forEach(img => {
+        const avatar = staffAvatarMap[img.dataset.staffAvatarFor];
+        if (!avatar) return;
+        img.addEventListener("load", () => {
+          img.hidden = false;
+          const fallback = img.previousElementSibling;
+          if (fallback) fallback.hidden = true;
+        }, { once: true });
+        img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+        img.src = avatar;
+      });
+    });
+
+    const openCard = card => {
+      const member = items[Number(card.dataset.staffIndex)];
+      if (member) openStaffProfile(member);
+    };
+    if (!host.dataset.staffInteractionsReady) {
+      host.addEventListener("click", event => {
+        const card = event.target.closest("[data-staff-card]");
+        if (card && host.contains(card)) openCard(card);
+      });
+      host.addEventListener("keydown", event => {
+        const card = event.target.closest("[data-staff-card]");
+        if (!card || !host.contains(card) || !["Enter", " "].includes(event.key)) return;
+        event.preventDefault();
+        openCard(card);
+      });
+      host.dataset.staffInteractionsReady = "true";
+    }
+    if (!document.documentElement.dataset.staffProfileEscapeReady) {
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeStaffProfile();
+      });
+      document.documentElement.dataset.staffProfileEscapeReady = "true";
+    }
+  }
 
 
   /* =========================
