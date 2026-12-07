@@ -6199,3 +6199,348 @@ html.christmas-theme .christmas-theme-control strong{
 .opponent-history-result.loss{color:#ffaaaa;border-color:rgba(255,107,107,.3)}
 .opponent-history-result.draw{color:#d2bcff;border-color:rgba(155,123,255,.32)}
 @media(max-width:560px){.opponent-history-backdrop{padding:10px}.opponent-history-header{padding:17px 15px 14px}.opponent-history-list{padding:11px;gap:8px}.opponent-history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:11px}.opponent-history-date{grid-column:1}.opponent-history-main{grid-column:1}.opponent-history-result{grid-column:2;grid-row:1/3;align-self:center}}
+
+
+/* =========================================================
+   MODE NOËL — SECTIONS RESTANTES BLFESPORT
+   Styles visuels uniquement, actifs seulement avec la classe
+   html.christmas-theme. Aucun changement de fonctionnement.
+========================================================= */
+
+/* Classement des pronostics */
+html.christmas-theme #predictionCenter .prediction-rank-row{
+  position:relative;
+  border-color:rgba(211,174,111,.25)!important;
+  background:linear-gradient(110deg,rgba(105,37,46,.25),rgba(22,70,44,.3))!important;
+  box-shadow:inset 3px 0 0 rgba(207,181,125,.18);
+}
+html.christmas-theme #predictionCenter .prediction-rank-row.is-top{
+  border-color:rgba(221,185,112,.48)!important;
+  background:linear-gradient(105deg,rgba(116,39,48,.42),rgba(24,83,50,.42))!important;
+  box-shadow:inset 3px 0 0 #d9b66f,0 5px 18px rgba(0,0,0,.13);
+}
+html.christmas-theme #predictionCenter .prediction-rank-number,
+html.christmas-theme #predictionCenter .prediction-rank-points{
+  color:#f0d08c!important;
+}
+html.christmas-theme #predictionCenter .prediction-rank-name strong{
+  color:#f6eee1!important;
+}
+html.christmas-theme #predictionCenter .prediction-rank-name small{
+  color:#c2cbbd!important;
+}
+html.christmas-theme #predictionCenter .prediction-rank-avatar,
+html.christmas-theme #predictionCenter .prediction-rank-avatar-fallback{
+  border-color:rgba(221,185,112,.62)!important;
+  box-shadow:0 0 0 3px rgba(35,104,64,.24);
+}
+html.christmas-theme #predictionCenter .prediction-rank-movement.is-up{color:#8ee0a4!important}
+html.christmas-theme #predictionCenter .prediction-rank-movement.is-down{color:#ffaaa3!important}
+html.christmas-theme #predictionCenter .prediction-rank-movement.is-same,
+html.christmas-theme #predictionCenter .prediction-rank-movement.is-new{color:#d5c6a9!important}
+html.christmas-theme #predictionCenter .prediction-rank-name-button:hover strong{color:#e8c77e!important}
+html.christmas-theme #predictionCenter .prediction-leaderboard-more{
+  border-color:rgba(218,184,113,.48)!important;
+  background:linear-gradient(110deg,rgba(126,39,49,.36),rgba(27,91,54,.36))!important;
+  color:#f2d69a!important;
+}
+html.christmas-theme .prediction-player-card{
+  border-color:rgba(218,184,113,.55)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(143,41,56,.3),transparent 48%),linear-gradient(145deg,#263a2b,#101d15 78%)!important;
+  color:#f7f0e5!important;
+}
+html.christmas-theme .prediction-player-top h2{color:#fff3dc!important}
+html.christmas-theme .prediction-player-top small,
+html.christmas-theme .prediction-player-stats article small{color:#e4c27e!important}
+html.christmas-theme .prediction-player-stats article{
+  border-color:rgba(218,184,113,.25)!important;
+  background:linear-gradient(135deg,rgba(111,35,45,.24),rgba(22,76,47,.3))!important;
+}
+html.christmas-theme .prediction-player-stats article strong{color:#f0d08c!important}
+html.christmas-theme .prediction-player-note{color:#c3cdbf!important}
+html.christmas-theme .prediction-player-close{
+  border-color:rgba(218,184,113,.35)!important;background:rgba(35,75,48,.45)!important;color:#f7edda!important;
+}
+
+/* Cartes des rosters et cartes individuelles des joueurs */
+html.christmas-theme #rosterGrid .roster-card{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(211,174,111,.34)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(143,41,56,.23),transparent 48%),linear-gradient(145deg,#1d3826,#101e15 82%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,235,190,.05);
+}
+html.christmas-theme #rosterGrid .roster-card:before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#9d2937 0 34%,#d9b66f 34% 67%,#286b49 67% 100%);
+}
+html.christmas-theme #rosterGrid .roster-emblem{
+  border-color:rgba(218,184,113,.65)!important;color:#f0d08c!important;
+  background:linear-gradient(145deg,rgba(143,41,56,.3),rgba(25,91,53,.34));
+}
+html.christmas-theme #rosterGrid .roster-game{
+  border-color:rgba(218,184,113,.3)!important;color:#e5c98e!important;background:rgba(17,44,28,.55);
+}
+html.christmas-theme #rosterGrid .roster-card h3{color:#fff0d8!important}
+html.christmas-theme #rosterGrid .roster-subtitle{color:#d8bd8b!important}
+html.christmas-theme #rosterGrid .roster-card>p{color:#c1cdbf!important}
+html.christmas-theme #rosterGrid .roster-status{
+  color:#f0d08c!important;border-color:rgba(218,184,113,.38)!important;
+  background:linear-gradient(100deg,rgba(143,41,56,.25),rgba(35,105,64,.22))!important;
+}
+html.christmas-theme #rosterGrid .players-wrap{border-top-color:rgba(218,184,113,.25)!important}
+html.christmas-theme #rosterGrid .players-wrap h4{color:#e4c27e!important}
+html.christmas-theme #rosterGrid .player-chip{
+  padding:9px 10px;border:1px solid rgba(218,184,113,.16);border-radius:8px;
+  background:linear-gradient(100deg,rgba(111,35,45,.16),rgba(22,76,47,.2));
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+html.christmas-theme #rosterGrid .player-chip-clickable{cursor:pointer}
+html.christmas-theme #rosterGrid .player-chip-clickable:hover{
+  transform:translateY(-1px);border-color:rgba(218,184,113,.55);
+  background:linear-gradient(100deg,rgba(111,35,45,.28),rgba(22,90,51,.3));
+}
+html.christmas-theme #rosterGrid .player-chip:focus-visible{
+  outline:2px solid #d9b66f;outline-offset:3px;
+}
+html.christmas-theme #rosterGrid .player-avatar{
+  border-color:rgba(218,184,113,.55)!important;background:linear-gradient(145deg,#792c36,#1d5938)!important;
+}
+html.christmas-theme #rosterGrid .player-chip strong{color:#f7eddd!important}
+html.christmas-theme #rosterGrid .player-chip small{color:#c2cdbf!important}
+html.christmas-theme #rosterGrid .roster-foot{color:#d5bd8d!important}
+
+/* Anciens matchs — Compétitions */
+html.christmas-theme #matchList .competition-match-past .competition-match-group-indicator{
+  background:linear-gradient(180deg,#d9b66f,#286b49)!important;
+  box-shadow:0 0 12px rgba(217,182,111,.18)!important;
+}
+html.christmas-theme #matchList .competition-match-past .competition-match-group-heading h3{
+  color:#f0d08c!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-row{
+  border-color:rgba(218,184,113,.25)!important;
+  background:radial-gradient(ellipse at 0% 0%,rgba(143,41,56,.23),transparent 52%),linear-gradient(135deg,#1b3524,#101d15 90%)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,235,190,.035)!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-row:hover{
+  border-color:rgba(218,184,113,.58)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 20px rgba(35,112,65,.12)!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-date{color:#e2c98f!important}
+html.christmas-theme #matchList .competition-match-past .match-team-name strong{color:#f7efdf!important}
+html.christmas-theme #matchList .competition-match-past .match-team-name span{color:#e4c27e!important}
+html.christmas-theme #matchList .competition-match-past .match-team-logo,
+html.christmas-theme #matchList .competition-match-past .match-opponent-logo{
+  border-color:rgba(218,184,113,.38)!important;
+  background:linear-gradient(145deg,#692832,#19452d)!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-extra span{
+  border-color:rgba(218,184,113,.24)!important;
+  background:linear-gradient(110deg,rgba(111,35,45,.25),rgba(22,76,47,.28))!important;
+  color:#e7dfce!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-status{
+  border-color:rgba(218,184,113,.3)!important;background:rgba(23,66,41,.35)!important;color:#f0d08c!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-status.win{color:#9ce0ad!important;border-color:rgba(93,194,139,.42)!important}
+html.christmas-theme #matchList .competition-match-past .match-status.loss{color:#ffb0aa!important;border-color:rgba(255,107,107,.38)!important}
+html.christmas-theme #matchList .competition-match-past .match-details-toggle{
+  color:#f7e8ce!important;background:linear-gradient(110deg,#842936,#1d603d)!important;
+  border-color:rgba(218,184,113,.55)!important;
+}
+html.christmas-theme #matchList .competition-match-past .match-flame-button{
+  border-color:rgba(218,184,113,.35)!important;background:rgba(30,83,50,.4)!important;
+}
+html.christmas-theme .opponent-history-dialog{
+  border-color:rgba(218,184,113,.48)!important;
+  background:linear-gradient(145deg,#263a2b,#101d15 82%)!important;
+}
+html.christmas-theme .opponent-history-header{
+  border-bottom-color:rgba(218,184,113,.24)!important;background:rgba(29,55,37,.97)!important;
+}
+html.christmas-theme .opponent-history-header h2{color:#f7eddb!important}
+html.christmas-theme .opponent-history-header h2 span{color:#e4c27e!important}
+html.christmas-theme .opponent-history-row{
+  border-color:rgba(218,184,113,.2)!important;background:rgba(26,73,44,.24)!important;
+}
+html.christmas-theme .opponent-history-date,
+html.christmas-theme .opponent-history-main small{color:#c9cdbb!important}
+html.christmas-theme .opponent-history-main strong{color:#f5eddf!important}
+html.christmas-theme .opponent-history-result{border-color:rgba(218,184,113,.32)!important;color:#f0d08c!important}
+
+/* Timer du prochain match */
+html.christmas-theme #nextMatch .countdown-wrap{
+  border-color:rgba(218,184,113,.48)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(143,41,56,.3),transparent 65%),linear-gradient(145deg,#1c3b28,#101d15 92%)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,235,190,.08),0 0 25px rgba(34,112,64,.09)!important;
+}
+html.christmas-theme #nextMatch .countdown-label{color:#f0d08c!important}
+html.christmas-theme #nextMatch .countdown-label:before,
+html.christmas-theme #nextMatch .countdown-label:after{background:linear-gradient(90deg,transparent,#d9b66f)!important}
+html.christmas-theme #nextMatch .countdown-unit{
+  border-color:rgba(218,184,113,.3)!important;
+  background:linear-gradient(180deg,rgba(111,35,45,.34),rgba(20,66,41,.72))!important;
+  box-shadow:inset 0 1px 0 rgba(255,235,190,.06)!important;
+}
+html.christmas-theme #nextMatch .countdown-unit strong{
+  color:#fff0d0!important;text-shadow:0 0 18px rgba(217,182,111,.24)!important;
+}
+html.christmas-theme #nextMatch .countdown-unit small{color:#d7c6a4!important}
+html.christmas-theme #nextMatch .countdown-wrap .match-note{color:#c2cdbf!important}
+html.christmas-theme #nextMatch .match-title{color:#fff0dc!important}
+html.christmas-theme #nextMatch .match-title span{color:#e4c27e!important}
+html.christmas-theme #nextMatch .match-detail span{
+  color:#e8ddc8!important;border-color:rgba(218,184,113,.24)!important;
+  background:rgba(28,78,47,.28)!important;
+}
+
+/* Médias : cartes Twitch, YouTube, vidéos et lecteur */
+html.christmas-theme .media-card{
+  border-color:rgba(218,184,113,.32)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(143,41,56,.28),transparent 48%),linear-gradient(145deg,#1d3927,#101d15 85%)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,235,190,.04)!important;
+}
+html.christmas-theme .media-card h3{color:#fff0dc!important}
+html.christmas-theme .media-card p{color:#c4cdbf!important}
+html.christmas-theme .media-status{color:#e3c991!important}
+html.christmas-theme .media-status i{background:#75d28d!important;box-shadow:0 0 9px #75d28d}
+html.christmas-theme .text-link{color:#e8c77e!important}
+html.christmas-theme .platform-icon.twitch-icon{background:linear-gradient(145deg,#7c2d3b,#245d3c)!important;border:1px solid rgba(218,184,113,.38)}
+html.christmas-theme .platform-icon.youtube-icon{background:linear-gradient(145deg,#9d2937,#6f2530)!important;border:1px solid rgba(218,184,113,.38)}
+html.christmas-theme #videoGrid .video-card{
+  overflow:hidden;border:1px solid rgba(218,184,113,.28)!important;border-radius:12px;
+  background:linear-gradient(145deg,#1d3826,#101d15 88%)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.2)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html.christmas-theme #videoGrid .video-card:hover{
+  transform:translateY(-3px);border-color:rgba(218,184,113,.62)!important;
+  box-shadow:0 15px 32px rgba(0,0,0,.26),0 0 18px rgba(36,112,66,.12)!important;
+}
+html.christmas-theme #videoGrid .video-thumb{border-bottom:1px solid rgba(218,184,113,.22)}
+html.christmas-theme #videoGrid .video-thumb img{filter:saturate(.88)}
+html.christmas-theme #videoGrid .video-body{background:transparent!important}
+html.christmas-theme #videoGrid .video-body small{color:#e2c68d!important}
+html.christmas-theme #videoGrid .video-body h4{color:#fff0dc!important}
+html.christmas-theme #videoGrid .video-body p{color:#c4cdbf!important}
+html.christmas-theme #videoGrid .video-body>a{color:#e8c77e!important}
+html.christmas-theme .twitch-player{
+  border:1px solid rgba(218,184,113,.38)!important;
+  box-shadow:0 14px 35px rgba(0,0,0,.24),0 0 25px rgba(34,112,64,.1)!important;
+}
+
+/* Staff : cartes, photos, rôles et fenêtre de profil */
+html.christmas-theme #staffGrid .staff-card{
+  border:1px solid rgba(218,184,113,.3)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(143,41,56,.24),transparent 50%),linear-gradient(145deg,#1d3927,#101d15 88%)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.18)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html.christmas-theme #staffGrid .staff-card:hover,
+html.christmas-theme #staffGrid .staff-card:focus-visible{
+  transform:translateY(-3px);border-color:rgba(218,184,113,.65)!important;
+  box-shadow:0 15px 32px rgba(0,0,0,.24),0 0 20px rgba(34,112,64,.13)!important;
+}
+html.christmas-theme #staffGrid .staff-avatar{
+  border:2px solid rgba(218,184,113,.58)!important;
+  background:linear-gradient(145deg,#842936,#1d603d)!important;
+  box-shadow:0 0 0 4px rgba(35,105,64,.18);
+}
+html.christmas-theme #staffGrid .staff-avatar-fallback{color:#fff0d8!important;background:linear-gradient(145deg,#842936,#1d603d)!important}
+html.christmas-theme #staffGrid .staff-label,
+html.christmas-theme #staffGrid .staff-card small{color:#e4c27e!important}
+html.christmas-theme #staffGrid .staff-card h3{color:#fff0dc!important}
+html.christmas-theme #staffGrid .staff-role{color:#d5cbb8!important}
+html.christmas-theme #staffGrid .staff-card-hint{
+  border-color:rgba(218,184,113,.28)!important;color:#f0d08c!important;
+  background:linear-gradient(100deg,rgba(111,35,45,.2),rgba(22,76,47,.24))!important;
+}
+html.christmas-theme #staffGrid .staff-card-hint-icon{background:rgba(218,184,113,.15)!important;color:#f0d08c}
+html.christmas-theme .staff-intro-panel{
+  border-color:rgba(218,184,113,.3)!important;
+  background:linear-gradient(120deg,rgba(111,35,45,.24),rgba(22,76,47,.3))!important;
+}
+html.christmas-theme .staff-intro-panel h3{color:#fff0dc!important}
+html.christmas-theme .staff-intro-panel h3 span{color:#e4c27e!important}
+html.christmas-theme .staff-intro-panel p{color:#c4cdbf!important}
+html.christmas-theme .staff-profile-card{
+  border-color:rgba(218,184,113,.52)!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(143,41,56,.28),transparent 48%),linear-gradient(145deg,#263a2b,#101d15 82%)!important;
+}
+html.christmas-theme .staff-profile-description{
+  border-color:rgba(218,184,113,.24)!important;background:rgba(25,72,43,.26)!important;
+}
+html.christmas-theme .staff-profile-description small,
+html.christmas-theme .staff-profile-stats-heading{color:#e4c27e!important}
+html.christmas-theme .staff-profile-description p{color:#e3ddcf!important}
+html.christmas-theme .staff-profile-stats article{
+  border-color:rgba(218,184,113,.24)!important;background:linear-gradient(135deg,rgba(111,35,45,.2),rgba(22,76,47,.28))!important;
+}
+html.christmas-theme .staff-profile-stats article strong{color:#f0d08c!important}
+
+/* Decal et partenaires */
+html.christmas-theme .decal-section{
+  border:1px solid rgba(218,184,113,.34)!important;
+  background:radial-gradient(ellipse at 0% 0%,rgba(143,41,56,.25),transparent 48%),linear-gradient(125deg,#1d3927,#101d15 88%)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.2)!important;
+}
+html.christmas-theme .decal-preview{
+  border-color:rgba(218,184,113,.3)!important;
+  background:linear-gradient(145deg,rgba(111,35,45,.3),rgba(22,76,47,.36))!important;
+}
+html.christmas-theme .decal-preview img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+html.christmas-theme .decal-content h3,
+html.christmas-theme .decal-content h2{color:#fff0dc!important}
+html.christmas-theme .decal-content p{color:#c4cdbf!important}
+html.christmas-theme .decal-download{
+  border-color:rgba(218,184,113,.55)!important;
+  background:linear-gradient(110deg,#842936,#1d603d)!important;color:#fff4df!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.18)!important;
+}
+html.christmas-theme .decal-download:hover{border-color:#f0d08c!important;filter:brightness(1.12)}
+html.christmas-theme .supporters-partners .partner-card{
+  border:1px solid rgba(218,184,113,.28)!important;border-radius:10px;
+  background:linear-gradient(145deg,rgba(111,35,45,.2),rgba(22,76,47,.32))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.15)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html.christmas-theme .supporters-partners .partner-card:hover{
+  transform:translateY(-3px);border-color:rgba(218,184,113,.62)!important;
+  box-shadow:0 13px 28px rgba(0,0,0,.22)!important;
+}
+html.christmas-theme .supporters-partners .partner-logo{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))!important}
+html.christmas-theme .supporters-partners .partner-placeholder{color:#e8c77e!important}
+html.christmas-theme .supporters-partners .partner-card strong{color:#fff0dc!important}
+html.christmas-theme .supporters-partners .partner-card p{color:#c4cdbf!important}
+html.christmas-theme .supporters-partners .partner-card a{color:#e8c77e!important}
+html.christmas-theme .supporters-partners .section-heading-note{color:#c4cdbf!important}
+
+/* Boutique */
+html.christmas-theme #shopGrid .shop-card{
+  overflow:hidden;border:1px solid rgba(218,184,113,.32)!important;
+  background:linear-gradient(145deg,#1d3927,#101d15 88%)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.2)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html.christmas-theme #shopGrid .shop-card:hover{
+  transform:translateY(-3px);border-color:rgba(218,184,113,.62)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.25),0 0 20px rgba(34,112,64,.1)!important;
+}
+html.christmas-theme #shopGrid .shop-image{
+  background:radial-gradient(circle at 50% 40%,rgba(143,41,56,.55),rgba(22,76,47,.82) 72%)!important;
+  border-right:1px solid rgba(218,184,113,.2);
+  color:#f0d08c!important;
+}
+html.christmas-theme #shopGrid .shop-body h3{color:#fff0dc!important}
+html.christmas-theme #shopGrid .shop-price{color:#f0d08c!important}
+html.christmas-theme #shopGrid .shop-body p{color:#c4cdbf!important}
+html.christmas-theme #shopGrid .shop-body .button{
+  border-color:rgba(218,184,113,.35)!important;color:#f0dfc0!important;background:rgba(28,83,49,.38)!important;
+}
+html.christmas-theme .shop-coming-panel{
+  border-color:rgba(218,184,113,.32)!important;
+  background:linear-gradient(115deg,rgba(111,35,45,.26),rgba(22,76,47,.32))!important;
+}
+html.christmas-theme .shop-coming-copy h3{color:#fff0dc!important}
+html.christmas-theme .shop-coming-copy h3 span{color:#e4c27e!important}
+html.christmas-theme .shop-coming-copy p{color:#c4cdbf!important}
