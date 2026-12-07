@@ -12,7 +12,7 @@
   const emailInput=$("#profileEmail"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
   const saveMessage=$("#profileSaveMessage"), pseudoStatus=$("#profilePseudoStatus");
   const roleForPseudo = value => {
-    const key=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLowerCase();
+    const key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
     if(key==="bifyud_"||key==="bifyud") return "FONDATEUR";
     if(key==="zaiox"||key==="zaiox_gaming") return "GÉRANT STAFF";
     return "";
