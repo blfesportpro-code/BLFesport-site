@@ -480,21 +480,20 @@
         String(profile.avatar_url || "").trim()
       ]));
   }
-  const LEADERBOARD_SNAPSHOT_KEY = "blfesport_prediction_leaderboard_previous_v1";
+  // Classement de référence figé après le premier match terminé.
+  const FIRST_MATCH_RANKS = {
+    "zaiox": 1,
+    "bifyud_": 2,
+    "nox": 3,
+    "novzy": 4,
+    "thiboolt": 5
+  };
   const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").split("").filter(char => { const code = char.charCodeAt(0); return code < 768 || code > 879; }).join("").trim().toLowerCase();
   function renderLeaderboard(rows) {
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
       return;
     }
-    let previousRanks = {};
-    try {
-      previousRanks = JSON.parse(localStorage.getItem(LEADERBOARD_SNAPSHOT_KEY) || "{}");
-      if (!previousRanks || typeof previousRanks !== "object" || Array.isArray(previousRanks)) previousRanks = {};
-    } catch {
-      previousRanks = {};
-    }
-    const nextRanks = {};
     const styleId = "prediction-rank-movement-styles";
     if (!document.getElementById(styleId)) {
       const style = document.createElement("style");
@@ -506,35 +505,28 @@
       const pseudo = String(item.pseudo || "");
       const key = normalizeLeaderboardPseudo(pseudo);
       const rank = Number(item.rank);
-      const previousRank = Number(previousRanks[key]);
-      nextRanks[key] = rank;
-      let movement = '<span class="prediction-rank-movement is-new" title="Pas encore de classement précédent">—</span>';
-      if (Number.isFinite(previousRank) && previousRank > 0 && Number.isFinite(rank) && rank > 0) {
-        const difference = previousRank - rank;
+      const firstMatchRank = FIRST_MATCH_RANKS[key];
+      let movement = '<span class="prediction-rank-movement is-new" title="Absent du classement de référence du premier match">N</span>';
+      if (Number.isFinite(firstMatchRank) && Number.isFinite(rank) && rank > 0) {
+        const difference = firstMatchRank - rank;
         if (difference > 0) {
-          movement = '<span class="prediction-rank-movement is-up" title="A gagné ' + difference + ' place(s)">↑ ' + difference + '</span>';
+          movement = '<span class="prediction-rank-movement is-up" title="A gagné ' + difference + ' place(s) depuis le premier match">↑ ' + difference + '</span>';
         } else if (difference < 0) {
-          movement = '<span class="prediction-rank-movement is-down" title="A perdu ' + Math.abs(difference) + ' place(s)">↓ ' + Math.abs(difference) + '</span>';
+          movement = '<span class="prediction-rank-movement is-down" title="A perdu ' + Math.abs(difference) + ' place(s) depuis le premier match">↓ ' + Math.abs(difference) + '</span>';
         } else {
-          movement = '<span class="prediction-rank-movement is-same" title="Classement inchangé">—</span>';
+          movement = '<span class="prediction-rank-movement is-same" title="Même position qu’après le premier match">—</span>';
         }
       }
-      const avatarKey = key;
-      const avatar = leaderboardAvatars[avatarKey];
+      const avatar = leaderboardAvatars[key];
       const initials = pseudo.trim().slice(0,2).toUpperCase();
       return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
         '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + movement + '</span>' +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' 
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
           : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
         '<span class="prediction-rank-name"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
     }).join("");
-    try {
-      localStorage.setItem(LEADERBOARD_SNAPSHOT_KEY, JSON.stringify(nextRanks));
-    } catch (error) {
-      console.warn("BLF leaderboard snapshot:", error);
-    }
   }
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(({ data, error }) => {
