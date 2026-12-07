@@ -446,16 +446,27 @@ function renderMatchDetails(match) {
     const matches = activeMatches().filter(match => normalizeOpponentName(match.opponent || "") === key).sort(sortMatchesNewestFirst);
     const previous = document.getElementById("opponentHistoryModal");
     if (previous) previous.remove();
+    const opponentLogo = getOpponentLogo(matches[0] || { opponent: opponentName });
     const rows = matches.map(match => {
       const score = String(match.result || "").match(/(\\d+)\\s*[-–:]\\s*(\\d+)/);
       const resultClass = match.status === "finished" && score ? (Number(score[1]) > Number(score[2]) ? "win" : Number(score[1]) < Number(score[2]) ? "loss" : "draw") : "";
-      const resultLabel = match.status === "finished" ? (match.result ? esc(match.result) : "Terminé") : "À venir";
-      return `<article class="opponent-history-row"><div class="opponent-history-date">${esc(formatDateTime(match.date))}</div><div class="opponent-history-main"><strong>BLFesport <span>VS</span> ${esc(match.opponent || opponentName)}</strong><small>${esc(formatRosterLabel(match.roster || "BLFesport"))} · ${esc(match.competition || "Scrim")} · ${esc(getSeriesFormat(match) || "Format non précisé")}</small></div><span class="opponent-history-result ${resultClass}">${resultLabel}</span></article>`;
+      const resultLabel = match.status === "finished" ? (resultClass === "win" ? "VICTOIRE" : resultClass === "loss" ? "DÉFAITE" : resultClass === "draw" ? "ÉGALITÉ" : "TERMINÉ") : "À VENIR";
+      const resultScore = match.status === "finished" && match.result ? esc(match.result) : "—";
+      return `<article class="opponent-history-row ${resultClass}">
+        <div class="opponent-history-date"><span>DATE DU MATCH</span><strong>${esc(formatDateTime(match.date))}</strong></div>
+        <div class="opponent-history-matchup">
+          <div class="opponent-history-team opponent-history-team-blf"><img src="assets/blflogoneww.png" alt="BLFesport"><strong>BLF</strong></div>
+          <div class="opponent-history-score"><strong>${resultScore}</strong><span>VS</span></div>
+          <div class="opponent-history-team opponent-history-team-opponent"><img src="${esc(getOpponentLogo(match))}" alt="" onerror="this.onerror=null;this.src='assets/nologo.png';"><strong>${esc(match.opponent || opponentName)}</strong></div>
+        </div>
+        <div class="opponent-history-meta"><span>${esc(formatRosterLabel(match.roster || "BLFesport"))}</span><span>${esc(match.competition || "Scrim")}</span><span>${esc(getSeriesFormat(match) || "Format non précisé")}</span></div>
+        <span class="opponent-history-result ${resultClass}">${resultLabel}</span>
+      </article>`;
     }).join("");
     const modal = document.createElement("div");
     modal.id = "opponentHistoryModal";
     modal.className = "opponent-history-backdrop";
-    modal.innerHTML = `<section class="opponent-history-dialog" role="dialog" aria-modal="true" aria-labelledby="opponentHistoryTitle"><header class="opponent-history-header"><div><span class="eyebrow">HISTORIQUE DES RENCONTRES</span><h2 id="opponentHistoryTitle">BLFesport <span>VS</span> ${esc(opponentName)}</h2><p>${matches.length} match${matches.length > 1 ? "s" : ""} enregistré${matches.length > 1 ? "s" : ""}</p></div><button type="button" class="opponent-history-close" aria-label="Fermer">×</button></header><div class="opponent-history-list">${rows || '<div class="empty-state">Aucun match enregistré contre cette équipe pour le moment.</div>'}</div></section>`;
+    modal.innerHTML = `<section class="opponent-history-dialog" role="dialog" aria-modal="true" aria-labelledby="opponentHistoryTitle"><header class="opponent-history-header"><div class="opponent-history-hero"><div class="opponent-history-hero-logos"><img class="opponent-history-blf-logo" src="assets/blflogoneww.png" alt="BLFesport"><span>VS</span><img class="opponent-history-opponent-logo" src="${esc(opponentLogo)}" alt="" onerror="this.onerror=null;this.src='assets/nologo.png';"></div><div class="opponent-history-hero-copy"><span class="eyebrow">DOSSIER DE CONFRONTATION</span><h2 id="opponentHistoryTitle">${esc(opponentName)}</h2><p>Historique complet face à BLFesport</p><div class="opponent-history-total"><strong>${matches.length}</strong><span>RENCONTRE${matches.length > 1 ? "S" : ""}</span></div></div></div><button type="button" class="opponent-history-close" aria-label="Fermer">×</button></header><div class="opponent-history-list">${rows || '<div class="empty-state">Aucun match enregistré contre cette équipe pour le moment.</div>'}</div></section>`;
     document.body.appendChild(modal);
     const close = () => modal.remove();
     modal.querySelector(".opponent-history-close").addEventListener("click", close);
