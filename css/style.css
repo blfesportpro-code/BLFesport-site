@@ -7381,3 +7381,21 @@ html.christmas-theme #matchList .competition-match-upcoming .match-row{
   background-image:linear-gradient(125deg,rgba(111,35,45,.24),rgba(22,76,47,.34) 62%,rgba(13,28,19,.98))!important;
   border-color:rgba(218,184,113,.34)!important;
 }
+
+
+/* Accueil — logo adverse cliquable pour ouvrir l'historique des confrontations */
+#homeResultsSection .home-result-opponent-logo-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;min-width:42px;padding:0;margin:0;
+  border:0;border-radius:50%;background:transparent;cursor:pointer;
+  transition:transform .18s ease,filter .18s ease;
+}
+#homeResultsSection .home-result-opponent-logo-button:hover,
+#homeResultsSection .home-result-opponent-logo-button:focus-visible{
+  transform:scale(1.09);filter:brightness(1.15);
+  outline:2px solid rgba(198,151,91,.7);outline-offset:3px;
+}
+#homeResultsSection .home-result-opponent-logo-button img,
+#homeResultsSection .home-result-opponent-logo-button .home-result-monogram{
+  width:100%;height:100%;object-fit:contain;border-radius:50%;
+}
