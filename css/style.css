@@ -5985,3 +5985,194 @@ html.christmas-theme .christmas-theme-control strong{
   #nextMatch .countdown-unit strong{font-size:clamp(27px,8vw,34px)}
   #nextMatch .countdown-unit small{font-size:7px;letter-spacing:.8px}
 }
+
+
+/* BLFesport — cartes de matchs compétition */
+#matchList.match-list{
+  display:grid;
+  gap:14px;
+  border-top:0;
+}
+#matchList .competition-match-group{
+  display:grid;
+  gap:11px;
+}
+#matchList .competition-match-group-heading{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:12px 0 2px;
+  padding:0 2px;
+}
+#matchList .competition-match-group-indicator{
+  width:4px;
+  height:31px;
+  flex:0 0 4px;
+  border-radius:8px;
+  background:linear-gradient(180deg,#d9a5ff,#8738bd);
+  box-shadow:0 0 13px rgba(181,91,255,.28);
+}
+#matchList .competition-match-past .competition-match-group-indicator{
+  background:linear-gradient(180deg,#8e7ca0,#51465e);
+  box-shadow:none;
+}
+#matchList .competition-match-group-heading h3{
+  margin:0;
+  color:#f1e8f8;
+  font:800 17px/1.1 "Barlow Condensed",sans-serif;
+  letter-spacing:1.15px;
+}
+#matchList .competition-match-group-heading p{
+  margin:4px 0 0;
+  color:#91849e;
+  font-size:10px;
+  letter-spacing:.35px;
+}
+#matchList .match-row{
+  position:relative;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  grid-template-rows:auto auto auto auto;
+  gap:13px 16px !important;
+  align-items:center;
+  padding:18px 20px !important;
+  border:1px solid rgba(190,150,220,.13);
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(151,75,198,.12),transparent 52%),
+    linear-gradient(135deg,rgba(31,23,39,.98),rgba(17,14,23,.98));
+  box-shadow:0 8px 22px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+#matchList .match-row:hover{
+  border-color:rgba(190,112,255,.38);
+  box-shadow:0 12px 28px rgba(0,0,0,.22),0 0 22px rgba(151,75,198,.07);
+  transform:translateY(-2px);
+}
+#matchList .match-date{
+  grid-column:1;
+  grid-row:1;
+  color:#cbb9d8;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.65px;
+  text-transform:uppercase;
+}
+#matchList .match-status{
+  grid-column:2;
+  grid-row:1;
+  justify-self:end;
+  align-self:center;
+  min-width:78px;
+  padding:7px 10px;
+  border:1px solid rgba(190,150,220,.2);
+  border-radius:6px;
+  background:rgba(255,255,255,.035);
+  color:#d5c6df;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.65px;
+}
+#matchList .match-status.win{color:#a9ebc8;border-color:rgba(93,194,139,.32);background:rgba(53,150,99,.09)}
+#matchList .match-status.loss{color:#ffaaaa;border-color:rgba(255,107,107,.3);background:rgba(180,65,65,.09)}
+#matchList .match-status.draw{color:#d2bcff;border-color:rgba(155,123,255,.32);background:rgba(116,80,190,.1)}
+#matchList .match-teams{
+  grid-column:1 / -1;
+  grid-row:2;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+  padding:3px 0;
+}
+#matchList .match-team-logo,
+#matchList .match-opponent-logo{
+  width:48px;
+  height:48px;
+  border-radius:11px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(190,150,220,.17);
+}
+#matchList .match-team-name{
+  gap:7px;
+  row-gap:4px;
+  font-size:14px;
+}
+#matchList .match-team-name strong{
+  color:#f5eef9;
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+#matchList .match-team-name span{
+  color:#b978e7;
+  font-size:10px;
+  letter-spacing:1px;
+}
+#matchList .match-extra{
+  grid-column:1 / -1;
+  grid-row:3;
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  min-width:0;
+  color:#b2a5bd;
+  font-size:10px;
+}
+#matchList .match-extra span{
+  padding:6px 9px;
+  border:1px solid rgba(190,150,220,.12);
+  border-radius:5px;
+  background:rgba(255,255,255,.025);
+}
+#matchList .match-extra span + span::before{content:none}
+#matchList .match-details-toggle{
+  grid-column:1;
+  grid-row:4;
+  justify-self:start;
+  padding:8px 12px;
+  border:1px solid rgba(177,103,224,.28);
+  border-radius:6px;
+  background:rgba(137,65,183,.1);
+  color:#d8b5f2;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.65px;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+#matchList .match-details-toggle:hover{
+  background:rgba(137,65,183,.2);
+  border-color:rgba(190,112,255,.55);
+}
+#matchList .match-flame-button{
+  grid-column:2;
+  grid-row:4;
+  justify-self:end;
+  align-self:center;
+}
+#matchList .match-details-content,
+#matchList .match-replay{
+  grid-column:1 / -1;
+  min-width:0;
+}
+#matchList .match-details-content{grid-row:5}
+#matchList .match-replay{grid-row:6}
+#matchList .match-details-content[hidden]{display:none}
+#matchList .match-replay{max-width:320px}
+@media(max-width:760px){
+  #matchList .match-row{
+    gap:11px 10px !important;
+    padding:15px 13px !important;
+    border-radius:11px;
+  }
+  #matchList .match-teams{gap:9px}
+  #matchList .match-team-logo,
+  #matchList .match-opponent-logo{width:39px;height:39px;border-radius:9px}
+  #matchList .match-team-name{font-size:12px;gap:5px}
+  #matchList .match-date{font-size:9px}
+  #matchList .match-status{min-width:0;padding:6px 8px;font-size:8px}
+  #matchList .match-extra{gap:6px}
+  #matchList .match-extra span{font-size:9px;padding:5px 7px}
+  #matchList .match-details-toggle{font-size:8px;padding:8px 10px}
+  #matchList .competition-match-group-heading h3{font-size:16px}
+}
