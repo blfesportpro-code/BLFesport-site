@@ -7112,3 +7112,105 @@ html.christmas-theme .blf-profile-close:hover{
   background:#8f2938!important;
 }
 html.christmas-theme .blf-profile-tracker:hover{filter:brightness(1.12)}
+
+
+/* MODE NOËL — finition sans violet : profil + fenêtres de joueurs des rosters */
+html.christmas-theme .profile-page .eyebrow,
+html.christmas-theme .profile-page .profile-label,
+html.christmas-theme .profile-page .profile-section-title,
+html.christmas-theme .profile-page .profile-muted,
+html.christmas-theme .profile-page .profile-message,
+html.christmas-theme .profile-page .profile-user-meta p,
+html.christmas-theme .profile-page .profile-history-row small{
+  color:#d5d9c9!important;
+}
+html.christmas-theme .profile-page .profile-heading h1 span,
+html.christmas-theme .profile-page .profile-role-badge,
+html.christmas-theme .profile-page .profile-history-choice{
+  color:#e4c47f!important;
+}
+html.christmas-theme .profile-page .profile-auth-modes button,
+html.christmas-theme .profile-page .profile-input,
+html.christmas-theme .profile-page .profile-history-row{
+  border-color:rgba(218,184,113,.3)!important;
+}
+html.christmas-theme .profile-page .profile-input:focus{
+  border-color:#dfc17d!important;outline:2px solid rgba(218,184,113,.18)!important;
+}
+html.christmas-theme .profile-page .profile-actions .button-primary,
+html.christmas-theme .profile-page #profileUploadAvatar,
+html.christmas-theme .profile-page #profileSavePseudo{
+  border-color:rgba(218,184,113,.48)!important;
+  background:linear-gradient(110deg,#8f2938,#236342)!important;color:#fff4df!important;
+}
+html.christmas-theme .profile-page .profile-actions .button-ghost{
+  border-color:rgba(218,184,113,.34)!important;
+  background:rgba(25,65,42,.35)!important;color:#e8d8b8!important;
+}
+html.christmas-theme .profile-page .profile-history-row{
+  background:linear-gradient(110deg,rgba(143,41,56,.12),rgba(35,99,66,.14))!important;
+}
+html.christmas-theme .profile-page .profile-history-result{color:#e5ddcb!important}
+html.christmas-theme .profile-page .profile-history-result.is-win{color:#a9dfb2!important}
+html.christmas-theme .profile-page .profile-history-result.is-loss{color:#ffb1a9!important}
+html.christmas-theme .profile-page .blf-role-badge{
+  border-color:rgba(218,184,113,.48)!important;
+  background:linear-gradient(110deg,rgba(143,41,56,.3),rgba(35,99,66,.3))!important;
+  color:#f0d08c!important;
+}
+
+/* Popup ouvert en cliquant sur un joueur : toutes les anciennes finitions violettes */
+html.christmas-theme .blf-profile-modal{
+  color:#f5eddf!important;border-color:rgba(218,184,113,.5)!important;
+  background:linear-gradient(145deg,#1a2c20 0%,#101b14 72%,#25171a 100%)!important;
+}
+html.christmas-theme .blf-profile-cover{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(143,41,56,.32),transparent 48%),
+    radial-gradient(ellipse at 12% 90%,rgba(35,99,66,.28),transparent 48%),
+    linear-gradient(110deg,#173b29,#17251c 65%,#321b20)!important;
+  border-bottom-color:rgba(218,184,113,.35)!important;
+}
+html.christmas-theme .blf-profile-cover:after{
+  border-color:rgba(218,184,113,.25)!important;
+  box-shadow:0 0 0 18px rgba(218,184,113,.035),0 0 0 38px rgba(35,99,66,.045)!important;
+}
+html.christmas-theme .blf-profile-cover-mark{color:rgba(240,220,180,.2)!important}
+html.christmas-theme .blf-profile-kicker,
+html.christmas-theme .blf-profile-roster,
+html.christmas-theme .blf-profile-divider span,
+html.christmas-theme .blf-profile-field span,
+html.christmas-theme .blf-profile-field small,
+html.christmas-theme .blf-profile-field-icon,
+html.christmas-theme .blf-profile-footer-mark{color:#e6c982!important}
+html.christmas-theme .blf-profile-heading h2{color:#fff0dc!important}
+html.christmas-theme .blf-profile-avatar{
+  border-color:#d9b66f!important;background:linear-gradient(145deg,#8f2938,#236342)!important;
+}
+html.christmas-theme .blf-profile-handle,
+html.christmas-theme .blf-profile-field p,
+html.christmas-theme .blf-profile-loading,
+html.christmas-theme .blf-profile-empty,
+html.christmas-theme .blf-profile-no-tracker,
+html.christmas-theme .blf-profile-error p{color:#d5d9c9!important}
+html.christmas-theme .blf-profile-divider i{
+  background:linear-gradient(90deg,rgba(218,184,113,.55),rgba(35,99,66,.15),transparent)!important;
+}
+html.christmas-theme .blf-profile-field{
+  border-color:rgba(218,184,113,.3)!important;background:rgba(35,99,66,.14)!important;
+}
+html.christmas-theme .blf-profile-tracker{
+  border-color:rgba(218,184,113,.55)!important;
+  background:linear-gradient(110deg,rgba(143,41,56,.52),rgba(35,99,66,.55))!important;
+  color:#fff0d8!important;
+}
+html.christmas-theme .blf-profile-close{
+  border-color:rgba(218,184,113,.45)!important;background:rgba(35,99,66,.38)!important;color:#fff0dc!important;
+}
+html.christmas-theme .blf-profile-close:hover{
+  border-color:#e1bd79!important;background:#8f2938!important;
+}
+html.christmas-theme .blf-profile-loader{
+  border-color:rgba(218,184,113,.25)!important;border-top-color:#e1bd79!important;
+}
+html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
