@@ -480,23 +480,62 @@
         String(profile.avatar_url || "").trim()
       ]));
   }
+  const LEADERBOARD_SNAPSHOT_KEY = "blfesport_prediction_leaderboard_previous_v1";
+  const normalizeLeaderboardPseudo = value => String(value || "")
+    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
   function renderLeaderboard(rows) {
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
       return;
     }
+    let previousRanks = {};
+    try {
+      previousRanks = JSON.parse(localStorage.getItem(LEADERBOARD_SNAPSHOT_KEY) || "{}");
+      if (!previousRanks || typeof previousRanks !== "object" || Array.isArray(previousRanks)) previousRanks = {};
+    } catch {
+      previousRanks = {};
+    }
+    const nextRanks = {};
+    const styleId = "prediction-rank-movement-styles";
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+      style.textContent = ".prediction-rank-movement{display:inline-flex;align-items:center;gap:3px;margin-left:7px;font-size:.72rem;font-weight:800;white-space:nowrap}.prediction-rank-movement.is-up{color:#55d69a}.prediction-rank-movement.is-down{color:#ff737d}.prediction-rank-movement.is-same,.prediction-rank-movement.is-new{color:#9b9ba8}.prediction-rank-movement-label{font-size:.58rem;font-weight:600;opacity:.8}";
+      document.head.appendChild(style);
+    }
     leaderboardHost.innerHTML = rows.map(item => {
-      const avatarKey = String(item.pseudo || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
+      const pseudo = String(item.pseudo || "");
+      const key = normalizeLeaderboardPseudo(pseudo);
+      const rank = Number(item.rank);
+      const previousRank = Number(previousRanks[key]);
+      nextRanks[key] = rank;
+      let movement = '<span class="prediction-rank-movement is-new" title="Pas encore de classement précédent">—</span>';
+      if (Number.isFinite(previousRank) && previousRank > 0 && Number.isFinite(rank) && rank > 0) {
+        const difference = previousRank - rank;
+        if (difference > 0) {
+          movement = '<span class="prediction-rank-movement is-up" title="A gagné ' + difference + ' place(s)">↑ ' + difference + '</span>';
+        } else if (difference < 0) {
+          movement = '<span class="prediction-rank-movement is-down" title="A perdu ' + Math.abs(difference) + ' place(s)">↓ ' + Math.abs(difference) + '</span>';
+        } else {
+          movement = '<span class="prediction-rank-movement is-same" title="Classement inchangé">—</span>';
+        }
+      }
+      const avatarKey = key;
       const avatar = leaderboardAvatars[avatarKey];
-      const initials = String(item.pseudo || "BLF").trim().slice(0,2).toUpperCase();
+      const initials = pseudo.trim().slice(0,2).toUpperCase();
       return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
-        '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
+        '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + movement + '</span>' +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'prediction-rank-avatar prediction-rank-avatar-fallback\',textContent:\' ' + esc(initials) + '\'}))">'
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' 
           : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
-        '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
+        '<span class="prediction-rank-name"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
     }).join("");
+    try {
+      localStorage.setItem(LEADERBOARD_SNAPSHOT_KEY, JSON.stringify(nextRanks));
+    } catch (error) {
+      console.warn("BLF leaderboard snapshot:", error);
+    }
   }
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(({ data, error }) => {
