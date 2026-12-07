@@ -755,30 +755,69 @@ function renderStaff() {
   const items = Array.isArray(data.staff) ? data.staff : [];
 
   host.innerHTML = items.length
-    ? items.map(member => `
-        <article class="staff-card">
-          <div class="staff-avatar">
-            ${
-              validUrl(member.avatar)
-                ? `<img
-                    loading="lazy"
-                    src="${esc(member.avatar)}"
-                    alt="Photo de ${esc(member.nickname || "membre du staff")}"
-                  >`
-                : `<span>${esc(initials(member.nickname))}</span>`
-            }
-          </div>
+    ? items.map((member, index) => {
+        const memberName = member.nickname || "membre du staff";
+        const detailsId = `staffDetails-${index}`;
+        return `
+          <article class="staff-card" data-staff-card role="button" tabindex="0"
+            aria-expanded="false" aria-controls="${detailsId}"
+            aria-label="Afficher le compte pronostics et la description de ${esc(memberName)}">
+            <div class="staff-avatar">
+              ${validUrl(member.avatar)
+                ? `<img loading="lazy" src="${esc(validUrl(member.avatar))}" alt="Photo de ${esc(memberName)}"><span class="staff-avatar-fallback" hidden>${esc(initials(memberName))}</span>`
+                : `<span class="staff-avatar-fallback">${esc(initials(memberName))}</span>`}
+            </div>
 
-          <div class="staff-info">
-            <span class="staff-label">BLFESPORT STAFF</span>
-            <h3>${esc(member.nickname || "Pseudo à renseigner")}</h3>
-            <div class="staff-role">${esc(member.role || "Fonction à renseigner")}</div>
-            ${member.predictionPseudo ? `<div class="staff-prediction-account">COMPTE PRONOSTICS · <strong>${esc(member.predictionPseudo)}</strong></div>` : ""}
-            <p>${esc(member.bio || "Présentation à venir.")}</p>
-          </div>
-        </article>
-      `).join("")
+            <div class="staff-info">
+              <span class="staff-label">BLFESPORT STAFF</span>
+              <h3>${esc(member.nickname || "Pseudo à renseigner")}</h3>
+              <div class="staff-role">${esc(member.role || "Fonction à renseigner")}</div>
+              <div class="staff-card-hint">
+                <span data-staff-toggle-label>VOIR LE COMPTE ET LA DESCRIPTION</span>
+                <span class="staff-card-hint-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="staff-details" id="${detailsId}" hidden>
+                ${member.predictionPseudo ? `<div class="staff-prediction-account"><span>COMPTE PRONOSTICS</span><strong>${esc(member.predictionPseudo)}</strong></div>` : ""}
+                <p class="staff-description">${esc(member.bio || "Présentation à venir.")}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")
     : empty("Les responsables seront présentés ici.");
+
+  host.querySelectorAll(".staff-avatar img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      if (img.nextElementSibling) img.nextElementSibling.hidden = false;
+    }, { once: true });
+  });
+
+  const toggleCard = card => {
+    const details = card.querySelector(".staff-details");
+    if (!details) return;
+    const opening = details.hidden;
+    details.hidden = !opening;
+    card.setAttribute("aria-expanded", String(opening));
+    const label = card.querySelector("[data-staff-toggle-label]");
+    const icon = card.querySelector(".staff-card-hint-icon");
+    if (label) label.textContent = opening ? "MASQUER LES INFORMATIONS" : "VOIR LE COMPTE ET LA DESCRIPTION";
+    if (icon) icon.textContent = opening ? "−" : "+";
+  };
+
+  if (!host.dataset.staffInteractionsReady) {
+    host.addEventListener("click", event => {
+      const card = event.target.closest("[data-staff-card]");
+      if (card && host.contains(card)) toggleCard(card);
+    });
+    host.addEventListener("keydown", event => {
+      const card = event.target.closest("[data-staff-card]");
+      if (!card || !host.contains(card) || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      toggleCard(card);
+    });
+    host.dataset.staffInteractionsReady = "true";
+  }
 }
 
 
