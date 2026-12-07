@@ -249,13 +249,15 @@
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
   let leaderboardOpen = false;
-  leaderboardButton?.addEventListener("click", () => {
+  leaderboardButton?.addEventListener("click", event => {
+    event.preventDefault();
     leaderboardOpen = !leaderboardOpen;
-    if (leaderboardContent) leaderboardContent.hidden = !leaderboardOpen;
-    if (leaderboardButton) {
-      leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
-      leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
+    if (leaderboardContent) {
+      leaderboardContent.hidden = !leaderboardOpen;
+      leaderboardContent.style.display = leaderboardOpen ? "block" : "none";
     }
+    leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
+    leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
   });
   const getPredictionMatch = item => [...currentMatches, ...(window.BLF_DATA?.matches || [])]
     .find(match => String(match.id || "") === String(item.matchId || ""));
