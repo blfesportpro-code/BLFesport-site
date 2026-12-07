@@ -476,12 +476,12 @@
     leaderboardAvatars = Object.fromEntries((data || [])
       .filter(profile => profile.pseudo)
       .map(profile => [
-        String(profile.pseudo).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase(),
+        normalizeLeaderboardPseudo(profile.pseudo),
         String(profile.avatar_url || "").trim()
       ]));
   }
   const LEADERBOARD_SNAPSHOT_KEY = "blfesport_prediction_leaderboard_previous_v1";
-  const normalizeLeaderboardPseudo = value => String(value || "")
+  const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
     .trim().toLowerCase();
   function renderLeaderboard(rows) {
     if (!rows.length) {
