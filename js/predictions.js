@@ -485,7 +485,7 @@
     "zaiox": 1,
     "bifyud_": 2,
     "nox": 3,
-    "novzy": 4,
+    "noyzy": 4,
     "thiboolt": 5
   };
   const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").split("").filter(char => { const code = char.charCodeAt(0); return code < 768 || code > 879; }).join("").trim().toLowerCase();
