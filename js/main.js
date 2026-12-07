@@ -373,6 +373,31 @@ const validUrl = value => {
   ========================= */
 
 let discordEvents = [];
+const DISCORD_EVENTS_CACHE_KEY = "blfesport_discord_events_cache_v1";
+const DISCORD_EVENTS_CACHE_MAX_AGE = 6 * 60 * 60 * 1000;
+
+function readCachedDiscordEvents() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DISCORD_EVENTS_CACHE_KEY) || "null");
+    if (!saved || !Array.isArray(saved.events) || !Number.isFinite(saved.savedAt)) return null;
+    if (Date.now() - saved.savedAt > DISCORD_EVENTS_CACHE_MAX_AGE) return null;
+    return saved.events;
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedDiscordEvents(events) {
+  try {
+    localStorage.setItem(DISCORD_EVENTS_CACHE_KEY, JSON.stringify({
+      savedAt: Date.now(),
+      events
+    }));
+  } catch (error) {
+    console.warn("Cache des événements Discord indisponible.", error);
+  }
+}
+
 let discordEventsRequestInFlight = false;
 let lastLiveEventSignature = null;
 
@@ -471,14 +496,37 @@ let lastLiveEventSignature = null;
         throw new Error("Réponse Discord invalide.");
       }
 
-      discordEvents = events;
+      let eventsToApply = events;
+
+      if (events.length) {
+        // Une réponse non vide confirme la liste actuelle des événements.
+        saveCachedDiscordEvents(events);
+      } else {
+        // Un tableau vide ponctuel du Worker ne doit pas faire clignoter
+        // les événements déjà connus dans l'onglet Compétitions.
+        const cachedEvents = readCachedDiscordEvents();
+        if (cachedEvents && cachedEvents.some(event => {
+          const start = new Date(event.scheduled_start_time || event.scheduledStartTime || event.date || "").getTime();
+          return Number.isFinite(start) && start > Date.now() && ![3, 4].includes(Number(event.status));
+        })) {
+          eventsToApply = cachedEvents;
+        }
+      }
+
+      discordEvents = eventsToApply;
 
       // Met à jour le calendrier, le compte à rebours et les autres affichages.
-      window.BLF_MATCH?.setDiscordEvents(events);
+      window.BLF_MATCH?.setDiscordEvents(eventsToApply);
       renderLiveEvent();
 
     } catch (error) {
       console.error("Synchronisation Discord impossible :", error);
+      // En cas d'échec réseau, restaurer les derniers événements encore valides.
+      const cachedEvents = readCachedDiscordEvents();
+      if (cachedEvents) {
+        discordEvents = cachedEvents;
+        window.BLF_MATCH?.setDiscordEvents(cachedEvents);
+      }
       renderLiveEvent();
     } finally {
       discordEventsRequestInFlight = false;
