@@ -828,6 +828,7 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
     modal.querySelector(".prediction-player-close").focus();
 
     const publicProfiles = await loadStaffPublicProfiles();
+    if (!modal.isConnected) return;
     staffAvatarMap = Object.fromEntries(publicProfiles
       .filter(profile => profile.pseudo)
       .map(profile => [normalizeStaffPseudo(profile.pseudo), validUrl(profile.avatar_url)]));
