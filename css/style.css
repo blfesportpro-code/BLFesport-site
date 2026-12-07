@@ -5849,3 +5849,19 @@ html.christmas-theme .christmas-theme-control strong{
 .prediction-player-stats .prediction-player-movement{font:700 13px Inter,sans-serif;color:#e8d5f5}
 .prediction-player-note{margin:16px 0 0;color:#96899e;font-size:10px;line-height:1.6}
 @media(max-width:480px){.prediction-player-card{padding:22px 16px}.prediction-player-top h2{font-size:26px}}
+
+
+/* Bouton d'extension du classement des pronostics */
+#predictionCenter .prediction-leaderboard-more{
+  display:block;width:100%;margin:14px 0 4px;padding:13px 16px;
+  border:1px solid rgba(190,132,230,.42);border-radius:5px;
+  background:rgba(153,83,194,.09);color:#e9d4f7;
+  font:800 10px Inter,sans-serif;letter-spacing:1px;
+  cursor:pointer;transition:background .2s ease,border-color .2s ease;
+}
+#predictionCenter .prediction-leaderboard-more:hover{
+  background:rgba(153,83,194,.2);border-color:rgba(190,132,230,.7);
+}
+#predictionCenter .prediction-leaderboard-more:focus-visible{
+  outline:2px solid #c58be9;outline-offset:3px;
+}
