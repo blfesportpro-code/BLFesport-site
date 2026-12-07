@@ -11,6 +11,19 @@
   const authPanel=$("#profileAuthPanel"), dashboard=$("#profileDashboard"), authMessage=$("#profileAuthMessage");
   const emailInput=$("#profileEmail"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
   const saveMessage=$("#profileSaveMessage"), pseudoStatus=$("#profilePseudoStatus");
+  const roleForPseudo = value => {
+    const key=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLowerCase();
+    if(key==="bifyud_"||key==="bifyud") return "FONDATEUR";
+    if(key==="zaiox"||key==="zaiox_gaming") return "GÉRANT STAFF";
+    return "";
+  };
+  const updateRoleBadge = value => {
+    const badge=$("#profileRoleBadge");
+    if(!badge) return;
+    const role=roleForPseudo(value);
+    badge.textContent=role;
+    badge.hidden=!role;
+  };
   let authMode="login", currentSession=null, currentProfile=null;
 
   const say = m => { if(authMessage) authMessage.textContent=m; };
@@ -103,6 +116,7 @@
       if(savePseudo) savePseudo.hidden=Boolean(pseudo);
       if(pseudoStatus) pseudoStatus.textContent=pseudo?"Pseudo verrouillé définitivement.":"Choisis ton pseudo : il ne pourra plus être modifié après validation.";
       $("#profileDisplayName") && ($("#profileDisplayName").textContent=pseudo||"Mon profil");
+      updateRoleBadge(pseudo);
       setAvatar(profile?.avatar_url||"");
       const points=predictions.reduce((s,x)=>s+(Number(x.points)||0),0);
       const wins=predictions.filter(x=>String(x.status||"").toLowerCase()==="gagné").length;
@@ -140,6 +154,7 @@
       currentProfile=data; pseudoInput.readOnly=true; pseudoInput.disabled=true; button.hidden=true;
       if(pseudoStatus) pseudoStatus.textContent="Pseudo verrouillé définitivement.";
       $("#profileDisplayName") && ($("#profileDisplayName").textContent=pseudo);
+      updateRoleBadge(pseudo);
       setAvatar(data.avatar_url||""); saveSay("Pseudo enregistré et verrouillé sur ton compte.");
     }catch(e){saveSay(e.message||"Impossible d'enregistrer le pseudo.");}
     finally{button.disabled=false;}
