@@ -160,7 +160,7 @@ window.BLF_DATA = {
     bio: "Fondateur de BLFesport et streamer."
   },
   {
-    nickname: "Zaiox_gaming",
+    nickname: "Zaiox",
     role: "Gérant STAFF",
     predictionPseudo: "Zaiox",
     avatar: "assets/Zaiox.png",
