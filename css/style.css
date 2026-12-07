@@ -7214,3 +7214,59 @@ html.christmas-theme .blf-profile-loader{
   border-color:rgba(218,184,113,.25)!important;border-top-color:#e1bd79!important;
 }
 html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
+
+
+/* MODE NOËL — timer de la page Compétitions (structure #nextMatch) */
+html.christmas-theme #nextMatch{
+  box-sizing:border-box;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px, min(46%, 520px));
+  align-items:center;
+  gap:24px;
+  padding:26px;
+  border:1px solid rgba(218,184,113,.42)!important;
+  border-radius:14px;
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(143,41,56,.18),transparent 48%),
+    linear-gradient(120deg,#17291e,#101b14 72%,#24171a)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important;
+}
+html.christmas-theme #nextMatch .match-kicker,
+html.christmas-theme #nextMatch .countdown-label{
+  color:#e6c982!important;
+}
+html.christmas-theme #nextMatch .match-title{color:#fff0dc!important}
+html.christmas-theme #nextMatch .match-title span{
+  color:#df7778!important;
+}
+html.christmas-theme #nextMatch .match-note{color:#d5d9c9!important}
+html.christmas-theme #nextMatch .countdown-wrap{
+  box-sizing:border-box;width:100%;min-width:0;margin:0;padding:16px;
+  border:1px solid rgba(218,184,113,.38);border-radius:11px;
+  background:linear-gradient(145deg,rgba(35,99,66,.28),rgba(143,41,56,.18))!important;
+  text-align:center;
+}
+html.christmas-theme #nextMatch .countdown{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;gap:9px;margin:12px 0;
+}
+html.christmas-theme #nextMatch .countdown:has([data-seconds]){
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+html.christmas-theme #nextMatch .countdown-unit{
+  box-sizing:border-box;min-width:0;width:100%;padding:12px 5px;
+  border:1px solid rgba(218,184,113,.4)!important;border-radius:8px;
+  background:linear-gradient(145deg,rgba(143,41,56,.48),rgba(35,99,66,.48))!important;
+}
+html.christmas-theme #nextMatch .countdown-unit strong{color:#fff0d8!important}
+html.christmas-theme #nextMatch .countdown-unit small{color:#e6c982!important}
+@media(max-width:760px){
+  html.christmas-theme #nextMatch{grid-template-columns:minmax(0,1fr);padding:18px}
+  html.christmas-theme #nextMatch .countdown-wrap{padding:12px}
+  html.christmas-theme #nextMatch .countdown{gap:6px}
+}
+@media(max-width:360px){
+  html.christmas-theme #nextMatch .countdown-unit{padding:10px 2px}
+  html.christmas-theme #nextMatch .countdown-unit strong{font-size:20px}
+}
