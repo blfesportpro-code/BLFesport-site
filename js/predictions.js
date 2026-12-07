@@ -249,15 +249,13 @@
   const leaderboardButton = $("#predictionViewLeaderboard");
   const leaderboardContent = $("#predictionLeaderboardContent");
   let leaderboardOpen = false;
-  leaderboardButton?.addEventListener("click", event => {
-    event.preventDefault();
+  leaderboardButton?.addEventListener("click", () => {
     leaderboardOpen = !leaderboardOpen;
-    if (leaderboardContent) {
-      leaderboardContent.hidden = !leaderboardOpen;
-      leaderboardContent.style.display = leaderboardOpen ? "block" : "none";
+    if (leaderboardContent) leaderboardContent.hidden = !leaderboardOpen;
+    if (leaderboardButton) {
+      leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
+      leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
     }
-    leaderboardButton.textContent = leaderboardOpen ? "MASQUER LE CLASSEMENT" : "VOIR LE CLASSEMENT";
-    leaderboardButton.setAttribute("aria-expanded", String(leaderboardOpen));
   });
   const getPredictionMatch = item => [...currentMatches, ...(window.BLF_DATA?.matches || [])]
     .find(match => String(match.id || "") === String(item.matchId || ""));
@@ -468,25 +466,6 @@
     }
   }
   let leaderboardAvatars = {};
-  const rankMovementStyle = document.createElement("style");
-  rankMovementStyle.textContent = ".prediction-rank-movement{display:inline-flex;align-items:center;justify-content:center;min-width:34px;margin:0 7px;font-size:12px;font-weight:800;white-space:nowrap}.prediction-rank-movement.is-up{color:#65d99a}.prediction-rank-movement.is-down{color:#ff8585}.prediction-rank-movement.is-stable{color:#8e8498}";
-  document.head.appendChild(rankMovementStyle);
-  const LEADERBOARD_SNAPSHOT_KEY = "blfesport_prediction_leaderboard_previous_v1";
-  const getPreviousLeaderboard = () => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(LEADERBOARD_SNAPSHOT_KEY) || "{}");
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch {
-      return {};
-    }
-  };
-  const saveLeaderboardSnapshot = rows => {
-    const snapshot = Object.fromEntries((rows || []).map(item => [
-      String(item.pseudo || "").trim().toLocaleLowerCase("fr-FR"),
-      Number(item.rank)
-    ]).filter(([pseudo, rank]) => pseudo && Number.isFinite(rank) && rank > 0));
-    try { localStorage.setItem(LEADERBOARD_SNAPSHOT_KEY, JSON.stringify(snapshot)); } catch {}
-  };
   async function loadLeaderboardAvatars() {
     if (!supabaseClient) return;
     const { data, error } = await supabaseClient.from("public_profiles").select("pseudo,avatar_url");
@@ -506,32 +485,32 @@
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
       return;
     }
-    const previousRanks = getPreviousLeaderboard();
     leaderboardHost.innerHTML = rows.map(item => {
-      const pseudoKey = String(item.pseudo || "").trim().toLocaleLowerCase("fr-FR");
-      const oldRank = Number(previousRanks[pseudoKey]);
-      const currentRank = Number(item.rank);
-      let movement = '<span class="prediction-rank-movement is-stable" title="Position inchangée" aria-label="Position inchangée">—</span>';
-      if (Number.isFinite(oldRank) && oldRank > 0 && Number.isFinite(currentRank)) {
-        if (currentRank < oldRank) {
-          const places = oldRank - currentRank;
-          movement = '<span class="prediction-rank-movement is-up" title="' + places + ' place' + (places > 1 ? 's' : '') + ' gagnée' + (places > 1 ? 's' : '') + '" aria-label="Monte de ' + places + ' place' + (places > 1 ? 's' : '') + '">↑ ' + places + '</span>';
-        } else if (currentRank > oldRank) {
-          const places = currentRank - oldRank;
-          movement = '<span class="prediction-rank-movement is-down" title="' + places + ' place' + (places > 1 ? 's' : '') + ' perdue' + (places > 1 ? 's' : '') + '" aria-label="Descend de ' + places + ' place' + (places > 1 ? 's' : '') + '">↓ ' + places + '</span>';
-        }
-      }
       const avatarKey = String(item.pseudo || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
       const avatar = leaderboardAvatars[avatarKey];
       const initials = String(item.pseudo || "BLF").trim().slice(0,2).toUpperCase();
       return '<div class="prediction-rank-row' + (item.rank <= 3 ? ' is-top' : '') + '">' +
         '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
-        movement +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'prediction-rank-avatar prediction-rank-avatar-fallback\',textContent:\' ' + esc(initials) + '\'}))">'
           : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
         '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
     }).join("");
-    saveLeaderboardSnapshot(rows);
   }
+  if (supabaseClient) {
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) setAuthStatus(error.message);
+      updateAuthUI(data?.session || null);
+      loadPredictions();
+    });
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      updateAuthUI(session);
+      loadPredictions();
+    });
+  } else {
+    setAuthStatus("La connexion est momentanément indisponible. Les pronostics restent consultables.");
+    loadPredictions();
+  }
+  window.setInterval(loadPredictions,20000);
+})();
