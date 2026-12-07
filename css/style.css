@@ -6916,3 +6916,47 @@ html.christmas-theme .next-match .countdown-unit small{
   html.christmas-theme .next-match .countdown{gap:4px!important}
   html.christmas-theme .next-match .countdown-unit{padding:9px 1px!important}
 }
+
+
+/* Noël — cadrage du compte à rebours sur la page Compétitions */
+html.christmas-theme #nextMatch .countdown-wrap {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 18px 22px;
+  text-align: center;
+}
+html.christmas-theme #nextMatch .countdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 12px;
+  margin: 14px 0;
+}
+html.christmas-theme #nextMatch .countdown:has([data-seconds]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+html.christmas-theme #nextMatch .countdown-unit {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 8px;
+  text-align: center;
+}
+html.christmas-theme #nextMatch .countdown-unit strong {
+  display: block;
+  line-height: 1.1;
+}
+@media (max-width: 760px) {
+  html.christmas-theme #nextMatch .countdown-wrap {
+    width: 100%;
+    padding: 14px 12px;
+  }
+  html.christmas-theme #nextMatch .countdown {
+    gap: 7px;
+  }
+  html.christmas-theme #nextMatch .countdown-unit {
+    padding: 12px 4px;
+  }
+}
