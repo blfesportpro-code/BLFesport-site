@@ -551,6 +551,7 @@
     if (event.key === "Escape") closeLeaderboardProfile();
   });
   function renderLeaderboard(rows) {
+    currentLeaderboardRows = Array.isArray(rows) ? rows : [];
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
       return;
