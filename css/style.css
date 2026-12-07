@@ -7001,3 +7001,21 @@ html.christmas-theme :is(.active,.selected,[aria-current="page"]):not(img){
 }
 html.christmas-theme :is(.purple-glow,.logo-glow){background:#a52d3b!important;box-shadow:0 0 28px rgba(35,99,66,.2)!important}
 /* Les images, logos et illustrations conservent leurs couleurs d'origine. */
+
+
+/* MODE NOËL — bandeau supérieur des pages intérieures (ex. « Notre boutique ») */
+html.christmas-theme .hero:has(.hero-content){
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(145,39,49,.24),transparent 46%),
+    radial-gradient(ellipse at 12% 90%,rgba(35,105,66,.2),transparent 48%),
+    linear-gradient(180deg,#17251c 0%,#0b1510 100%)!important;
+  border-bottom-color:rgba(207,181,125,.3)!important;
+}
+html.christmas-theme .hero:has(.hero-content) h1 span{
+  color:#df7778!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 0 24px rgba(173,44,55,.2)!important;
+}
+html.christmas-theme .hero:has(.hero-content) .eyebrow{
+  color:#e1bd79!important;
+}
