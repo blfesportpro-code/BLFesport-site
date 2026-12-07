@@ -346,6 +346,7 @@
         accountPseudo = String(profileResult.data?.pseudo || "").trim();
       }
       const recoveredPseudo = accountPseudo || historicalPseudo || storedPseudo;
+      leaderboardMyPseudo = recoveredPseudo;
       const pseudoInput = $("#predictionPseudo");
       if (pseudoInput && recoveredPseudo) {
         pseudoInput.value = recoveredPseudo;
@@ -480,6 +481,7 @@
   let leaderboardAvatars = {};
   let currentLeaderboardRows = [];
   let leaderboardShowAll = false;
+  let leaderboardMyPseudo = "";
   async function loadLeaderboardAvatars() {
     if (!supabaseClient) return;
     const { data, error } = await supabaseClient.from("public_profiles").select("pseudo,avatar_url");
@@ -596,7 +598,16 @@
           : '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span></button>') +
         '<button type="button" class="prediction-rank-name prediction-rank-name-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></button>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
-    }).join("") + (rows.length > 10
+    }).join("") + (() => {
+      const myKey = normalizeLeaderboardPseudo(leaderboardMyPseudo);
+      const myRow = myKey ? rows.find(row => normalizeLeaderboardPseudo(row.pseudo) === myKey) : null;
+      if (!myRow || Number(myRow.rank) <= 10) return "";
+      return '<div class="prediction-my-rank">' +
+        '<div><small>TON CLASSEMENT</small><strong>#' + Number(myRow.rank) + '</strong></div>' +
+        '<div class="prediction-my-rank-name"><strong>' + esc(myRow.pseudo) + '</strong><small>' + esc(myRow.points) + ' PTS</small></div>' +
+        '<button type="button" data-leaderboard-profile="' + esc(myKey) + '">MON PROFIL</button>' +
+      '</div>';
+    })() + (rows.length > 10
       ? '<button type="button" class="prediction-leaderboard-more" data-leaderboard-show-all aria-expanded="' + String(leaderboardShowAll) + '">' +
           (leaderboardShowAll ? "RÉDUIRE LE CLASSEMENT" : "VOIR TOUS LES PARTICIPANTS") + '</button>'
       : "");
