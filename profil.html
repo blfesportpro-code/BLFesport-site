@@ -38,6 +38,15 @@
     <a class="blf-user-avatar blf-user-avatar-link" id="blfUserAvatarLink" href="profil.html" aria-label="Mon profil" hidden><span id="blfUserAvatarLinkLabel">BLF</span></a>
   </header>
 
+  <div class="christmas-theme-control-wrap section-wrap" aria-label="Préférences d’affichage">
+    <button type="button" class="christmas-theme-control" id="christmasThemeToggle" aria-pressed="true" aria-label="Désactiver le mode Noël">
+      <span aria-hidden="true">🎄</span>
+      <span>ACTIVER NOËL</span>
+      <strong data-theme-state>Activé</strong>
+    </button>
+  </div>
+
+
   <main class="profile-page">
     <div class="profile-shell">
       <div class="profile-heading">
@@ -52,11 +61,7 @@
           <h2 id="christmasThemeTitle">Thème de <span>Noël</span></h2>
           <p class="profile-muted">Fais passer BLFesport en mode fêtes : ambiance hivernale, neige et couleurs de Noël sur toutes les pages.</p>
         </div>
-        <button class="christmas-theme-toggle" id="christmasThemeToggle" type="button" aria-pressed="false">
-          <span class="christmas-toggle-icon" aria-hidden="true">❄</span>
-          <span class="christmas-toggle-label">Thème de Noël</span>
-          <span class="christmas-toggle-state" data-theme-state>Désactivé</span>
-        </button>
+
       </section>
 
       <section class="profile-panel profile-auth" id="profileAuthPanel">
