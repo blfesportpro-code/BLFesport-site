@@ -481,8 +481,7 @@
       ]));
   }
   const LEADERBOARD_SNAPSHOT_KEY = "blfesport_prediction_leaderboard_previous_v1";
-  const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase();
-    .trim().toLowerCase();
+  const normalizeLeaderboardPseudo = value => String(value || "").normalize("NFD").split("").filter(char => { const code = char.charCodeAt(0); return code < 768 || code > 879; }).join("").trim().toLowerCase();
   function renderLeaderboard(rows) {
     if (!rows.length) {
       leaderboardHost.innerHTML = '<div class="prediction-empty prediction-empty-small"><span>✦</span><strong>Le classement commence ici</strong><p>Sois parmi les premiers à voter.</p></div>';
