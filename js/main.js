@@ -496,23 +496,10 @@ let lastLiveEventSignature = null;
         throw new Error("Réponse Discord invalide.");
       }
 
-      let eventsToApply = events;
-
-      if (events.length) {
-        // Une réponse non vide confirme la liste actuelle des événements.
-        saveCachedDiscordEvents(events);
-      } else {
-        // Un tableau vide ponctuel du Worker ne doit pas faire clignoter
-        // les événements déjà connus dans l'onglet Compétitions.
-        const cachedEvents = readCachedDiscordEvents();
-        if (cachedEvents && cachedEvents.some(event => {
-          const start = new Date(event.scheduled_start_time || event.scheduledStartTime || event.date || "").getTime();
-          return Number.isFinite(start) && start > Date.now() && ![3, 4].includes(Number(event.status));
-        })) {
-          eventsToApply = cachedEvents;
-        }
-      }
-
+      // La réponse du Worker est la source de vérité, même si elle est vide :
+      // un événement supprimé ne doit jamais survivre dans le cache du navigateur.
+      const eventsToApply = events;
+      saveCachedDiscordEvents(eventsToApply);
       discordEvents = eventsToApply;
 
       // Met à jour le calendrier, le compte à rebours et les autres affichages.
@@ -521,12 +508,8 @@ let lastLiveEventSignature = null;
 
     } catch (error) {
       console.error("Synchronisation Discord impossible :", error);
-      // En cas d'échec réseau, restaurer les derniers événements encore valides.
-      const cachedEvents = readCachedDiscordEvents();
-      if (cachedEvents) {
-        discordEvents = cachedEvents;
-        window.BLF_MATCH?.setDiscordEvents(cachedEvents);
-      }
+      // En cas d'échec réseau, conserver l'affichage déjà présent sans le remplacer
+      // par une ancienne copie persistée qui pourrait contenir un événement supprimé.
       renderLiveEvent();
     } finally {
       discordEventsRequestInFlight = false;
