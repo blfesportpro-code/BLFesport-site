@@ -528,7 +528,7 @@
         '<span class="prediction-rank-number">' + String(item.rank).padStart(2,"0") + '</span>' +
         movement +
         (avatar
-          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\\'span\\'),{className:\\'prediction-rank-avatar prediction-rank-avatar-fallback\\',textContent:\\' ' + esc(initials) + '\\'}))">'
+          ? '<img class="prediction-rank-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
           : '<span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span>') +
         '<span class="prediction-rank-name"><strong>' + esc(item.pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></span>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
