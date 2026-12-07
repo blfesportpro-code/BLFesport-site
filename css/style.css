@@ -5818,3 +5818,36 @@ html.christmas-theme .christmas-theme-control strong{
   #homeResultsGrid .home-result-team img, #homeResultsGrid .home-result-monogram { width:40px; height:40px; flex-basis:40px; }
   #homeResultsGrid .home-result-score { font-size:18px; }
 }
+
+
+/* BLF Predictions — rendre visibles les variations de classement */
+#predictionCenter .prediction-leaderboard .prediction-rank-row{
+  grid-template-columns: minmax(64px, auto) 34px minmax(0,1fr) auto !important;
+}
+#predictionCenter .prediction-leaderboard .prediction-rank-number{
+  display:inline-flex !important;
+  align-items:center;
+  gap:5px;
+  width:max-content;
+  min-width:64px;
+  max-width:none;
+  overflow:visible !important;
+  white-space:nowrap;
+  font-size:13px;
+}
+#predictionCenter .prediction-leaderboard .prediction-rank-movement{
+  display:inline-flex !important;
+  flex:0 0 auto;
+  margin-left:2px;
+  font-family:Inter,sans-serif;
+  font-size:11px;
+  line-height:1;
+  font-weight:800;
+  white-space:nowrap;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+#predictionCenter .prediction-leaderboard .prediction-rank-movement.is-up{color:#55d69a !important}
+#predictionCenter .prediction-leaderboard .prediction-rank-movement.is-down{color:#ff737d !important}
+#predictionCenter .prediction-leaderboard .prediction-rank-movement.is-same,
+#predictionCenter .prediction-leaderboard .prediction-rank-movement.is-new{color:#b8adbf !important}
