@@ -5820,3 +5820,32 @@ html.christmas-theme .christmas-theme-control strong{
 }
 
 
+
+
+/* Profils interactifs depuis le classement des pronostics */
+#predictionCenter .prediction-rank-avatar-button,
+#predictionCenter .prediction-rank-name-button{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;
+  font:inherit;cursor:pointer;text-align:left;
+}
+#predictionCenter .prediction-rank-avatar-button{display:grid;place-items:center;padding:0;border-radius:50%}
+#predictionCenter .prediction-rank-avatar-button:focus-visible,
+#predictionCenter .prediction-rank-name-button:focus-visible{outline:2px solid #c58be9;outline-offset:4px;border-radius:5px}
+#predictionCenter .prediction-rank-name-button{width:100%;min-width:0}
+#predictionCenter .prediction-rank-name-button:hover strong{color:#d8a4ff}
+.prediction-player-modal{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:rgba(5,4,9,.82);backdrop-filter:blur(9px)}
+.prediction-player-card{position:relative;width:min(480px,100%);max-height:85vh;overflow:auto;padding:26px;border:1px solid rgba(190,132,230,.48);background:linear-gradient(145deg,#21142c,#100c16 78%);box-shadow:0 24px 80px #000b;color:#f3edf7}
+.prediction-player-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid rgba(255,255,255,.16);background:#ffffff08;color:#fff;font-size:24px;cursor:pointer}
+.prediction-player-top{display:flex;align-items:center;gap:16px;padding:8px 38px 22px 0}
+.prediction-player-top img,.prediction-player-avatar-fallback{width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover;border:2px solid #bd80e7}
+.prediction-player-avatar-fallback{display:grid;place-items:center;background:#542477;color:#fff;font-weight:800;font-size:20px}
+.prediction-player-top small,.prediction-player-stats article small{display:block;color:#bd8bdf;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.prediction-player-top h2{margin:5px 0;color:#fff;font:800 30px "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.prediction-player-top p{margin:0;color:#a99caf;font-size:11px}
+.prediction-player-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prediction-player-stats article{min-width:0;padding:15px;border:1px solid rgba(255,255,255,.1);background:#ffffff06}
+.prediction-player-stats article strong{display:block;margin-top:8px;color:#e3c0fa;font:800 25px "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.prediction-player-stats article em{font:700 10px Inter,sans-serif;color:#a99caf}
+.prediction-player-stats .prediction-player-movement{font:700 13px Inter,sans-serif;color:#e8d5f5}
+.prediction-player-note{margin:16px 0 0;color:#96899e;font-size:10px;line-height:1.6}
+@media(max-width:480px){.prediction-player-card{padding:22px 16px}.prediction-player-top h2{font-size:26px}}
