@@ -7270,3 +7270,15 @@ html.christmas-theme #nextMatch .countdown-unit small{color:#e6c982!important}
   html.christmas-theme #nextMatch .countdown-unit{padding:10px 2px}
   html.christmas-theme #nextMatch .countdown-unit strong{font-size:20px}
 }
+
+
+/* Ajustement du cadrage uniquement : timer compact et centré */
+html.christmas-theme #nextMatch{
+  grid-template-columns:minmax(0,1fr);
+}
+html.christmas-theme #nextMatch .countdown-wrap{
+  width:min(100%,560px);
+  max-width:560px;
+  margin:8px auto 0;
+  justify-self:center;
+}
