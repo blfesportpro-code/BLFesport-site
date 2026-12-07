@@ -7477,3 +7477,9 @@ html.christmas-theme .opponent-history-result.draw{color:#f0d08c;border-color:rg
 .opponent-history-hero-logos .opponent-history-opponent-logo{box-sizing:border-box;padding:7px;border:1px solid rgba(190,145,255,.32);border-radius:13px;background:rgba(255,255,255,.06)}
 html.christmas-theme .opponent-history-team img,html.christmas-theme .opponent-history-team-opponent img,html.christmas-theme .opponent-history-hero-logos .opponent-history-opponent-logo{border-color:rgba(218,184,113,.38)!important;background:rgba(35,99,66,.2)!important}
 @media(max-width:560px){.opponent-history-matchup{grid-template-columns:minmax(0,1fr) minmax(58px,.55fr) minmax(0,1fr)!important;gap:6px!important}.opponent-history-team img,.opponent-history-team-opponent img{width:44px!important;height:44px!important;padding:5px!important}}
+
+
+/* Dossier de confrontation : un seul logo, celui de l'adversaire */
+.opponent-history-hero-opponent-only{width:clamp(112px,16vw,156px);min-height:112px;box-sizing:border-box;flex:0 0 auto;justify-content:center!important;align-items:center!important;padding:16px!important}
+.opponent-history-hero-opponent-only .opponent-history-opponent-logo{display:block;width:clamp(76px,10vw,112px)!important;height:clamp(76px,10vw,112px)!important;max-width:100%;object-fit:contain}
+@media(max-width:560px){.opponent-history-hero-opponent-only{width:76px;min-height:76px;padding:8px!important}.opponent-history-hero-opponent-only .opponent-history-opponent-logo{width:58px!important;height:58px!important}}
