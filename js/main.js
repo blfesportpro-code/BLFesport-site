@@ -756,12 +756,21 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
     : null;
   const normalizeStaffPseudo = value => String(value || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  const STAFF_AVATAR_CACHE_KEY = "blfesport_staff_avatar_backup_v1";
   let staffPublicProfilesPromise = null;
   let staffLeaderboardPromise = null;
-  let staffAvatarMap = {};
+  let staffAvatarMap = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(STAFF_AVATAR_CACHE_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  })();
+  let staffAvatarSyncStarted = false;
 
-  async function loadStaffPublicProfiles() {
+  async function loadStaffPublicProfiles(forceRefresh = false) {
     if (!staffSupabase) return [];
+    if (forceRefresh) staffPublicProfilesPromise = null;
     if (!staffPublicProfilesPromise) {
       staffPublicProfilesPromise = staffSupabase.from("public_profiles")
         .select("pseudo,avatar_url")
@@ -775,6 +784,61 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
         });
     }
     return staffPublicProfilesPromise;
+  }
+
+  function applyStaffAvatar(img, url) {
+    if (!img || !url || img.dataset.currentAvatar === url) return;
+    const probe = new Image();
+    probe.onload = () => {
+      img.src = url;
+      img.dataset.currentAvatar = url;
+      img.hidden = false;
+      const fallback = img.previousElementSibling;
+      if (fallback) fallback.hidden = true;
+    };
+    probe.onerror = () => {};
+    probe.src = url;
+  }
+
+  async function refreshStaffAvatars() {
+    const profiles = await loadStaffPublicProfiles(true);
+    if (!profiles.length) return;
+    const nextMap = {};
+    profiles.forEach(profile => {
+      const pseudo = normalizeStaffPseudo(profile.pseudo);
+      const url = validUrl(profile.avatar_url);
+      if (pseudo && url) nextMap[pseudo] = url;
+    });
+    if (!Object.keys(nextMap).length) return;
+    staffAvatarMap = { ...staffAvatarMap, ...nextMap };
+    try {
+      localStorage.setItem(STAFF_AVATAR_CACHE_KEY, JSON.stringify(staffAvatarMap));
+    } catch (error) {
+      console.warn("BLF Staff — sauvegarde locale des photos impossible :", error);
+    }
+    document.querySelectorAll("[data-staff-avatar-for]").forEach(img => {
+      const url = staffAvatarMap[img.dataset.staffAvatarFor]
+        || validUrl(img.dataset.staffAvatarFallback);
+      applyStaffAvatar(img, url);
+    });
+    const modalAvatar = document.querySelector("[data-staff-modal-avatar]");
+    if (modalAvatar) {
+      const pseudo = normalizeStaffPseudo(modalAvatar.dataset.staffPseudo || "");
+      const url = staffAvatarMap[pseudo];
+      if (url && modalAvatar.tagName === "IMG") applyStaffAvatar(modalAvatar, url);
+    }
+  }
+
+  function startStaffAvatarSync() {
+    if (staffAvatarSyncStarted) return;
+    staffAvatarSyncStarted = true;
+    refreshStaffAvatars();
+    window.setInterval(() => {
+      if (document.visibilityState === "visible") refreshStaffAvatars();
+    }, 10000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshStaffAvatars();
+    });
   }
 
   async function loadStaffLeaderboard() {
@@ -837,12 +901,15 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
       const avatarHost = modal.querySelector("[data-staff-modal-avatar]");
       const img = document.createElement("img");
       img.alt = "Photo de profil de " + pseudo;
-      img.src = avatar;
+      img.dataset.staffModalAvatar = "true";
+      img.dataset.staffPseudo = key;
       img.referrerPolicy = "no-referrer";
       img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("span"), {
         className: "prediction-player-avatar-fallback",
-        textContent: initials(pseudo)
+        textContent: initials(pseudo),
+        dataset: { staffModalAvatar: "true", staffPseudo: key }
       })), { once: true });
+      img.src = avatar;
       avatarHost.replaceWith(img);
     }
 
@@ -889,22 +956,12 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
         }).join("")
       : empty("Les responsables seront présentés ici.");
 
-    loadStaffPublicProfiles().then(profiles => {
-      staffAvatarMap = Object.fromEntries(profiles
-        .filter(profile => profile.pseudo)
-        .map(profile => [normalizeStaffPseudo(profile.pseudo), validUrl(profile.avatar_url)]));
-      host.querySelectorAll("[data-staff-avatar-for]").forEach(img => {
-        const avatar = staffAvatarMap[img.dataset.staffAvatarFor] || validUrl(img.dataset.staffAvatarFallback);
-        if (!avatar) return;
-        img.addEventListener("load", () => {
-          img.hidden = false;
-          const fallback = img.previousElementSibling;
-          if (fallback) fallback.hidden = true;
-        }, { once: true });
-        img.addEventListener("error", () => { img.hidden = true; }, { once: true });
-        img.src = avatar;
-      });
+    host.querySelectorAll("[data-staff-avatar-for]").forEach(img => {
+      const cachedAvatar = staffAvatarMap[img.dataset.staffAvatarFor]
+        || validUrl(img.dataset.staffAvatarFallback);
+      applyStaffAvatar(img, cachedAvatar);
     });
+    startStaffAvatarSync();
 
     const openCard = card => {
       const member = items[Number(card.dataset.staffIndex)];
