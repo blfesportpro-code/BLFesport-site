@@ -5875,3 +5875,5 @@ html.christmas-theme .christmas-theme-control strong{
 .staff-prediction-account strong{color:#d7b0f3;font-weight:800}
 .prediction-my-rank{gap:12px}
 .prediction-my-rank>div:first-child strong{font-size:23px}
+
+.blf-role-badge[hidden]{display:none}
