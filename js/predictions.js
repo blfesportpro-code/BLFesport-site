@@ -479,6 +479,7 @@
   }
   let leaderboardAvatars = {};
   let currentLeaderboardRows = [];
+  let leaderboardShowAll = false;
   async function loadLeaderboardAvatars() {
     if (!supabaseClient) return;
     const { data, error } = await supabaseClient.from("public_profiles").select("pseudo,avatar_url");
@@ -544,6 +545,12 @@
     modal.querySelector(".prediction-player-close").focus();
   }
   leaderboardHost.addEventListener("click", event => {
+    const moreButton = event.target.closest("[data-leaderboard-show-all]");
+    if (moreButton) {
+      leaderboardShowAll = !leaderboardShowAll;
+      renderLeaderboard(currentLeaderboardRows);
+      return;
+    }
     const trigger = event.target.closest("[data-leaderboard-profile]");
     if (trigger) openLeaderboardProfile(trigger.dataset.leaderboardProfile);
   });
@@ -563,7 +570,8 @@
       style.textContent = ".prediction-rank-movement{display:inline-flex;align-items:center;gap:3px;margin-left:7px;font-size:.72rem;font-weight:800;white-space:nowrap}.prediction-rank-movement.is-up{color:#55d69a}.prediction-rank-movement.is-down{color:#ff737d}.prediction-rank-movement.is-same,.prediction-rank-movement.is-new{color:#9b9ba8}.prediction-rank-movement-label{font-size:.58rem;font-weight:600;opacity:.8}";
       document.head.appendChild(style);
     }
-    leaderboardHost.innerHTML = rows.map(item => {
+    const visibleRows = leaderboardShowAll ? rows : rows.slice(0, 10);
+    leaderboardHost.innerHTML = visibleRows.map(item => {
       const pseudo = String(item.pseudo || "");
       const key = normalizeLeaderboardPseudo(pseudo);
       const rank = Number(item.rank);
@@ -588,7 +596,10 @@
           : '<button type="button" class="prediction-rank-avatar-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><span class="prediction-rank-avatar prediction-rank-avatar-fallback">' + esc(initials) + '</span></button>') +
         '<button type="button" class="prediction-rank-name prediction-rank-name-button" data-leaderboard-profile="' + esc(key) + '" aria-label="Voir le profil de ' + esc(pseudo) + '"><strong>' + esc(pseudo) + '</strong><small>' + esc(item.pronostics) + ' votes terminés</small></button>' +
         '<strong class="prediction-rank-points">' + esc(item.points) + ' <small>PTS</small></strong></div>';
-    }).join("");
+    }).join("") + (rows.length > 10
+      ? '<button type="button" class="prediction-leaderboard-more" data-leaderboard-show-all aria-expanded="' + String(leaderboardShowAll) + '">' +
+          (leaderboardShowAll ? "RÉDUIRE LE CLASSEMENT" : "VOIR TOUS LES PARTICIPANTS") + '</button>'
+      : "");
   }
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(({ data, error }) => {
