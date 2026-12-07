@@ -126,22 +126,6 @@
     return opponent.replace(/\s*\([^)]*\)/g, "").trim();
   };
 
-  const extractEventInfo = value => {
-    const title = String(value || "");
-    const rosterMatch = title.match(/\bROSTER\s*(DREAM|ACADEMIQUE|A|B|C)\b/i);
-    const formatMatch = title.match(/\bBO(3|5|7)\b/i);
-    const rosterKey = rosterMatch?.[1]?.toUpperCase();
-    return {
-      roster: rosterKey
-        ? rosterKey === "ALKARAB"
-          ? "ROSTER DREAM"
-          : rosterKey === "ACADEMIQUE" || rosterKey === "C"
-            ? "ROSTER ACADEMIQUE"
-            : "ROSTER " + rosterKey
-        : "BLFesport",
-      format: formatMatch ? "BO" + formatMatch[1] : "Événement"
-    };
-  };
   const normalizeOpponentName = value =>
     String(value || "")
       .normalize("NFD")
@@ -151,10 +135,34 @@
       .trim()
       .replace(/\s+/g, " ");
 
+  const normalizeRosterKey = value => {
+    const roster = normalizeOpponentName(value)
+      .replace(/^blfesport\s+/, "")
+      .replace(/^roster\s+/, "");
+    if (["dream", "alkarab"].includes(roster)) return "roster dream";
+    if (["c", "academique"].includes(roster)) return "roster academique";
+    if (roster === "a") return "roster a";
+    if (roster === "b") return "roster b";
+    return normalizeOpponentName(value);
+  };
+
+  const extractEventInfo = value => {
+    const title = String(value || "");
+    const rosterMatch = title.match(/\bROSTER\s*(DREAM|ALKARAB|ACADEMIQUE|A|B|C)\b/i);
+    const formatMatch = title.match(/\bBO(3|5|7)\b/i);
+    const rosterKey = rosterMatch?.[1]?.toUpperCase();
+    return {
+      roster: rosterKey
+        ? normalizeRosterKey("ROSTER " + rosterKey).toUpperCase()
+        : "BLFesport",
+      format: formatMatch ? "BO" + formatMatch[1] : "Événement"
+    };
+  };
+
   const formatRosterLabel = value => {
-    const roster = normalizeOpponentName(value);
-    if (roster === "roster alkarab") return "ROSTER DREAM";
-    if (["roster c", "roster academique"].includes(roster)) return "ROSTER ACADEMIQUE";
+    const roster = normalizeRosterKey(value);
+    if (roster === "roster dream") return "ROSTER DREAM";
+    if (roster === "roster academique") return "ROSTER ACADEMIQUE";
     if (roster === "roster a") return "ROSTER A";
     if (roster === "roster b") return "ROSTER B";
     return value || "Roster à confirmer";
@@ -557,11 +565,9 @@ const resultValue = $("#matchResultFilter")?.value || "all";
 const typeValue = $("#matchTypeFilter")?.value || "all";
 
 const filteredRows = rows.filter(match => {
-  const roster = normalizeOpponentName(match.roster || "");
-  const rosterMatches = rosterValue === "all" ||
-    (rosterValue === "roster academique"
-      ? ["roster academique", "roster c"].includes(roster)
-      : roster === rosterValue);
+  const roster = normalizeRosterKey(match.roster || "");
+   const selectedRoster = normalizeRosterKey(rosterValue);
+   const rosterMatches = rosterValue === "all" || roster === selectedRoster;
 
   const score = String(match.result || "").match(/(\d+)\s*[-–:]\s*(\d+)/);
   const result = score
