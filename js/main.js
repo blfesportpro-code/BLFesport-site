@@ -832,7 +832,7 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
     staffAvatarMap = Object.fromEntries(publicProfiles
       .filter(profile => profile.pseudo)
       .map(profile => [normalizeStaffPseudo(profile.pseudo), validUrl(profile.avatar_url)]));
-    const avatar = staffAvatarMap[key];
+    const avatar = staffAvatarMap[key] || validUrl(member.avatar);
     if (avatar) {
       const avatarHost = modal.querySelector("[data-staff-modal-avatar]");
       const img = document.createElement("img");
@@ -876,7 +876,7 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
               aria-label="Ouvrir le profil et les statistiques de ${esc(member.nickname || pseudo)}">
               <div class="staff-avatar">
                 <span class="staff-avatar-fallback">${esc(initials(pseudo))}</span>
-                <img data-staff-avatar-for="${esc(normalizeStaffPseudo(pseudo))}" alt="Photo de profil de ${esc(pseudo)}" loading="lazy" referrerpolicy="no-referrer" hidden>
+                <img data-staff-avatar-for="${esc(normalizeStaffPseudo(pseudo))}" data-staff-avatar-fallback="${esc(member.avatar || "")}" alt="Photo de profil de ${esc(pseudo)}" loading="lazy" referrerpolicy="no-referrer" hidden>
               </div>
               <div class="staff-info">
                 <span class="staff-label">BLFESPORT STAFF</span>
@@ -894,7 +894,7 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
         .filter(profile => profile.pseudo)
         .map(profile => [normalizeStaffPseudo(profile.pseudo), validUrl(profile.avatar_url)]));
       host.querySelectorAll("[data-staff-avatar-for]").forEach(img => {
-        const avatar = staffAvatarMap[img.dataset.staffAvatarFor];
+        const avatar = staffAvatarMap[img.dataset.staffAvatarFor] || validUrl(img.dataset.staffAvatarFallback);
         if (!avatar) return;
         img.addEventListener("load", () => {
           img.hidden = false;
