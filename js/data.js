@@ -127,6 +127,14 @@ window.BLF_DATA = {
   tournaments: [],
   videos: [
   {
+    "title": "The first scrim (ROSTER DREAM) #rocketleague #esports #rl #rlcompetitivo #rocketleagueclips",
+    "type": "YouTube",
+    "date": "2026-12-07T13:21:52Z",
+    "url": "https://www.youtube.com/watch?v=j5c81k_8WE8",
+    "youtubeId": "j5c81k_8WE8",
+    "description": ""
+  },
+  {
     "title": "REDIFFUSION SCRIM BLFESPORT VS SHADOW ESPORT ! (Rocket League)",
     "type": "YouTube",
     "date": "2026-12-06T15:25:58Z",
@@ -141,14 +149,6 @@ window.BLF_DATA = {
     "url": "https://www.youtube.com/watch?v=So3KhrOaptU",
     "youtubeId": "So3KhrOaptU",
     "description": ""
-  },
-  {
-    "title": "REDIFFUSION SCRIM BLFESPORT VS VOLTRIK ESPORT ! (Rocket League)",
-    "type": "YouTube",
-    "date": "2026-11-17T21:32:51Z",
-    "url": "https://www.youtube.com/watch?v=JtMZg3CTTpc",
-    "youtubeId": "JtMZg3CTTpc",
-    "description": "Rediffusion du scrim BLFesport VS Voltrik esport du 17/11/2026 !\n\nTwitch : blfesport\nTikTok : blfesport"
   }
 ],
   staff: [
