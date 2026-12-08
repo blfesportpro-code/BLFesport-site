@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blfesport-social-stats",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "kv_namespaces": [
+    {
+      "binding": "SOCIAL_KV",
+      "id": "REMPLACER_PAR_ID_DU_NAMESPACE_KV"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://blfesportpro-code.github.io",
+    "TWITCH_LOGIN": "blfesport",
+    "YOUTUBE_CHANNEL_HANDLE": "BLFesport",
+    "TWITCH_REDIRECT_URI": "https://TON-WORKER.workers.dev/auth/callback"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}
