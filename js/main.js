@@ -531,8 +531,8 @@ let lastLiveEventSignature = null;
     const host = $("#rosterGrid");
     if (!host) return;
 
-    const rosterNames = ["ROSTER DREAM", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
-    const rosterKeys = ["ROSTER DREAM", "ROSTER A", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterNames = ["ROSTER DREAM", "ROSTER B", "ROSTER ACADEMIQUE"];
+    const rosterKeys = ["ROSTER DREAM", "ROSTER B", "ROSTER ACADEMIQUE"];
     const getLocalRoster = name => localRosters.find(roster =>
       String(roster.name || "").trim().toUpperCase() === name
     ) || {};
@@ -567,7 +567,7 @@ let lastLiveEventSignature = null;
           <article class="roster-card">
             <div class="roster-top">
               <div class="roster-emblem">
-                BLF<span style="font-size:10px">${String.fromCharCode(65 + index)}</span>
+                BLF<span style="font-size:10px">${rosterName === "ROSTER DREAM" ? "D" : rosterName === "ROSTER B" ? "B" : "A"}</span>
               </div>
               <span class="roster-game">${esc(roster.game || "Rocket League")}</span>
             </div>
