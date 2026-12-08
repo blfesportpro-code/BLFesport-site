@@ -141,7 +141,7 @@
       .replace(/^roster\s+/, "");
     if (["dream", "alkarab"].includes(roster)) return "roster dream";
     if (["c", "academique"].includes(roster)) return "roster academique";
-    if (roster === "a") return "roster a";
+    if (roster === "a") return "roster dream";
     if (roster === "b") return "roster b";
     return normalizeOpponentName(value);
   };
@@ -163,7 +163,6 @@
     const roster = normalizeRosterKey(value);
     if (roster === "roster dream") return "ROSTER DREAM";
     if (roster === "roster academique") return "ROSTER ACADEMIQUE";
-    if (roster === "roster a") return "ROSTER A";
     if (roster === "roster b") return "ROSTER B";
     return value || "Roster à confirmer";
   };
@@ -302,7 +301,10 @@ function activeMatches() {
       return sameOpponent && sameResult && sameDate;
     })
   );
-  return [...externalMatches, ...localWithoutExternalDuplicate];
+  return [...externalMatches, ...localWithoutExternalDuplicate].map(match => ({
+    ...match,
+    roster: formatRosterLabel(match.roster || "Roster à confirmer")
+  }));
 }
 
 
