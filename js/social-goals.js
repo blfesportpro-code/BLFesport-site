@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const STATS_ENDPOINT = ""; // URL publique du Worker social-stats
+  const STATS_ENDPOINT = "https://blfesport-social-stats.enzo-reuziault.workers.dev/stats";
   const REFRESH_INTERVAL = 5 * 60 * 1000;
 
   const numberFormat = new Intl.NumberFormat("fr-FR");
