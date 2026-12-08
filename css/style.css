@@ -7512,3 +7512,5 @@ html.christmas-theme .social-goal-card:before{background:linear-gradient(180deg,
 html.christmas-theme .social-goal-icon{border-color:rgba(218,184,113,.3);background:rgba(35,99,66,.2);color:#f0d08c}
 html.christmas-theme .social-goal-progress span{background:linear-gradient(90deg,#9b303c,#e2c77f);box-shadow:0 0 12px rgba(218,184,113,.25)}
 html.christmas-theme .social-goal-bottom strong{color:#e8c97e}
+
+.social-goal-remaining{min-height:14px;margin:7px 0 0;color:var(--muted,#aaa);font-size:10px;font-weight:750}
