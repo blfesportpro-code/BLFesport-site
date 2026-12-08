@@ -32,6 +32,7 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/match.js"></script>
   <script defer src="js/main.js?v=20261207-scroll-restore3"></script>
+  <script defer src="js/social-goals.js?v=20261208-stats-connector1"></script>
 
   <link rel="manifest" href="manifest.json">
 </head>
@@ -128,35 +129,35 @@
       </div>
 
       <div class="social-goals-grid">
-        <article class="social-goal-card" data-network="tiktok">
+        <article class="social-goal-card" data-network="tiktok" data-target="10000">
           <div class="social-goal-top"><span class="social-goal-icon">♪</span><span class="social-goal-network">TIKTOK</span></div>
           <div class="social-goal-numbers"><strong>10 000</strong><span>objectif</span></div>
           <div class="social-goal-progress" role="progressbar" aria-label="Objectif TikTok : 10 000 abonnés" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><span></span></div>
-          <div class="social-goal-bottom"><span>Abonnés actuels</span><strong>À CONNECTER</strong></div>
+          <div class="social-goal-bottom"><span>Abonnés actuels</span><strong data-current>À CONNECTER</strong></div><p class="social-goal-remaining" data-remaining></p>
         </article>
 
-        <article class="social-goal-card" data-network="twitch">
+        <article class="social-goal-card" data-network="twitch" data-target="1000">
           <div class="social-goal-top"><span class="social-goal-icon">◉</span><span class="social-goal-network">TWITCH</span></div>
           <div class="social-goal-numbers"><strong>1 000</strong><span>objectif</span></div>
           <div class="social-goal-progress" role="progressbar" aria-label="Objectif Twitch : 1 000 abonnés" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><span></span></div>
           <div class="social-goal-bottom"><span>Abonnés actuels</span><strong>À CONNECTER</strong></div>
         </article>
 
-        <article class="social-goal-card" data-network="youtube">
+        <article class="social-goal-card" data-network="youtube" data-target="500">
           <div class="social-goal-top"><span class="social-goal-icon">▶</span><span class="social-goal-network">YOUTUBE</span></div>
           <div class="social-goal-numbers"><strong>500</strong><span>objectif</span></div>
           <div class="social-goal-progress" role="progressbar" aria-label="Objectif YouTube : 500 abonnés" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><span></span></div>
           <div class="social-goal-bottom"><span>Abonnés actuels</span><strong>À CONNECTER</strong></div>
         </article>
 
-        <article class="social-goal-card" data-network="instagram">
+        <article class="social-goal-card" data-network="instagram" data-target="500">
           <div class="social-goal-top"><span class="social-goal-icon">◎</span><span class="social-goal-network">INSTAGRAM</span></div>
           <div class="social-goal-numbers"><strong>500</strong><span>objectif</span></div>
           <div class="social-goal-progress" role="progressbar" aria-label="Objectif Instagram : 500 abonnés" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><span></span></div>
           <div class="social-goal-bottom"><span>Abonnés actuels</span><strong>À CONNECTER</strong></div>
         </article>
       </div>
-      <p class="social-goals-note">Les objectifs sont affichés dès maintenant. Les compteurs et les barres se rempliront automatiquement dès que les statistiques réelles seront reliées.</p>
+      <p class="social-goals-note" id="socialGoalsStatus" aria-live="polite">Connexion aux statistiques en attente. Les compteurs afficheront les données réelles dès que le Worker sera configuré.</p>
     </section>
 
     <!-- LIVE TWITCH BLFESPORT -->
