@@ -107,7 +107,7 @@ window.BLF_DATA = {
   {
     id: "match-4",
     date: "2026-11-17T21:00:00",
-    roster: "Roster A",
+    roster: "ROSTER DREAM",
     opponent: "Voltrik esport",
     opponentLogo: "assets/voltrik.png",
     replayUrl: "https://youtu.be/JtMZg3CTTpc",
