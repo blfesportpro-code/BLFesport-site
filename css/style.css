@@ -7604,7 +7604,7 @@ html.christmas-theme .blf-announcement-continue{background:#f0e2c5;color:#201719
 
 /* MEDIAS — décor graphique esports (mode normal uniquement) */
 body.page-medias{position:relative;isolation:isolate;background-color:#09070f}
-body.page-medias:after{
+html:not(.christmas-theme) body.page-medias:after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;
   background:
     radial-gradient(ellipse at 50% 12%,rgba(119,42,190,.19),transparent 38%),
@@ -7613,9 +7613,9 @@ body.page-medias:after{
     repeating-linear-gradient(132deg,transparent 0 118px,rgba(180,126,255,.045) 119px 121px,transparent 122px 205px),
     repeating-linear-gradient(42deg,transparent 0 178px,rgba(255,255,255,.025) 179px 180px,transparent 181px 270px);
 }
-body.page-medias:not(.christmas-theme) main{position:relative;isolation:isolate}
-body.page-medias:not(.christmas-theme) .hero{isolation:isolate;overflow:hidden}
-body.page-medias:not(.christmas-theme) .hero:before{
+html:not(.christmas-theme) body.page-medias main{position:relative;isolation:isolate}
+html:not(.christmas-theme) body.page-medias .hero{isolation:isolate;overflow:hidden}
+html:not(.christmas-theme) body.page-medias .hero:before{
   content:"";position:absolute;z-index:-1;inset:0;
   background:
     linear-gradient(132deg,transparent 0 8%,rgba(123,40,201,.18) 8.2% 10%,transparent 10.2% 18%,rgba(255,255,255,.055) 18.2% 19%,transparent 19.2%),
@@ -7623,33 +7623,33 @@ body.page-medias:not(.christmas-theme) .hero:before{
     radial-gradient(ellipse at 50% 48%,rgba(93,39,145,.2),transparent 58%);
   pointer-events:none;
 }
-body.page-medias:not(.christmas-theme) .hero:after{
+html:not(.christmas-theme) body.page-medias .hero:after{
   content:"";position:absolute;z-index:-1;inset:24px 0 34px;opacity:.58;pointer-events:none;
   background-image:radial-gradient(circle,rgba(218,180,255,.9) 1px,transparent 1.8px),radial-gradient(circle,rgba(161,99,235,.7) 1px,transparent 2px);
   background-size:83px 83px,137px 137px;background-position:13px 19px,47px 61px;
   mask-image:radial-gradient(ellipse at center,black 0%,transparent 76%);
 }
-body.page-medias:not(.christmas-theme) .social-goal-card{
+html:not(.christmas-theme) body.page-medias .social-goal-card{
   border-color:rgba(177,126,245,.36);
   background:linear-gradient(145deg,rgba(34,22,51,.94),rgba(12,10,19,.96) 72%);
   box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 38px rgba(0,0,0,.24),0 0 24px rgba(127,62,196,.08);
 }
-body.page-medias:not(.christmas-theme) .social-goal-card:after{
+html:not(.christmas-theme) body.page-medias .social-goal-card:after{
   content:"";position:absolute;top:-35px;right:-42px;width:110px;height:110px;
   border:1px solid rgba(187,139,255,.18);transform:rotate(45deg);
   box-shadow:0 0 0 10px rgba(173,112,244,.025),0 0 0 20px rgba(173,112,244,.02);
   pointer-events:none;
 }
-body.page-medias:not(.christmas-theme) .social-goal-card:before{
+html:not(.christmas-theme) body.page-medias .social-goal-card:before{
   width:4px;background:linear-gradient(180deg,#f0d7ff,#a34cff 48%,#59228e);
   box-shadow:0 0 15px rgba(173,91,255,.55);
 }
-body.page-medias:not(.christmas-theme) .twitch-player,
-body.page-medias:not(.christmas-theme) .community-panel{
+html:not(.christmas-theme) body.page-medias .twitch-player,
+html:not(.christmas-theme) body.page-medias .community-panel{
   border-color:rgba(177,126,245,.28);
   box-shadow:0 18px 48px rgba(0,0,0,.25),0 0 30px rgba(127,62,196,.07);
 }
 @media(max-width:600px){
-  body.page-medias:not(.christmas-theme) .hero:before{background-size:auto,auto,auto}
-  body.page-medias:after{opacity:.48;background-size:auto,auto,auto,auto,auto}
+  html:not(.christmas-theme) body.page-medias .hero:before{background-size:auto,auto,auto}
+  html:not(.christmas-theme) body.page-medias:after{opacity:.48;background-size:auto,auto,auto,auto,auto}
 }
