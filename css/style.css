@@ -7751,3 +7751,53 @@ html:not(.christmas-theme) body:not(.page-medias) .hero:after{
 @keyframes blfLoaderSpin{to{transform:rotate(360deg)}}
 @keyframes blfLoaderPulse{0%,100%{transform:scale(.94);opacity:.82}50%{transform:scale(1.06);opacity:1}}
 @media(prefers-reduced-motion:reduce){.blf-loader-ring,.blf-loader-mark img{animation:none}}
+
+/* Écran de chargement — déclinaison spéciale mode Noël */
+html.christmas-theme .blf-page-loader{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(211,174,103,.22),transparent 34%),
+    radial-gradient(ellipse at 50% 72%,rgba(35,104,67,.2),transparent 48%),
+    #07150f;
+}
+html.christmas-theme .blf-loader-mark img{
+  filter:drop-shadow(0 0 12px rgba(231,194,120,.72))
+         drop-shadow(0 0 28px rgba(39,132,79,.45));
+}
+html.christmas-theme .blf-loader-ring{
+  border-color:rgba(222,190,126,.18);
+  border-top-color:#e4c47f;
+  border-right-color:rgba(200,59,73,.8);
+  box-shadow:0 0 24px rgba(221,185,112,.2),inset 0 0 16px rgba(221,185,112,.06);
+}
+html.christmas-theme .blf-page-loader:before{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(244,224,177,.8) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.62) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(197,59,73,.72) 2px,transparent 3px),
+    radial-gradient(circle,rgba(55,145,91,.8) 2px,transparent 3px);
+  background-size:83px 97px,137px 121px,211px 187px,263px 229px;
+  background-position:12px 18px,54px 72px,104px 34px,30px 144px;
+  opacity:.46;
+  animation:blfChristmasLoaderSnow 5s linear infinite;
+}
+html.christmas-theme .blf-page-loader:after{
+  content:"BLFESPORT  •  ÉDITION DE NOËL";
+  position:absolute;
+  left:0;right:0;bottom:calc(50% - 104px);
+  text-align:center;
+  color:#e4c47f;
+  font:800 9px Inter,sans-serif;
+  letter-spacing:3px;
+  text-shadow:0 0 12px rgba(228,196,127,.3);
+}
+@keyframes blfChristmasLoaderSnow{
+  from{transform:translateY(-12px)}
+  to{transform:translateY(12px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.christmas-theme .blf-page-loader:before{animation:none}
+}
+
