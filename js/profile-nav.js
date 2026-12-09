@@ -8,7 +8,7 @@
   if(!link||!window.supabase?.createClient)return;
   // Cache le rond tant que les données du compte ne sont pas chargées.
   link.hidden=true;
-  const client=window.supabase.createClient(URL,KEY);
+  const client=window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase.createClient(URL,KEY));
   const update=async session=>{
     const user=session?.user;
     link.hidden=true;
