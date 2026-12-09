@@ -7653,3 +7653,31 @@ html:not(.christmas-theme) body.page-medias .community-panel{
   html:not(.christmas-theme) body.page-medias .hero:before{background-size:auto,auto,auto}
   html:not(.christmas-theme) body.page-medias:after{opacity:.48;background-size:auto,auto,auto,auto,auto}
 }
+
+
+/* Fond graphique BLFesport — toutes les pages en mode normal */
+html:not(.christmas-theme) body:not(.page-medias){
+  position:relative;
+  isolation:isolate;
+  background-color:#09070f;
+}
+html:not(.christmas-theme) body:not(.page-medias):after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.68;
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(119,42,190,.19),transparent 38%),
+    radial-gradient(ellipse at 4% 58%,rgba(99,43,160,.13),transparent 28%),
+    radial-gradient(ellipse at 96% 76%,rgba(128,49,202,.13),transparent 30%),
+    repeating-linear-gradient(132deg,transparent 0 118px,rgba(180,126,255,.045) 119px 121px,transparent 122px 205px),
+    repeating-linear-gradient(42deg,transparent 0 178px,rgba(255,255,255,.025) 179px 180px,transparent 181px 270px),
+    radial-gradient(circle,rgba(218,180,255,.7) 1px,transparent 1.8px);
+  background-size:auto,auto,auto,auto,auto,83px 83px;
+  background-position:center,center,center,center,center,13px 19px;
+}
+@media(max-width:600px){
+  html:not(.christmas-theme) body:not(.page-medias):after{opacity:.48}
+}
