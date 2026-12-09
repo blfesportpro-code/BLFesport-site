@@ -4,9 +4,9 @@
   const API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
-  const supabaseClient = window.supabase?.createClient
+  const supabaseClient = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-    : null;
+    : null);
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -75,10 +75,14 @@
 
   const authStatus = $("#predictionAuthStatus");
   const emailInput = $("#predictionEmail");
+  const passwordInput = $("#predictionPassword");
   const sendMagicLinkButton = $("#predictionSendMagicLink");
   const signOutButton = $("#predictionSignOut");
   const authModeButtons = document.querySelectorAll("[data-auth-mode]");
   let authMode = "login";
+  const setAuthStatus = message => {
+    if (authStatus) authStatus.textContent = message;
+  };
   authModeButtons.forEach(button => button.addEventListener("click", () => {
     authMode = button.dataset.authMode === "signup" ? "signup" : "login";
     authModeButtons.forEach(item => {
@@ -86,93 +90,16 @@
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
+    if (passwordInput) passwordInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
     const hint = $("#predictionAuthHint");
     if (hint) hint.textContent = authMode === "signup"
-      ? "Entre ton e-mail pour créer ton compte BLFesport."
-      : "Entre l'e-mail associé à ton compte pour te connecter.";
+      ? "Choisis ton adresse e-mail et ton mot de passe pour créer ton compte BLFesport."
+      : "Entre les mêmes identifiants que dans ton espace profil BLFesport.";
+    if (sendMagicLinkButton) sendMagicLinkButton.textContent = authMode === "signup" ? "CRÉER MON COMPTE" : "SE CONNECTER";
     setAuthStatus(authMode === "signup"
-      ? "Tu vas recevoir un lien pour confirmer la création de ton compte."
-      : "Tu vas recevoir un lien sécurisé pour te connecter.");
-  }));
-  const setAuthStatus = message => {
-    if (emailRateLimitUntil > Date.now()) return;
-    if (authStatus) {
-      authStatus.classList.remove("is-rate-limited");
-      authStatus.textContent = message;
-    }
-  };
-  let emailRateLimitUntil = 0;
-  let emailRateLimitTimer = null;
-  let emailRateLimitPoller = null;
-  const formatCountdown = milliseconds => {
-    const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
-  };
-  const showEmailRateLimit = untilValue => {
-    const until = new Date(untilValue || 0).getTime();
-    if (!Number.isFinite(until) || until <= Date.now()) {
-      emailRateLimitUntil = 0;
-      if (emailRateLimitTimer) window.clearInterval(emailRateLimitTimer);
-      emailRateLimitTimer = null;
-      if (authStatus?.classList.contains("is-rate-limited")) {
-        authStatus.classList.remove("is-rate-limited");
-        authStatus.textContent = "Le service d'envoi est de nouveau disponible.";
-      }
-      if (sendMagicLinkButton) sendMagicLinkButton.disabled = false;
-      return;
-    }
-    emailRateLimitUntil = until;
-    if (!authStatus) return;
-    if (emailRateLimitTimer) window.clearInterval(emailRateLimitTimer);
-    authStatus.classList.add("is-rate-limited");
-    authStatus.innerHTML =
-      '<span class="prediction-rate-limit-message">L\'envoi de cet e-mail est momentanément indisponible.</span>' +
-      '<span class="prediction-rate-limit-countdown">Une nouvelle tentative sera possible dans : <strong id="predictionEmailRateLimitTimer">--:--</strong></span>' +
-      '<span class="prediction-rate-limit-thanks">Merci de votre compréhension.</span>';
-    const timerNode = $("#predictionEmailRateLimitTimer");
-    const updateCountdown = () => {
-      const remaining = emailRateLimitUntil - Date.now();
-      if (remaining <= 0) {
-        if (timerNode) timerNode.textContent = "00:00";
-        refreshSharedEmailRateLimit();
-        return;
-      }
-      if (timerNode) timerNode.textContent = formatCountdown(remaining);
-    };
-    if (sendMagicLinkButton) sendMagicLinkButton.disabled = true;
-    updateCountdown();
-    emailRateLimitTimer = window.setInterval(updateCountdown, 1000);
-  };
-  const refreshSharedEmailRateLimit = async () => {
-    if (!supabaseClient) return;
-    try {
-      const { data, error } = await supabaseClient.rpc("get_shared_email_rate_limit");
-      if (error) throw error;
-      showEmailRateLimit(data);
-    } catch (error) {
-      console.warn("Impossible de vérifier le délai partagé des e-mails :", error);
-    }
-  };
-  const activateSharedEmailRateLimit = async () => {
-    if (!supabaseClient) return;
-    try {
-      const { data, error } = await supabaseClient.rpc("set_shared_email_rate_limit");
-      if (error) throw error;
-      showEmailRateLimit(data);
-    } catch (error) {
-      console.error("Impossible de synchroniser le délai d'envoi :", error);
-      showEmailRateLimit(new Date(Date.now() + 60 * 60 * 1000).toISOString());
-    }
-  };
-  const isEmailRateLimitError = error => {
-    const details = String(error?.message || "") + " " + String(error?.code || "");
-    return error?.status === 429 ||
-      /email.*rate.?limit|rate.?limit.*email|over_email_send_rate_limit/i.test(details);
-  };
-  refreshSharedEmailRateLimit();
-  emailRateLimitPoller = window.setInterval(refreshSharedEmailRateLimit, 15000);
+      ? "Ton compte sera commun à ton profil et à tes pronostics."
+      : "Connecte-toi avec ton adresse e-mail et ton mot de passe.");
+  });
   const getAccessToken = async () => {
     if (!supabaseClient) throw new Error("Le service de connexion n'a pas pu être chargé. Actualise la page.");
     const { data, error } = await supabaseClient.auth.getSession();
@@ -190,23 +117,23 @@
     if (accountMenu && connected) accountMenu.hidden = true;
     if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
+    if (passwordInput) passwordInput.hidden = connected;
     if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
     if (signOutButton) signOutButton.hidden = !connected;
-    if (identitySection) {
-      identitySection.hidden = !connected || Boolean((pseudoInput?.value || "").trim());
-    }
-    if (authStatus && connected) {
-      authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
-    }
-    if (!connected && authStatus && !authStatus.textContent) {
-      authStatus.textContent = "Connecte-toi par e-mail pour accéder à tes pronostics.";
-    }
+    if (identitySection) identitySection.hidden = !connected || Boolean((pseudoInput?.value || "").trim());
+    if (authStatus && connected) authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
+    if (!connected && authStatus && !authStatus.textContent) authStatus.textContent = "Connecte-toi avec ton compte BLFesport.";
   };
 
   sendMagicLinkButton?.addEventListener("click", async () => {
     const email = (emailInput?.value || "").trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const password = passwordInput?.value || "";
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       setAuthStatus("Entre une adresse e-mail valide.");
+      return;
+    }
+    if (password.length < 8) {
+      setAuthStatus("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
     if (!supabaseClient) {
@@ -215,25 +142,22 @@
     }
     sendMagicLinkButton.disabled = true;
     try {
-      const { error } = await supabaseClient.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: authMode === "signup",
-          emailRedirectTo: window.location.origin + window.location.pathname
-        }
-      });
-      if (error) throw error;
-      setAuthStatus(authMode === "signup"
-        ? "Lien de confirmation envoyé. Ouvre-le depuis ta boîte mail pour activer ton compte."
-        : "Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
+      if (authMode === "signup") {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data.session) setAuthStatus("Compte créé et connecté. Chargement de tes pronostics…");
+        else setAuthStatus("Compte créé. Vérifie ton e-mail pour confirmer ton adresse, puis connecte-toi ici.");
+      } else {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setAuthStatus("Connexion réussie. Chargement de tes pronostics…");
+      }
     } catch (error) {
-      if (isEmailRateLimitError(error)) await activateSharedEmailRateLimit();
-      else setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
+      setAuthStatus(error.message || "Impossible de se connecter.");
     } finally {
-      if (emailRateLimitUntil <= Date.now()) sendMagicLinkButton.disabled = false;
+      sendMagicLinkButton.disabled = false;
     }
   });
-
   signOutButton?.addEventListener("click", async () => {
     if (!supabaseClient) return;
     const { error } = await supabaseClient.auth.signOut();
