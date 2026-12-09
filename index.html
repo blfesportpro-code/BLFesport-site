@@ -33,6 +33,30 @@
 
   
   <link rel="stylesheet" href="css/style.css?v=20261209-announcement1">
+  <script>
+    (() => {
+      const loader = document.createElement("div");
+      loader.className = "blf-page-loader";
+      loader.setAttribute("role", "status");
+      loader.setAttribute("aria-label", "Chargement de BLFesport");
+      loader.innerHTML = '<div class="blf-loader-mark"><span class="blf-loader-ring"></span><img src="assets/blflogoneww.png" alt=""></div>';
+      document.documentElement.appendChild(loader);
+      const startedAt = Date.now();
+      let hidden = false;
+      const hideLoader = () => {
+        if (hidden) return;
+        hidden = true;
+        const delay = Math.max(0, 550 - (Date.now() - startedAt));
+        window.setTimeout(() => {
+          loader.classList.add("is-hidden");
+          window.setTimeout(() => loader.remove(), 450);
+        }, delay);
+      };
+      window.addEventListener("load", hideLoader, { once: true });
+      window.setTimeout(hideLoader, 7000);
+    })();
+  </script>
+
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="js/data.js?v=20261203-matchfix4"></script>
