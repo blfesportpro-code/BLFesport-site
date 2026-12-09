@@ -227,7 +227,7 @@
     try {
       if (authMode === "signup") {
         const pseudo = (pseudoInput?.value || "").trim();
-        if (pseudo.length < 2 || pseudo.length > 18 || !/^[\\p{L}\\p{N}_ .-]+$/u.test(pseudo)) {
+        if (pseudo.length < 2 || pseudo.length > 18 || !/^[\p{L}\p{N}_ .-]+$/u.test(pseudo)) {
           setAuthStatus("Pseudo invalide : 2 à 18 caractères, lettres, chiffres, espace, point, tiret ou underscore.");
           return;
         }
