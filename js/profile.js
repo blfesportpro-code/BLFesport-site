@@ -9,7 +9,7 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const client = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null);
   const authPanel=$("#profileAuthPanel"), dashboard=$("#profileDashboard"), authMessage=$("#profileAuthMessage");
-  const emailInput=$("#profileEmail"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
+  const emailInput=$("#profileEmail"), otpInput=$("#profileOtp"), verifyButton=$("#profileVerifyOtp"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
   const saveMessage=$("#profileSaveMessage"), pseudoStatus=$("#profilePseudoStatus");
   const roleForPseudo = value => {
     const key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
@@ -53,7 +53,7 @@
   document.querySelectorAll("[data-profile-mode]").forEach(b=>b.addEventListener("click",()=>{
     authMode=b.dataset.profileMode==="signup"?"signup":"login";
     document.querySelectorAll("[data-profile-mode]").forEach(x=>{const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on));});
-    say(authMode==="signup"?"Entre ton e-mail pour recevoir le lien de création de compte.":"Entre l'adresse e-mail associée à ton compte.");
+    say(authMode==="signup"?"Entre ton e-mail pour recevoir un code de création de compte.":"Entre l'adresse e-mail associée à ton compte.");
   }));
   sendButton?.addEventListener("click",async()=>{
     const email=(emailInput?.value||"").trim();
@@ -61,11 +61,28 @@
     if(!client){say("Le service de connexion n'a pas pu être chargé.");return;}
     sendButton.disabled=true;
     try{
-      const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:authMode==="signup",emailRedirectTo:location.origin+location.pathname}});
+      const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:authMode==="signup"}});
       if(error) throw error;
-      say("Lien envoyé. Consulte ta boîte mail et ouvre-le sur ce site.");
-    }catch(e){say(e.message||"Impossible d'envoyer le lien.");}
+      if(otpInput) otpInput.hidden=false;
+      if(verifyButton) verifyButton.hidden=false;
+      if(otpInput) otpInput.focus();
+      sendButton.textContent="RENVOYER LE CODE";
+      say("Code envoyé. Ouvre ton e-mail, récupère le code à 6 chiffres, puis saisis-le ici sans quitter BLFesport.");
+    }catch(e){say(e.message||"Impossible d'envoyer le code.");}
     finally{sendButton.disabled=false;}
+  });
+  verifyButton?.addEventListener("click",async()=>{
+    const email=(emailInput?.value||"").trim();
+    const token=(otpInput?.value||"").replace(/\D/g,"").slice(0,6);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("Vérifie ton adresse e-mail.");return;}
+    if(!/^\d{6}$/.test(token)){say("Entre le code à 6 chiffres reçu par e-mail.");return;}
+    verifyButton.disabled=true;
+    try{
+      const {error}=await client.auth.verifyOtp({email,token,type:"email"});
+      if(error) throw error;
+      say("Connexion réussie. Chargement de ton profil…");
+    }catch(e){say(e.message||"Code invalide ou expiré. Demande un nouveau code.");}
+    finally{verifyButton.disabled=false;}
   });
 
   async function loadProfile(session){
