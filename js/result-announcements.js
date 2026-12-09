@@ -60,11 +60,10 @@
   async function rememberSeen(matchId) {
     const { error } = await client
       .from("match_result_announcements_seen")
-      .upsert({ user_id: currentUser.id, match_id: String(matchId) }, {
-        onConflict: "user_id,match_id",
-        ignoreDuplicates: true
-      });
+      .insert({ user_id: currentUser.id, match_id: String(matchId) });
+    if (error?.code === "23505") return false;
     if (error) throw error;
+    return true;
   }
 
   async function loadFlame(match) {
@@ -130,7 +129,8 @@
     // Enregistrement avant l'ouverture : navigation ou changement d'appareil
     // ne peut pas faire réapparaître la même annonce.
     try {
-      await rememberSeen(id);
+      const claimed = await rememberSeen(id);
+      if (!claimed) return false;
     } catch (error) {
       console.error("BLF annonce — impossible d'enregistrer le résultat vu :", error);
       return false;
