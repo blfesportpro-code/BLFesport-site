@@ -7656,7 +7656,7 @@ html:not(.christmas-theme) body.page-medias .community-panel{
 }
 
 
-/* Fond graphique BLFesport — même identité visuelle sur toutes les pages */
+/* Fond graphique BLFesport — reproduction du décor de la page Médias */
 html:not(.christmas-theme) body:not(.page-medias){
   position:relative;
   isolation:isolate;
@@ -7674,12 +7674,7 @@ html:not(.christmas-theme) body:not(.page-medias):after{
     radial-gradient(ellipse at 4% 58%,rgba(99,43,160,.13),transparent 28%),
     radial-gradient(ellipse at 96% 76%,rgba(128,49,202,.13),transparent 30%),
     repeating-linear-gradient(132deg,transparent 0 118px,rgba(180,126,255,.045) 119px 121px,transparent 122px 205px),
-    repeating-linear-gradient(42deg,transparent 0 178px,rgba(255,255,255,.025) 179px 180px,transparent 181px 270px),
-    radial-gradient(circle,rgba(218,180,255,.9) 1px,transparent 1.8px),
-    radial-gradient(circle,rgba(161,99,235,.7) 1px,transparent 2px);
-  background-size:auto,auto,auto,auto,auto,83px 83px,137px 137px;
-  background-position:center,center,center,center,center,13px 19px,47px 61px;
-  animation:blfGlobalParticlesDrift 28s ease-in-out infinite alternate;
+    repeating-linear-gradient(42deg,transparent 0 178px,rgba(255,255,255,.025) 179px 180px,transparent 181px 270px);
 }
 html:not(.christmas-theme) body:not(.page-medias) main{
   position:relative;
@@ -7716,19 +7711,8 @@ html:not(.christmas-theme) body:not(.page-medias) .hero:after{
   animation:blfMediaParticlesDrift 24s ease-in-out infinite alternate;
   mask-image:radial-gradient(ellipse at center,black 0%,transparent 76%);
 }
-@keyframes blfMediaParticlesDrift{
-  from{background-position:13px 19px,47px 61px}
-  to{background-position:58px 76px,2px 6px}
-}
-@keyframes blfGlobalParticlesDrift{
-  from{background-position:center,center,center,center,center,13px 19px,47px 61px}
-  to{background-position:center,center,center,center,center,78px 91px,2px 6px}
-}
 @media(prefers-reduced-motion:reduce){
-  html:not(.christmas-theme) body.page-medias .hero:after,
-  html:not(.christmas-theme) body.page-medias:after,
-  html:not(.christmas-theme) body:not(.page-medias) .hero:after,
-  html:not(.christmas-theme) body:not(.page-medias):after{animation:none}
+  html:not(.christmas-theme) body:not(.page-medias) .hero:after{animation:none}
 }
 @media(max-width:600px){
   html:not(.christmas-theme) body:not(.page-medias):after{opacity:.48}
