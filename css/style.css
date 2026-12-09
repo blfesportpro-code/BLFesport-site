@@ -7218,39 +7218,42 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
 
 
 
-/* Bouton du thème : positionné proprement sous le compte à rebours en mode Noël */
+/* Bouton du thème : ligne transparente indépendante du compte à rebours */
 .christmas-theme-control-floating{
-  position:absolute!important;
-  top:82px;
-  right:clamp(14px,3vw,42px);
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
   z-index:80;
   display:flex;
   justify-content:flex-end;
-  width:auto!important;
-  max-width:calc(100% - 28px);
-  margin:0!important;
+  width:min(100% - 28px,var(--max))!important;
+  max-width:var(--max);
+  margin:8px auto 0!important;
   padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
   pointer-events:none;
 }
 .christmas-theme-control-floating .christmas-theme-control{pointer-events:auto}
-.christmas-garland{
-  position:relative;
-  margin-bottom:52px;
-}
 html.christmas-theme .christmas-theme-control-floating{
-  position:absolute!important;
+  position:relative!important;
   top:auto!important;
-  right:clamp(14px,3vw,42px)!important;
-  bottom:-44px!important;
-  margin:0!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:8px auto 0!important;
   padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
 }
 @media(max-width:700px){
-  .christmas-theme-control-floating{top:80px;right:12px}
+  .christmas-theme-control-floating,
   html.christmas-theme .christmas-theme-control-floating{
-    top:auto!important;
-    right:12px!important;
-    bottom:-42px!important;
+    width:calc(100% - 24px)!important;
+    max-width:none;
+    margin:8px auto 0!important;
   }
 }
 
