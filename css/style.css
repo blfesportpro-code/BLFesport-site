@@ -7553,3 +7553,35 @@ html.christmas-theme .social-goal-bottom strong{color:#e8c97e}
 @keyframes blfAnnouncePulse{50%{opacity:.45;transform:scale(.75)}}
 @media(max-width:520px){.blf-announcement-backdrop{padding:10px}.blf-announcement-panel{padding:28px 17px 22px;border-radius:18px}.blf-announcement-versus{gap:7px;padding:18px 0}.blf-announcement-team img{width:58px;height:58px}.blf-announcement-team strong{font-size:9px}.blf-announcement-meta{font-size:10px}.blf-announcement-actions{flex-direction:column}.blf-announcement-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.blf-announcement-backdrop,.blf-announcement-panel,.blf-announcement-kicker span{animation:none!important}}
+
+/* BLFesport — animation d'annonce des nouveaux résultats */
+.blf-announcement-backdrop{position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,12,.84);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.blf-announcement-backdrop.is-visible{opacity:1;visibility:visible}
+.blf-announcement{position:relative;width:min(680px,100%);overflow:hidden;padding:38px 34px 26px;border:1px solid rgba(164,112,255,.55);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(119,62,220,.24),transparent 58%),linear-gradient(145deg,#171421,#090910 75%);box-shadow:0 25px 100px rgba(0,0,0,.65),0 0 55px rgba(128,75,240,.2);color:#fff;text-align:center;transform:translateY(24px) scale(.97);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.is-visible .blf-announcement{transform:translateY(0) scale(1)}
+.blf-announcement:before{content:"";position:absolute;inset:0 12% auto;height:2px;background:linear-gradient(90deg,transparent,#b68aff,#fff,#b68aff,transparent);box-shadow:0 0 24px #a46cff}
+.blf-announcement-close{position:absolute;right:16px;top:12px;width:36px;height:36px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.blf-announcement-kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:#c5a5ff;font-size:10px;font-weight:900;letter-spacing:2.4px}
+.blf-announcement-kicker span{width:24px;height:1px;background:#a77aff}
+.blf-announcement h2{margin:17px 0 4px;font-size:clamp(28px,6vw,43px);font-weight:1000;letter-spacing:1.5px}
+.blf-announcement-subtitle{margin:0;color:#a8a5b2;font-size:13px}
+.blf-announcement-matchup{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:12px;margin:34px 0 25px}
+.blf-announcement-team{display:flex;min-width:0;flex-direction:column;align-items:center;gap:11px}
+.blf-announcement-team img{width:clamp(66px,13vw,100px);height:clamp(66px,13vw,100px);object-fit:contain;filter:drop-shadow(0 0 18px rgba(165,119,255,.25))}
+.blf-announcement-team strong{max-width:100%;overflow-wrap:anywhere;font-size:clamp(10px,2vw,13px);letter-spacing:1px}
+.blf-announcement-score{display:flex;flex-direction:column;align-items:center;gap:8px}
+.blf-announcement-result{color:#8cf0bd;font-size:11px;font-weight:1000;letter-spacing:2px}.blf-announcement-result.is-loss{color:#ff8585}.blf-announcement-result.is-draw{color:#f4d27c}
+.blf-announcement-score>strong{font-size:clamp(34px,8vw,56px);font-weight:1000;letter-spacing:2px;line-height:1;text-shadow:0 0 28px rgba(177,130,255,.4)}
+.blf-announcement-score small{color:#9995a5;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.blf-announcement-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.blf-announcement-meta span{padding:7px 12px;border:1px solid rgba(255,255,255,.1);border-radius:30px;background:rgba(255,255,255,.045);color:#c8c4d2;font-size:10px;font-weight:800;letter-spacing:.5px}
+.blf-announcement-actions{display:flex;justify-content:center;gap:12px;margin-top:27px}
+.blf-announcement-actions button{min-height:46px;padding:0 20px;border-radius:12px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.blf-announcement-flame{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,142,74,.35);background:rgba(255,107,48,.09);color:#ffb07d}.blf-announcement-flame>span{font-size:19px}.blf-announcement-flame small{font-size:9px;color:#c5a99b}.blf-announcement-flame.is-active{border-color:#ff9a42;background:rgba(255,117,43,.2);box-shadow:0 0 20px rgba(255,117,43,.12)}.blf-announcement-flame:disabled{opacity:.55;cursor:default}
+.blf-announcement-dismiss{border:1px solid #9a6bdf;background:linear-gradient(110deg,#7041b8,#9a65db);color:#fff;box-shadow:0 7px 24px rgba(119,66,192,.25)}.blf-announcement-dismiss span{margin-left:8px}
+.blf-announcement-footnote{margin:18px 0 0;color:#777382;font-size:10px}body.blf-announcement-open{overflow:hidden}
+html.christmas-theme .blf-announcement{border-color:rgba(221,190,115,.55);background:radial-gradient(ellipse at 50% 0%,rgba(150,45,45,.22),transparent 58%),linear-gradient(145deg,#211414,#0d0a0a 75%)}
+html.christmas-theme .blf-announcement:before{background:linear-gradient(90deg,transparent,#d8b66e,#fff1c8,#d8b66e,transparent);box-shadow:0 0 24px #c79e54}
+html.christmas-theme .blf-announcement-kicker{color:#e4c985}html.christmas-theme .blf-announcement-kicker span{background:#d8b66e}html.christmas-theme .blf-announcement-dismiss{border-color:#b89555;background:linear-gradient(110deg,#8c2929,#b38a43)}
+@media(max-width:520px){.blf-announcement-backdrop{padding:12px}.blf-announcement{padding:34px 17px 22px;border-radius:18px}.blf-announcement-matchup{gap:5px;margin:27px 0 21px}.blf-announcement-team img{width:62px;height:62px}.blf-announcement-actions{gap:8px}.blf-announcement-actions button{padding:0 13px}.blf-announcement-kicker{font-size:8px;letter-spacing:1.5px}}
+@media(prefers-reduced-motion:reduce){.blf-announcement-backdrop,.blf-announcement{transition:none}}
