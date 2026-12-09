@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
   <link rel="stylesheet" href="css/style.css?v=20261209-email-otp1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="js/profile.js?v=20261209-email-otp1"></script>
+  <script defer src="js/profile.js?v=20261209-password-auth1"></script>
   <script defer src="js/profile-nav.js?v=20261203-no-avatar-flash1"></script>
   <script defer src="js/data.js"></script>
   <!-- Google Analytics 4 -->
@@ -79,21 +79,21 @@
       <section class="profile-panel profile-auth" id="profileAuthPanel">
         <span class="eyebrow">TON COMPTE BLFESPORT</span>
         <h2>Connecte-toi à ton espace</h2>
-        <p class="profile-muted">Reçois un code sécurisé par e-mail et saisis-le directement ici, sans quitter l’application.</p>
+        <p class="profile-muted">Connecte-toi à ton compte BLFesport avec ton adresse e-mail et ton mot de passe.</p>
         <div class="profile-auth-modes" role="group" aria-label="Choisir une action">
           <button type="button" class="is-active" data-profile-mode="login" aria-pressed="true">SE CONNECTER</button>
           <button type="button" data-profile-mode="signup" aria-pressed="false">CRÉER UN COMPTE</button>
         </div>
         <label class="profile-label" for="profileEmail">TON ADRESSE E-MAIL</label>
         <input class="profile-input" id="profileEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
-        <label class="profile-label" for="profileOtp">CODE DE VÉRIFICATION</label>
-        <input class="profile-input" id="profileOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" hidden>
+        <label class="profile-label" for="profilePassword">MOT DE PASSE</label>
+        <input class="profile-input" id="profilePassword" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum">
         <div class="profile-actions">
-          <button class="button button-primary" type="button" id="profileSendLink">RECEVOIR UN CODE</button>
-          <button class="button button-primary" type="button" id="profileVerifyOtp" hidden>VALIDER LE CODE</button>
+          <button class="button button-primary" type="button" id="profilePasswordSubmit">SE CONNECTER</button>
+          <button class="button button-ghost" type="button" id="profilePasswordReset">MOT DE PASSE OUBLIÉ ?</button>
           <a class="button button-ghost" href="index.html#predictionCenter">RETOUR AUX PRONOSTICS</a>
         </div>
-        <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Tu recevras un lien pour confirmer la connexion par e-mail.</p>
+        <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Entre tes identifiants pour accéder à ton espace personnel.</p>
       </section>
 
       <section class="profile-panel profile-hidden" id="profileDashboard" aria-label="Mon profil et mes statistiques">
