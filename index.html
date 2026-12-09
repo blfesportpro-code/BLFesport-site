@@ -65,7 +65,7 @@
   <script defer src="js/data.js?v=20261203-matchfix4"></script>
   <script defer src="js/match.js?v=20261209-home-results3"></script>
   <script defer src="js/main.js?v=20261207-scroll-restore3"></script>
-  <script defer src="js/predictions.js?v=20261209-prono-restore1"></script>
+  <script defer src="js/predictions.js?v=20261209-password-auth1"></script>
   <script defer src="js/profile-nav.js?v=20261203-no-avatar-flash1"></script>
 
   <link rel="manifest" href="manifest.json">
@@ -282,11 +282,13 @@
                       <button type="button" data-auth-mode="login" class="is-active" aria-pressed="true">Se connecter</button>
                       <button type="button" data-auth-mode="signup" aria-pressed="false">Créer un compte</button>
                     </div>
-                    <p id="predictionAuthHint">Entre l'e-mail associé à ton compte pour te connecter.</p>
+                    <p id="predictionAuthHint">Entre l'e-mail et le mot de passe de ton compte BLFesport.</p>
                     <div class="recovery-code-line">
                       <input id="predictionEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
-                      <button type="button" class="button button-primary" id="predictionSendMagicLink">RECEVOIR MON LIEN</button>
+                      <input id="predictionPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mot de passe (8 caractères minimum)">
+                      <button type="button" class="button button-primary" id="predictionPasswordSubmit">SE CONNECTER</button>
                     </div>
+                    <p class="prediction-password-help"><a href="profil.html">Mot de passe oublié ou à définir ? Passe par Mon profil.</a></p>
                   </div>
                   <button type="button" class="button button-ghost" id="predictionSignOut" hidden>SE DÉCONNECTER</button>
                   <p class="prediction-message" id="predictionAuthStatus" role="status" aria-live="polite">Connecte-toi par e-mail pour accéder à tes pronostics.</p>
