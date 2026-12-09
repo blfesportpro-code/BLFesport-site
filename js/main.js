@@ -5,11 +5,12 @@
 
   // La position de défilement n'est plus mémorisée : chaque actualisation repart en haut.
 
-  // Thème de Noël : actif par défaut du 1er au 30 décembre 2026.
-  const CHRISTMAS_THEME_KEY = "blfesport_christmas_theme_v2";
+  // Thème de Noël : disponible automatiquement chaque année du 1er au 30 décembre inclus.
   const christmasNow = new Date();
-  const christmasStart = new Date(2026, 11, 1, 0, 0, 0, 0);
-  const christmasEnd = new Date(2026, 11, 31, 0, 0, 0, 0);
+  const christmasYear = christmasNow.getFullYear();
+  const CHRISTMAS_THEME_KEY = `blfesport_christmas_theme_${christmasYear}`;
+  const christmasStart = new Date(christmasYear, 11, 1, 0, 0, 0, 0);
+  const christmasEnd = new Date(christmasYear, 11, 31, 0, 0, 0, 0);
   const christmasAvailable = christmasNow >= christmasStart && christmasNow < christmasEnd;
   const setChristmasTheme = enabled => {
     const active = christmasAvailable && enabled;
