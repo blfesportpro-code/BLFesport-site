@@ -94,8 +94,10 @@
       : "Entre l'e-mail et le mot de passe de ton compte BLFesport.";
     if (passwordInput) passwordInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
     if (authSubmitButton) authSubmitButton.textContent = authMode === "signup" ? "CRÉER MON COMPTE" : "SE CONNECTER";
+    if (identitySection) identitySection.hidden = authMode !== "signup" || Boolean(activeSession?.user);
+    if (pseudoInput && authMode === "signup") pseudoInput.disabled = false;
     setAuthStatus(authMode === "signup"
-      ? "Choisis un mot de passe d'au moins 8 caractères."
+      ? "Choisis ton pseudo, ton e-mail et un mot de passe d'au moins 8 caractères."
       : "Connecte-toi avec ton adresse e-mail et ton mot de passe.");
   }));
   const setAuthStatus = message => {
@@ -196,7 +198,7 @@
     if (authSubmitButton) authSubmitButton.hidden = connected;
     if (signOutButton) signOutButton.hidden = !connected;
     if (identitySection) {
-      identitySection.hidden = !connected || Boolean((pseudoInput?.value || "").trim());
+      identitySection.hidden = connected || authMode !== "signup";
     }
     if (authStatus && connected) {
       authStatus.textContent = "Connecté avec " + (session.user.email || "ton adresse e-mail") + ".";
@@ -224,18 +226,35 @@
     authSubmitButton.disabled = true;
     try {
       if (authMode === "signup") {
+        const pseudo = (pseudoInput?.value || "").trim();
+        if (pseudo.length < 2 || pseudo.length > 18 || !/^[\\p{L}\\p{N}_ .-]+$/u.test(pseudo)) {
+          setAuthStatus("Pseudo invalide : 2 à 18 caractères, lettres, chiffres, espace, point, tiret ou underscore.");
+          return;
+        }
         const { data, error } = await supabaseClient.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+          options: {
+            emailRedirectTo: window.location.origin + window.location.pathname,
+            data: { pseudo }
+          }
         });
         if (error) throw error;
-        if (data.session) {
-          setAuthStatus("Compte créé et connexion réussie. Chargement de tes pronostics…");
+        if (data.session && data.user) {
+          const { data: existingProfile, error: profileReadError } = await supabaseClient
+            .from("profiles").select("id,pseudo").eq("id", data.user.id).maybeSingle();
+          if (profileReadError) throw profileReadError;
+          if (!existingProfile) {
+            const { error: profileInsertError } = await supabaseClient
+              .from("profiles").insert({ id: data.user.id, pseudo });
+            if (profileInsertError) throw profileInsertError;
+          }
+          setAuthStatus("Compte créé et pseudo enregistré. Chargement de tes pronostics…");
+          await loadPredictions();
         } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-          setAuthStatus("Un compte existe déjà avec cet e-mail. Si tu n'as pas encore de mot de passe, définis-le depuis Mon profil.");
+          setAuthStatus("Un compte existe déjà avec cet e-mail. Connecte-toi plutôt que de créer un nouveau compte.");
         } else {
-          setAuthStatus("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi ici.");
+          setAuthStatus("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi ici. Ton pseudo sera enregistré automatiquement.");
         }
       } else {
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -366,6 +385,17 @@
         const profileResult = await supabaseClient.from("profiles").select("pseudo").eq("id", session.user.id).maybeSingle();
         if (profileResult.error) throw profileResult.error;
         accountPseudo = String(profileResult.data?.pseudo || "").trim();
+        // Récupère le pseudo choisi à l'inscription après la confirmation de l'e-mail.
+        const signupPseudo = String(session.user.user_metadata?.pseudo || "").trim();
+        if (!accountPseudo && signupPseudo) {
+          const inserted = await supabaseClient.from("profiles")
+            .insert({ id: session.user.id, pseudo: signupPseudo });
+          if (inserted.error && inserted.error.code !== "23505") throw inserted.error;
+          const refreshed = await supabaseClient.from("profiles")
+            .select("pseudo").eq("id", session.user.id).maybeSingle();
+          if (refreshed.error) throw refreshed.error;
+          accountPseudo = String(refreshed.data?.pseudo || "").trim();
+        }
       }
       const recoveredPseudo = accountPseudo || historicalPseudo || storedPseudo;
       leaderboardMyPseudo = recoveredPseudo;
