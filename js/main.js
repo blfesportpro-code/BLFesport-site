@@ -46,18 +46,24 @@
   // Décorations et compte à rebours visibles uniquement si le thème est activé.
   function syncChristmasGarland(active) {
     const existing = document.querySelector(".christmas-garland");
+    const control = document.querySelector(".christmas-theme-control-floating");
+    const header = document.querySelector(".site-header");
     if (!active || !christmasAvailable) {
       if (existing) existing.remove();
+      if (control && header && control.parentElement !== header.parentElement) {
+        header.insertAdjacentElement("afterend", control);
+      }
       return;
     }
-    if (!existing) {
-      const garland = document.createElement("div");
+    let garland = existing;
+    if (!garland) {
+      garland = document.createElement("div");
       garland.className = "christmas-garland";
       garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
       garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
-      const header = document.querySelector(".site-header");
       if (header) header.insertAdjacentElement("afterend", garland);
     }
+    if (control && control.parentElement !== garland) garland.appendChild(control);
     updateChristmasCountdown();
   }
 
