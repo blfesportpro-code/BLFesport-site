@@ -7784,3 +7784,8 @@ html.christmas-theme .blf-page-loader:after{
   html.christmas-theme .blf-page-loader:before{animation:none}
 }
 
+
+
+/* Connexion par code e-mail dans l’application BLFesport */
+#profileOtp{margin-top:8px;letter-spacing:8px;text-align:center;font-size:22px;font-weight:800}
+#profileOtp[hidden],#profileVerifyOtp[hidden]{display:none!important}
