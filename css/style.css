@@ -7595,3 +7595,8 @@ html.christmas-theme .blf-announcement-score small{color:#e5c77d}
 html.christmas-theme .blf-announcement-flame{border-color:rgba(100,165,255,.55);background:rgba(60,125,220,.15);color:#a9d0ff}
 html.christmas-theme .blf-announcement-flame.is-active{border-color:#76b6ff;background:rgba(60,125,220,.28);color:#fff}
 html.christmas-theme .blf-announcement-continue{background:#f0e2c5;color:#201719}
+
+/* Médias — compteur d'abonnés actuels plus visible */
+.social-goal-bottom strong[data-current]{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:0;line-height:1.15;color:#e0c4ff;text-shadow:0 0 16px rgba(172,119,235,.28)}
+.social-goal-bottom span{font-size:11px}
+@media(max-width:480px){.social-goal-bottom strong[data-current]{font-size:23px}}
