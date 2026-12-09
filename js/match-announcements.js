@@ -5,7 +5,7 @@ if(window.__BLF_MATCH_ANNOUNCEMENTS__) return;
 window.__BLF_MATCH_ANNOUNCEMENTS__=true;
 const URL="https://qaamyuiwhnarkrpmfahk.supabase.co", KEY="sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
 const API="https://blfesport-scrim-results.enzo-reuziault.workers.dev/api/matches";
-const START=Date.parse("2026-12-09T00:00:00Z");
+const START=Date.parse("2026-12-06T18:17:42.455Z");
 const $=(s,r=document)=>r.querySelector(s);
 let db,session=null,queue=[],current=null,count=0,active=false,busy=false;
 function loadSDK(){if(window.supabase?.createClient)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
