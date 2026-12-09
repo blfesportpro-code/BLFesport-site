@@ -7259,6 +7259,18 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
   }
 }
 
+/* Mode normal : même hauteur que le bouton de l'accueil */
+html:not(.christmas-theme) .christmas-theme-control-floating{
+  margin:0 auto!important;
+  padding:14px 0 0!important;
+}
+@media(max-width:700px){
+  html:not(.christmas-theme) .christmas-theme-control-floating{
+    margin:0 auto!important;
+    padding-top:10px!important;
+  }
+}
+
 /* MODE NOËL — couleurs du compte à rebours sans modifier son cadrage */
 html.christmas-theme #nextMatch .countdown-wrap{
   border-color:rgba(218,184,113,.42);
