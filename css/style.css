@@ -7218,11 +7218,12 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
 
 
 
-/* Bouton du thème : aucun bandeau, placé dans le flux sous le compte à rebours */
-.christmas-theme-control-floating{
+/* Le conteneur du bouton ne doit créer aucune bande pleine largeur.
+   Le bouton reste dans le flux, sous le compte à rebours, derrière le header sticky. */
+.christmas-theme-control-wrap{
   display:contents!important;
 }
-.christmas-theme-control-floating .christmas-theme-control{
+.christmas-theme-control-wrap .christmas-theme-control{
   position:relative!important;
   z-index:1!important;
   display:flex;
@@ -7231,7 +7232,7 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
   pointer-events:auto;
 }
 @media(max-width:760px){
-  .christmas-theme-control-floating .christmas-theme-control{
+  .christmas-theme-control-wrap .christmas-theme-control{
     margin:8px 16px 10px auto!important;
   }
 }
