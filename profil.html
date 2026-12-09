@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BLFesport">
   <meta name="description" content="Ton espace personnel BLFesport : statistiques, pronostics et classement.">
   <title>Mon profil | BLFesport</title>
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
@@ -76,15 +79,18 @@
       <section class="profile-panel profile-auth" id="profileAuthPanel">
         <span class="eyebrow">TON COMPTE BLFESPORT</span>
         <h2>Connecte-toi à ton espace</h2>
-        <p class="profile-muted">Utilise ton adresse e-mail pour recevoir un lien sécurisé. Tu peux aussi créer ton compte ici.</p>
+        <p class="profile-muted">Reçois un code sécurisé par e-mail et saisis-le directement ici, sans quitter l’application.</p>
         <div class="profile-auth-modes" role="group" aria-label="Choisir une action">
           <button type="button" class="is-active" data-profile-mode="login" aria-pressed="true">SE CONNECTER</button>
           <button type="button" data-profile-mode="signup" aria-pressed="false">CRÉER UN COMPTE</button>
         </div>
         <label class="profile-label" for="profileEmail">TON ADRESSE E-MAIL</label>
         <input class="profile-input" id="profileEmail" type="email" autocomplete="email" placeholder="toi@exemple.fr">
+        <label class="profile-label" for="profileOtp">CODE DE VÉRIFICATION</label>
+        <input class="profile-input" id="profileOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" hidden>
         <div class="profile-actions">
-          <button class="button button-primary" type="button" id="profileSendLink">RECEVOIR MON LIEN</button>
+          <button class="button button-primary" type="button" id="profileSendLink">RECEVOIR UN CODE</button>
+          <button class="button button-primary" type="button" id="profileVerifyOtp" hidden>VALIDER LE CODE</button>
           <a class="button button-ghost" href="index.html#predictionCenter">RETOUR AUX PRONOSTICS</a>
         </div>
         <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Tu recevras un lien pour confirmer la connexion par e-mail.</p>
