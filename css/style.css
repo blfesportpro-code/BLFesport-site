@@ -7237,6 +7237,28 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
   .christmas-theme-control-floating{top:122px;right:12px}
 }
 
+/* MODE NOËL — bouton placé dans le flux, toujours sous le compte à rebours */
+.christmas-theme-control-floating{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  z-index:80;
+  display:flex;
+  justify-content:flex-end;
+  width:min(100% - 28px,var(--max))!important;
+  max-width:var(--max);
+  margin:12px auto 0!important;
+  padding:0!important;
+  pointer-events:none;
+}
+.christmas-theme-control-floating .christmas-theme-control{pointer-events:auto}
+@media(max-width:700px){
+  .christmas-theme-control-floating{
+    width:calc(100% - 24px)!important;
+    margin-top:10px!important;
+  }
+}
+
 /* MODE NOËL — couleurs du compte à rebours sans modifier son cadrage */
 html.christmas-theme #nextMatch .countdown-wrap{
   border-color:rgba(218,184,113,.42);
