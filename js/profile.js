@@ -211,6 +211,42 @@
   });
   if(!client){say("Le service de connexion n'a pas pu être chargé. Actualise la page.");return;}
   client.auth.getSession().then(({data,error})=>{if(error)say(error.message);loadProfile(data?.session||null);});
-  client.auth.onAuthStateChange((_event,session)=>loadProfile(session));
+  const recoveryPanel=$("#profilePasswordRecovery");
+  const recoveryMessage=$("#profileRecoveryMessage");
+  const recoverySay=m=>{if(recoveryMessage) recoveryMessage.textContent=m;};
+  $("#profileSaveNewPassword")?.addEventListener("click",async()=>{
+    const password=$("#profileNewPassword")?.value||"";
+    const confirmation=$("#profileNewPasswordConfirm")?.value||"";
+    if(password.length<8){recoverySay("Le mot de passe doit contenir au moins 8 caractères.");return;}
+    if(password!==confirmation){recoverySay("Les deux mots de passe ne correspondent pas.");return;}
+    const button=$("#profileSaveNewPassword");button.disabled=true;
+    try{
+      const {error}=await client.auth.updateUser({password});
+      if(error) throw error;
+      recoverySay("Mot de passe enregistré ! Tu peux maintenant te connecter avec ton adresse e-mail et ce nouveau mot de passe.");
+      $("#profileNewPassword").value="";
+      $("#profileNewPasswordConfirm").value="";
+      setTimeout(()=>{
+        recoveryPanel?.classList.add("profile-hidden");
+        authPanel?.classList.remove("profile-hidden");
+        dashboard?.classList.add("profile-hidden");
+        say("Ton mot de passe a été modifié. Connecte-toi avec tes nouveaux identifiants.");
+        client.auth.signOut();
+      },1200);
+    }catch(e){recoverySay(e.message||"Impossible de modifier le mot de passe.");}
+    finally{button.disabled=false;}
+  });
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      authPanel?.classList.add("profile-hidden");
+      dashboard?.classList.add("profile-hidden");
+      recoveryPanel?.classList.remove("profile-hidden");
+      recoverySay("Définis ton nouveau mot de passe ci-dessous.");
+      return;
+    }
+    if(event==="SIGNED_OUT") recoveryPanel?.classList.add("profile-hidden");
+    if(!recoveryPanel?.classList.contains("profile-hidden")) return;
+    loadProfile(session);
+  });
   $("#year") && ($("#year").textContent=new Date().getFullYear());
 })();
