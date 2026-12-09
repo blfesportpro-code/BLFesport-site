@@ -7600,3 +7600,10 @@ html.christmas-theme .blf-announcement-continue{background:#f0e2c5;color:#201719
 .social-goal-bottom strong[data-current]{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:0;line-height:1.15;color:#e0c4ff;text-shadow:0 0 16px rgba(172,119,235,.28)}
 .social-goal-bottom span{font-size:11px}
 @media(max-width:480px){.social-goal-bottom strong[data-current]{font-size:23px}}
+
+/* Médias — fond enrichi uniquement dans le thème normal */
+body.page-medias:not(.christmas-theme){background-color:#09070f;background-image:radial-gradient(ellipse at 12% 9%,rgba(119,49,177,.22),transparent 34%),radial-gradient(ellipse at 88% 27%,rgba(74,38,128,.2),transparent 31%),radial-gradient(ellipse at 52% 72%,rgba(90,35,135,.13),transparent 38%),linear-gradient(180deg,#0d0915 0%,#09070f 46%,#0c0812 100%)}
+body.page-medias:not(.christmas-theme)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(205,166,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(205,166,255,.035) 1px,transparent 1px),radial-gradient(circle,rgba(205,166,255,.22) 1px,transparent 1.5px);background-size:58px 58px,58px 58px,116px 116px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 88%);opacity:.55}
+body.page-medias:not(.christmas-theme) main{position:relative;z-index:1}
+body.page-medias:not(.christmas-theme) .hero{isolation:isolate}
+body.page-medias:not(.christmas-theme) .hero::after{content:"";position:absolute;inset:8% 2% 12%;z-index:-1;pointer-events:none;border:1px solid rgba(186,130,255,.09);border-radius:28px;background:linear-gradient(135deg,rgba(125,68,181,.07),transparent 42%,rgba(125,68,181,.035));box-shadow:0 0 90px rgba(111,51,164,.09),inset 0 0 55px rgba(168,105,230,.035)}
