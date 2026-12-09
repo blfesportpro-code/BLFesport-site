@@ -24,4 +24,6 @@ function parse(){try{const value=JSON.parse(editor.value);if(!value||typeof valu
 document.getElementById('validateBtn').addEventListener('click',parse);
 document.getElementById('downloadBtn').addEventListener('click',()=>{const value=parse();if(!value)return;const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='data.json';a.click();URL.revokeObjectURL(url);status.textContent='Export téléchargé. Reportez les changements dans js/data.js pour les publier.'});
 document.getElementById('resetBtn').addEventListener('click',load);load();
-</script></body></html>
+</script>  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/result-announcements.js?v=20261209-result-reveal1"></script>
+</body></html>
