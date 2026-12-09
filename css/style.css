@@ -7585,3 +7585,13 @@ html.christmas-theme .blf-announcement:before{background:linear-gradient(90deg,t
 html.christmas-theme .blf-announcement-kicker{color:#e4c985}html.christmas-theme .blf-announcement-kicker span{background:#d8b66e}html.christmas-theme .blf-announcement-dismiss{border-color:#b89555;background:linear-gradient(110deg,#8c2929,#b38a43)}
 @media(max-width:520px){.blf-announcement-backdrop{padding:12px}.blf-announcement{padding:34px 17px 22px;border-radius:18px}.blf-announcement-matchup{gap:5px;margin:27px 0 21px}.blf-announcement-team img{width:62px;height:62px}.blf-announcement-actions{gap:8px}.blf-announcement-actions button{padding:0 13px}.blf-announcement-kicker{font-size:8px;letter-spacing:1.5px}}
 @media(prefers-reduced-motion:reduce){.blf-announcement-backdrop,.blf-announcement{transition:none}}
+
+/* Adaptation de l'annonce au thème de Noël */
+html.christmas-theme .blf-announcement-panel{border-color:rgba(224,190,112,.55);background:radial-gradient(ellipse at 50% -10%,rgba(180,48,54,.3),transparent 58%),linear-gradient(145deg,#211416,#10110f 72%);box-shadow:0 25px 100px rgba(0,0,0,.62),0 0 60px rgba(185,48,55,.15)}
+html.christmas-theme .blf-announcement-kicker{color:#e5c77d}
+html.christmas-theme .blf-announcement-kicker span{background:#e5c77d;box-shadow:0 0 15px #e5c77d}
+html.christmas-theme .blf-announcement-title h2{color:#f5e8d1}
+html.christmas-theme .blf-announcement-score small{color:#e5c77d}
+html.christmas-theme .blf-announcement-flame{border-color:rgba(100,165,255,.55);background:rgba(60,125,220,.15);color:#a9d0ff}
+html.christmas-theme .blf-announcement-flame.is-active{border-color:#76b6ff;background:rgba(60,125,220,.28);color:#fff}
+html.christmas-theme .blf-announcement-continue{background:#f0e2c5;color:#201719}
