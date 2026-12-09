@@ -7,9 +7,9 @@
   const RESULTS_API = "https://blfesport-scrim-results.enzo-reuziault.workers.dev/api/matches";
   // Les résultats déjà présents avant le lancement ne déclenchent pas d'annonce.
   const ACTIVATION_DATE = "2026-12-09T00:00:00+01:00";
-  const client = window.supabase?.createClient
+  const client = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
+    : null);
 
   let currentUser = null;
   let queue = [];
