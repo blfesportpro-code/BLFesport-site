@@ -4,9 +4,10 @@
   const API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
-  const supabaseClient = window.supabase?.createClient
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-    : null;
+  const supabaseClient = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT =
+    window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null);
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -75,7 +76,8 @@
 
   const authStatus = $("#predictionAuthStatus");
   const emailInput = $("#predictionEmail");
-  const sendMagicLinkButton = $("#predictionSendMagicLink");
+  const passwordInput = $("#predictionPassword");
+  const authSubmitButton = $("#predictionPasswordSubmit");
   const signOutButton = $("#predictionSignOut");
   const authModeButtons = document.querySelectorAll("[data-auth-mode]");
   let authMode = "login";
@@ -88,11 +90,12 @@
     });
     const hint = $("#predictionAuthHint");
     if (hint) hint.textContent = authMode === "signup"
-      ? "Entre ton e-mail pour créer ton compte BLFesport."
-      : "Entre l'e-mail associé à ton compte pour te connecter.";
+      ? "Choisis ton e-mail et un mot de passe pour créer ton compte BLFesport."
+      : "Entre l'e-mail et le mot de passe de ton compte BLFesport.";
+    if (passwordInput) passwordInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
     setAuthStatus(authMode === "signup"
-      ? "Tu vas recevoir un lien pour confirmer la création de ton compte."
-      : "Tu vas recevoir un lien sécurisé pour te connecter.");
+      ? "Choisis un mot de passe d'au moins 8 caractères."
+      : "Connecte-toi avec ton adresse e-mail et ton mot de passe.");
   }));
   const setAuthStatus = message => {
     if (emailRateLimitUntil > Date.now()) return;
@@ -120,7 +123,7 @@
         authStatus.classList.remove("is-rate-limited");
         authStatus.textContent = "Le service d'envoi est de nouveau disponible.";
       }
-      if (sendMagicLinkButton) sendMagicLinkButton.disabled = false;
+      if (authSubmitButton) authSubmitButton.disabled = false;
       return;
     }
     emailRateLimitUntil = until;
@@ -141,7 +144,7 @@
       }
       if (timerNode) timerNode.textContent = formatCountdown(remaining);
     };
-    if (sendMagicLinkButton) sendMagicLinkButton.disabled = true;
+    if (authSubmitButton) authSubmitButton.disabled = true;
     updateCountdown();
     emailRateLimitTimer = window.setInterval(updateCountdown, 1000);
   };
@@ -171,8 +174,6 @@
     return error?.status === 429 ||
       /email.*rate.?limit|rate.?limit.*email|over_email_send_rate_limit/i.test(details);
   };
-  refreshSharedEmailRateLimit();
-  emailRateLimitPoller = window.setInterval(refreshSharedEmailRateLimit, 15000);
   const getAccessToken = async () => {
     if (!supabaseClient) throw new Error("Le service de connexion n'a pas pu être chargé. Actualise la page.");
     const { data, error } = await supabaseClient.auth.getSession();
@@ -190,7 +191,8 @@
     if (accountMenu && connected) accountMenu.hidden = true;
     if (loginFields) loginFields.hidden = connected;
     if (emailInput) emailInput.hidden = connected;
-    if (sendMagicLinkButton) sendMagicLinkButton.hidden = connected;
+    if (passwordInput) passwordInput.hidden = connected;
+    if (authSubmitButton) authSubmitButton.hidden = connected;
     if (signOutButton) signOutButton.hidden = !connected;
     if (identitySection) {
       identitySection.hidden = !connected || Boolean((pseudoInput?.value || "").trim());
@@ -203,34 +205,53 @@
     }
   };
 
-  sendMagicLinkButton?.addEventListener("click", async () => {
+  authSubmitButton?.addEventListener("click", async () => {
     const email = (emailInput?.value || "").trim();
+    const password = passwordInput?.value || "";
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setAuthStatus("Entre une adresse e-mail valide.");
+      return;
+    }
+    if (password.length < 8) {
+      setAuthStatus("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
     if (!supabaseClient) {
       setAuthStatus("Le service de connexion n'a pas pu être chargé. Actualise la page.");
       return;
     }
-    sendMagicLinkButton.disabled = true;
+    authSubmitButton.disabled = true;
     try {
-      const { error } = await supabaseClient.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: authMode === "signup",
-          emailRedirectTo: window.location.origin + window.location.pathname
+      if (authMode === "signup") {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) throw error;
+        if (data.session) {
+          setAuthStatus("Compte créé et connexion réussie. Chargement de tes pronostics…");
+        } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          setAuthStatus("Un compte existe déjà avec cet e-mail. Si tu n'as pas encore de mot de passe, définis-le depuis Mon profil.");
+        } else {
+          setAuthStatus("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi ici.");
         }
-      });
-      if (error) throw error;
-      setAuthStatus(authMode === "signup"
-        ? "Lien de confirmation envoyé. Ouvre-le depuis ta boîte mail pour activer ton compte."
-        : "Lien de connexion envoyé. Consulte ta boîte mail et ouvre le lien sur ce site.");
+      } else {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setAuthStatus("Connexion réussie. Chargement de tes pronostics…");
+      }
     } catch (error) {
-      if (isEmailRateLimitError(error)) await activateSharedEmailRateLimit();
-      else setAuthStatus(error.message || "Impossible d'envoyer le lien de connexion.");
+      const message = String(error?.message || "");
+      if (/invalid login credentials/i.test(message)) {
+        setAuthStatus("E-mail ou mot de passe incorrect. Si ton compte date de l'ancien système, définis d'abord un mot de passe depuis Mon profil.");
+      } else if (/user already registered/i.test(message)) {
+        setAuthStatus("Un compte existe déjà avec cet e-mail. Si tu n'as pas encore de mot de passe, définis-le depuis Mon profil.");
+      } else {
+        setAuthStatus(message || "Impossible de continuer.");
+      }
     } finally {
-      if (emailRateLimitUntil <= Date.now()) sendMagicLinkButton.disabled = false;
+      authSubmitButton.disabled = false;
     }
   });
 
