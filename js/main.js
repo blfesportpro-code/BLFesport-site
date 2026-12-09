@@ -50,9 +50,7 @@
     const header = document.querySelector(".site-header");
     if (!active || !christmasAvailable) {
       if (existing) existing.remove();
-      if (control && header && control.parentElement !== header.parentElement) {
-        header.insertAdjacentElement("afterend", control);
-      }
+      if (control && header) header.insertAdjacentElement("afterend", control);
       return;
     }
     let garland = existing;
@@ -63,7 +61,9 @@
       garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
       if (header) header.insertAdjacentElement("afterend", garland);
     }
-    if (control && control.parentElement !== garland) garland.appendChild(control);
+    if (control && control.parentElement !== garland.parentElement) {
+      garland.insertAdjacentElement("afterend", control);
+    }
     updateChristmasCountdown();
   }
 
