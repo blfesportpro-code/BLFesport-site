@@ -791,7 +791,8 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
 
    const results = activeMatches()
       .filter(match => match.status === "finished" && !match.example)
-      .sort(sortMatchesNewestFirst);
+      .sort(sortMatchesNewestFirst)
+      .slice(0, 3);
 
     host.innerHTML = results.length
       ? results.map(match => {
