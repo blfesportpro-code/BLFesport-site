@@ -7,7 +7,7 @@
   const AVATAR_BUCKET = "profile-avatars";
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  const client = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null);
   const authPanel=$("#profileAuthPanel"), dashboard=$("#profileDashboard"), authMessage=$("#profileAuthMessage");
   const emailInput=$("#profileEmail"), sendButton=$("#profileSendLink"), pseudoInput=$("#profilePseudo");
   const saveMessage=$("#profileSaveMessage"), pseudoStatus=$("#profilePseudoStatus");
