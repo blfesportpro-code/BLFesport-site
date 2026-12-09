@@ -61,7 +61,7 @@
       garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
       if (header) header.insertAdjacentElement("afterend", garland);
     }
-    if (control && control.parentElement !== garland.parentElement) {
+    if (control && garland.nextElementSibling !== control) {
       garland.insertAdjacentElement("afterend", control);
     }
     updateChristmasCountdown();
