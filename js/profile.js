@@ -53,7 +53,9 @@
   document.querySelectorAll("[data-profile-mode]").forEach(b=>b.addEventListener("click",()=>{
     authMode=b.dataset.profileMode==="signup"?"signup":"login";
     document.querySelectorAll("[data-profile-mode]").forEach(x=>{const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on));});
-    say(authMode==="signup"?"Entre ton e-mail pour recevoir un code de création de compte.":"Entre l'adresse e-mail associée à ton compte.");
+    if(sendButton) sendButton.textContent=authMode==="signup"?"CRÉER MON COMPTE":"SE CONNECTER";
+    if(passwordInput) passwordInput.autocomplete=authMode==="signup"?"new-password":"current-password";
+    say(authMode==="signup"?"Choisis une adresse e-mail et un mot de passe d'au moins 8 caractères.":"Entre l'adresse e-mail et le mot de passe de ton compte.");
   }));
   sendButton?.addEventListener("click",async()=>{
     const email=(emailInput?.value||"").trim();
