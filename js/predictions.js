@@ -93,6 +93,7 @@
       ? "Choisis ton e-mail et un mot de passe pour créer ton compte BLFesport."
       : "Entre l'e-mail et le mot de passe de ton compte BLFesport.";
     if (passwordInput) passwordInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    if (authSubmitButton) authSubmitButton.textContent = authMode === "signup" ? "CRÉER MON COMPTE" : "SE CONNECTER";
     setAuthStatus(authMode === "signup"
       ? "Choisis un mot de passe d'au moins 8 caractères."
       : "Connecte-toi avec ton adresse e-mail et ton mot de passe.");
