@@ -7627,6 +7627,7 @@ html:not(.christmas-theme) body.page-medias .hero:after{
   content:"";position:absolute;z-index:-1;inset:24px 0 34px;opacity:.58;pointer-events:none;
   background-image:radial-gradient(circle,rgba(218,180,255,.9) 1px,transparent 1.8px),radial-gradient(circle,rgba(161,99,235,.7) 1px,transparent 2px);
   background-size:83px 83px,137px 137px;background-position:13px 19px,47px 61px;
+  animation:blfMediaParticlesDrift 24s ease-in-out infinite alternate;
   mask-image:radial-gradient(ellipse at center,black 0%,transparent 76%);
 }
 html:not(.christmas-theme) body.page-medias .social-goal-card{
@@ -7677,6 +7678,19 @@ html:not(.christmas-theme) body:not(.page-medias):after{
     radial-gradient(circle,rgba(218,180,255,.7) 1px,transparent 1.8px);
   background-size:auto,auto,auto,auto,auto,83px 83px;
   background-position:center,center,center,center,center,13px 19px;
+  animation:blfGlobalParticlesDrift 28s ease-in-out infinite alternate;
+}
+@keyframes blfMediaParticlesDrift{
+  from{background-position:13px 19px,47px 61px}
+  to{background-position:58px 76px,2px 6px}
+}
+@keyframes blfGlobalParticlesDrift{
+  from{background-position:center,center,center,center,center,13px 19px}
+  to{background-position:center,center,center,center,center,78px 91px}
+}
+@media(prefers-reduced-motion:reduce){
+  html:not(.christmas-theme) body.page-medias .hero:after,
+  html:not(.christmas-theme) body:not(.page-medias):after{animation:none}
 }
 @media(max-width:600px){
   html:not(.christmas-theme) body:not(.page-medias):after{opacity:.48}
