@@ -7218,42 +7218,21 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
 
 
 
-/* Bouton du thème : ligne transparente indépendante du compte à rebours */
+/* Bouton du thème : aucun bandeau, placé dans le flux sous le compte à rebours */
 .christmas-theme-control-floating{
+  display:contents!important;
+}
+.christmas-theme-control-floating .christmas-theme-control{
   position:relative!important;
-  top:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  z-index:80;
+  z-index:1!important;
   display:flex;
-  justify-content:flex-end;
-  width:min(100% - 28px,var(--max))!important;
-  max-width:var(--max);
-  margin:8px auto 0!important;
-  padding:0!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  pointer-events:none;
+  width:max-content;
+  margin:8px max(24px,calc((100% - var(--max))/2)) 10px auto!important;
+  pointer-events:auto;
 }
-.christmas-theme-control-floating .christmas-theme-control{pointer-events:auto}
-html.christmas-theme .christmas-theme-control-floating{
-  position:relative!important;
-  top:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  margin:8px auto 0!important;
-  padding:0!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-@media(max-width:700px){
-  .christmas-theme-control-floating,
-  html.christmas-theme .christmas-theme-control-floating{
-    width:calc(100% - 24px)!important;
-    max-width:none;
-    margin:8px auto 0!important;
+@media(max-width:760px){
+  .christmas-theme-control-floating .christmas-theme-control{
+    margin:8px 16px 10px auto!important;
   }
 }
 
