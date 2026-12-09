@@ -3012,7 +3012,7 @@ main p {
 }
 .recovery-code-line input:focus{border-color:#b77ae8;box-shadow:0 0 0 3px rgba(166,100,220,.12)}
 .recovery-code-line .button{flex:0 0 auto;min-height:42px;padding:0 13px;border-radius:7px;font-size:10px;letter-spacing:.5px}
-.recovery-code-line #predictionSendMagicLink{min-height:46px;padding:0 18px;border-radius:3px;font-size:11px;letter-spacing:normal}
+.recovery-code-line #predictionPasswordSubmit{min-height:46px;padding:0 18px;border-radius:3px;font-size:11px;letter-spacing:normal}
 .recovery-code-card>small{display:block;margin-top:9px;color:#8f8498;font-size:10px;line-height:1.45}
 .recovery-restore-card>label{display:block;margin:0 0 7px}
 .recovery-restore-card>p{margin:0 0 13px;color:#a99daf;font-size:11px;line-height:1.4}
@@ -4631,7 +4631,7 @@ body.blf-profile-open{overflow:hidden}
 
 
 /* Boutons d'envoi du lien e-mail — finition BLFesport */
-#profileSendLink,#predictionSendMagicLink{
+#profileSendLink,#predictionPasswordSubmit{
   position:relative;
   display:inline-flex;
   align-items:center;
@@ -4650,7 +4650,7 @@ body.blf-profile-open{overflow:hidden}
   box-shadow:0 7px 22px rgba(132,57,177,.28),inset 0 1px 0 rgba(255,255,255,.2);
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease;
 }
-#profileSendLink::before,#predictionSendMagicLink::before{
+#profileSendLink::before,#predictionPasswordSubmit::before{
   content:"✉";
   display:grid;
   place-items:center;
@@ -4660,17 +4660,17 @@ body.blf-profile-open{overflow:hidden}
   border-radius:50%;
   font:600 13px Inter,sans-serif;
 }
-#profileSendLink:hover,#predictionSendMagicLink:hover{
+#profileSendLink:hover,#predictionPasswordSubmit:hover{
   transform:translateY(-2px);
   border-color:#f0d9ff;
   filter:brightness(1.1);
   box-shadow:0 10px 28px rgba(151,65,205,.4),0 0 0 3px rgba(172,94,224,.1);
 }
-#profileSendLink:active,#predictionSendMagicLink:active{transform:translateY(0);box-shadow:0 3px 12px rgba(130,48,180,.28)}
-#profileSendLink:focus-visible,#predictionSendMagicLink:focus-visible{outline:2px solid #e3c2ff;outline-offset:3px}
-#profileSendLink:disabled,#predictionSendMagicLink:disabled{opacity:.62;cursor:wait;transform:none;filter:none}
+#profileSendLink:active,#predictionPasswordSubmit:active{transform:translateY(0);box-shadow:0 3px 12px rgba(130,48,180,.28)}
+#profileSendLink:focus-visible,#predictionPasswordSubmit:focus-visible{outline:2px solid #e3c2ff;outline-offset:3px}
+#profileSendLink:disabled,#predictionPasswordSubmit:disabled{opacity:.62;cursor:wait;transform:none;filter:none}
 @media(max-width:560px){
- #profileSendLink,#predictionSendMagicLink{width:100%;min-height:50px}
+ #profileSendLink,#predictionPasswordSubmit{width:100%;min-height:50px}
 }
 
 
@@ -5263,7 +5263,7 @@ html.christmas-theme #predictionCenter .prediction-auth-modes button.is-active{
   color:#fff5e3 !important;
   box-shadow:0 4px 14px rgba(18,70,42,.22) !important;
 }
-html.christmas-theme #predictionCenter #predictionSendMagicLink,
+html.christmas-theme #predictionCenter #predictionPasswordSubmit,
 html.christmas-theme #predictionCenter #predictionGuestLogin{
   background:linear-gradient(110deg,#8f2938 0%,#236342 100%) !important;
   border-color:rgba(222,190,126,.52) !important;
@@ -7789,3 +7789,9 @@ html.christmas-theme .blf-page-loader:after{
 /* Connexion par code e-mail dans l’application BLFesport */
 #profileOtp{margin-top:8px;letter-spacing:8px;text-align:center;font-size:22px;font-weight:800}
 #profileOtp[hidden],#profileVerifyOtp[hidden]{display:none!important}
+
+
+/* Aide de connexion par mot de passe aux pronostics */
+.prediction-password-help{margin:10px 0 0;color:#a99daf;font-size:10px;line-height:1.5}
+.prediction-password-help a{color:#d7a8f4;text-decoration:underline;text-underline-offset:3px}
+.prediction-password-help a:hover{color:#f0dcff}
