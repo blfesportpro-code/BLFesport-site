@@ -9,9 +9,9 @@
   const $ = selector => document.querySelector(selector);
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
-  const supabase = window.supabase?.createClient
+  const supabase = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
+    : null);
   let flameSession = null;
   const flameCounts = new Map();
   const myFlames = new Set();
