@@ -47,7 +47,7 @@
   // Décorations et compte à rebours visibles uniquement si le thème est activé.
   function syncChristmasGarland(active) {
     const existing = document.querySelector(".christmas-garland");
-    const control = document.querySelector(".christmas-theme-control-floating");
+    const control = document.querySelector(".christmas-theme-control-wrap");
     const header = document.querySelector(".site-header");
     if (!active || !christmasAvailable) {
       if (existing) existing.remove();
