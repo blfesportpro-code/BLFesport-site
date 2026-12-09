@@ -96,6 +96,20 @@
         <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Entre tes identifiants pour accéder à ton espace personnel.</p>
       </section>
 
+      <section class="profile-panel profile-hidden" id="profilePasswordRecovery" aria-label="Définir un nouveau mot de passe">
+        <span class="eyebrow">SÉCURITÉ DU COMPTE</span>
+        <h2>Choisis ton nouveau mot de passe</h2>
+        <p class="profile-muted">Ton adresse e-mail a été vérifiée. Définis maintenant un mot de passe pour ton compte BLFesport.</p>
+        <label class="profile-label" for="profileNewPassword">NOUVEAU MOT DE PASSE</label>
+        <input class="profile-input" id="profileNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum">
+        <label class="profile-label" for="profileNewPasswordConfirm">CONFIRME TON MOT DE PASSE</label>
+        <input class="profile-input" id="profileNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Répète ton mot de passe">
+        <div class="profile-actions">
+          <button class="button button-primary" type="button" id="profileSaveNewPassword">ENREGISTRER MON MOT DE PASSE</button>
+        </div>
+        <p class="profile-message" id="profileRecoveryMessage" role="status" aria-live="polite"></p>
+      </section>
+
       <section class="profile-panel profile-hidden" id="profileDashboard" aria-label="Mon profil et mes statistiques">
         <div class="profile-user-top">
           <div class="profile-user-avatar" id="profileAvatar">BLF</div>
