@@ -7218,7 +7218,7 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
 
 
 
-/* Bouton du thème : superposé sans créer de bande dans la page */
+/* Bouton du thème : positionné proprement sous le compte à rebours en mode Noël */
 .christmas-theme-control-floating{
   position:absolute!important;
   top:82px;
@@ -7233,12 +7233,25 @@ html.christmas-theme .blf-profile-error>span{color:#e1bd79!important}
   pointer-events:none;
 }
 .christmas-theme-control-floating .christmas-theme-control{pointer-events:auto}
-
-/* En mode Noël, le compte à rebours occupe déjà la place sous le header. */
-html.christmas-theme .christmas-theme-control-floating{top:122px}
+.christmas-garland{
+  position:relative;
+  margin-bottom:52px;
+}
+html.christmas-theme .christmas-theme-control-floating{
+  position:absolute!important;
+  top:auto!important;
+  right:clamp(14px,3vw,42px)!important;
+  bottom:-44px!important;
+  margin:0!important;
+  padding:0!important;
+}
 @media(max-width:700px){
   .christmas-theme-control-floating{top:80px;right:12px}
-  html.christmas-theme .christmas-theme-control-floating{top:112px}
+  html.christmas-theme .christmas-theme-control-floating{
+    top:auto!important;
+    right:12px!important;
+    bottom:-42px!important;
+  }
 }
 
 /* MODE NOËL — couleurs du compte à rebours sans modifier son cadrage */
