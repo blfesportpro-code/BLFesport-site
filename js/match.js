@@ -142,13 +142,13 @@
     if (["dream", "alkarab"].includes(roster)) return "roster dream";
     if (["c", "academique"].includes(roster)) return "roster academique";
     if (roster === "a") return "roster dream";
-    if (roster === "b") return "roster b";
+    if (["b", "star"].includes(roster)) return "roster b";
     return normalizeOpponentName(value);
   };
 
   const extractEventInfo = value => {
     const title = String(value || "");
-    const rosterMatch = title.match(/\bROSTER\s*(DREAM|ALKARAB|ACADEMIQUE|A|B|C)\b/i);
+    const rosterMatch = title.match(/\bROSTER\s*(DREAM|ALKARAB|ACADEMIQUE|STAR|A|B|C)\b/i);
     const formatMatch = title.match(/\bBO(3|5|7)\b/i);
     const rosterKey = rosterMatch?.[1]?.toUpperCase();
     return {
@@ -163,7 +163,7 @@
     const roster = normalizeRosterKey(value);
     if (roster === "roster dream") return "ROSTER DREAM";
     if (roster === "roster academique") return "ROSTER ACADEMIQUE";
-    if (roster === "roster b") return "ROSTER B";
+    if (roster === "roster b") return "ROSTER STAR";
     return value || "Roster à confirmer";
   };
 
@@ -674,7 +674,7 @@ const renderMatchRows = items => items.map(match => {
 
   return `
     <div class="match-row${match.status === "finished" && match.result ? " has-match-flame" : ""}" data-match-key="${esc(matchKey)}">
-      <div class="match-date">${esc(["Roster A", "Roster B", "Roster C", "ROSTER DREAM"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
+      <div class="match-date">${esc(["Roster A", "Roster B", "Roster STAR", "Roster C", "ROSTER DREAM"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
       <div class="match-teams">
         <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
         <div class="match-team-name">
