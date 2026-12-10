@@ -46,12 +46,12 @@ window.BLF_DATA = {
     { id: "roster-a", name: "Roster A", subtitle: "Équipe compétitive principale", game: "Rocket League", status: "Composition à renseigner", accent: "violet", description: "La composition officielle et les objectifs du Roster A seront annoncés prochainement.", players: [] },
 {
   id: "roster-b",
-  name: "Roster B",
+  name: "Roster STAR",
   subtitle: "Développement & compétition",
   game: "Rocket League",
   status: "Actif",
   accent: "silver",
-  description: "Le Roster B de BLFesport entre en compétition.",
+  description: "Le Roster STAR de BLFesport entre en compétition.",
   players: [
     { nickname: "berat_smnl", avatar: "assets/Berat.png", role: "Joueur", bio: "", stats: "stats: Grand Champion • 2v2 • Compétitif", social: "https://www.tiktok.com/@berat_smnl?_r=1&_t=ZN-9AsxhApGSSk" },
     { nickname: "Foamy", avatar: "assets/Astr_.png", role: "Joueur", bio: "", stats: "stats: Grand Champion • 2v2 • Compétitif", social: "https://www.tiktok.com/@foamy2151?_r=1&_t=ZN-9Asv964G0t4" },
