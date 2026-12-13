@@ -7971,3 +7971,140 @@ html.christmas-theme .blf-page-loader:after{
   }
 }
 
+
+
+/* =========================================================
+   BLFESPORT — THÈME CLAIR / SOMBRE / AUTOMATIQUE
+   Le thème sombre reste le thème historique par défaut.
+   ========================================================= */
+.blf-theme-select{
+  flex:0 0 auto;
+  min-width:94px;
+  height:38px;
+  margin-left:14px;
+  padding:0 28px 0 11px;
+  border:1px solid rgba(179,75,255,.35);
+  border-radius:5px;
+  background:#17111f;
+  color:#f7f4fb;
+  font:700 11px Inter,Arial,sans-serif;
+  cursor:pointer;
+}
+.blf-theme-select:focus-visible{outline:2px solid #b34bff;outline-offset:3px}
+@media(max-width:760px){
+  .site-header .blf-theme-select{min-width:82px;width:82px;height:38px;margin-left:4px;padding-left:7px;padding-right:18px;font-size:10px}
+  .site-header .brand{flex:1 1 auto}
+}
+html[data-color-theme="light"]:not(.christmas-theme){
+  color-scheme:light;
+  --bg:#f5f3f8;
+  --panel:#ffffff;
+  --panel2:#eeeaf3;
+  --white:#21182b;
+  --muted:#665d70;
+  --line:rgba(66,43,82,.15);
+  --silver:#655d6b;
+}
+html[data-color-theme="light"]:not(.christmas-theme) body{
+  background:#f5f3f8;
+  color:#21182b;
+}
+html[data-color-theme="light"]:not(.christmas-theme) body:before{
+  background:radial-gradient(ellipse at 82% 5%,rgba(153,77,205,.10),transparent 36%),radial-gradient(ellipse at 2% 42%,rgba(119,66,164,.07),transparent 30%);
+}
+html[data-color-theme="light"]:not(.christmas-theme) body:after{opacity:.18}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header{
+  background:rgba(255,255,255,.9);
+  border-bottom-color:rgba(66,43,82,.12);
+  box-shadow:0 5px 22px rgba(38,23,49,.05);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .brand small,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a{color:#655b6e}
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:hover,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#7926ad}
+html[data-color-theme="light"]:not(.christmas-theme) .menu-toggle span{background:#382644}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-theme-select{
+  background:#fff;color:#30223a;border-color:rgba(111,42,151,.28);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker{
+  background:#ece7f1;border-color:rgba(66,43,82,.12);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#493a54}
+html[data-color-theme="light"]:not(.christmas-theme) .news-card,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme) .video-card,
+html[data-color-theme="light"]:not(.christmas-theme) .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme) .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme) .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-filters-panel{
+  background:#fff;
+  color:#261b30;
+  border-color:rgba(66,43,82,.14);
+  box-shadow:0 8px 26px rgba(38,23,49,.045);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .next-match{
+  background:linear-gradient(115deg,#f0e7f7,#fff 78%);
+  color:#261b30;
+  border-color:rgba(125,53,167,.22);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .rosters-section,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-section{
+  background:linear-gradient(180deg,transparent,#eee8f3 20%,#eee8f3 80%,transparent);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag,
+html[data-color-theme="light"]:not(.christmas-theme) .countdown-unit,
+html[data-color-theme="light"]:not(.christmas-theme) .video-thumb{
+  background:#f0ebf4;color:#30223a;border-color:rgba(66,43,82,.15);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-description,
+html[data-color-theme="light"]:not(.christmas-theme) .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme) .section-intro,
+html[data-color-theme="light"]:not(.christmas-theme) .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme) .match-info,
+html[data-color-theme="light"]:not(.christmas-theme) .match-note,
+html[data-color-theme="light"]:not(.christmas-theme) .muted-label,
+html[data-color-theme="light"]:not(.christmas-theme) .section-index,
+html[data-color-theme="light"]:not(.christmas-theme) .stat-box span{
+  color:#6b6173;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .match-list,
+html[data-color-theme="light"]:not(.christmas-theme) .match-row,
+html[data-color-theme="light"]:not(.christmas-theme) .stats-row,
+html[data-color-theme="light"]:not(.christmas-theme) .stat-box{
+  border-color:rgba(66,43,82,.14);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .match-date,
+html[data-color-theme="light"]:not(.christmas-theme) .match-status,
+html[data-color-theme="light"]:not(.christmas-theme) .button-ghost{
+  color:#493653;
+}
+html[data-color-theme="light"]:not(.christmas-theme) input,
+html[data-color-theme="light"]:not(.christmas-theme) select,
+html[data-color-theme="light"]:not(.christmas-theme) textarea{
+  background:#fff;color:#261b30;border-color:rgba(66,43,82,.2);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
+  background:#eee9f2;color:#46394f;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#6e279c}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-page-loader{
+  background:radial-gradient(ellipse at 50% 42%,rgba(104,39,161,.12),transparent 42%),#f5f3f8;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-mark img{filter:drop-shadow(0 0 14px rgba(126,55,167,.25))}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{border-color:rgba(125,53,167,.14);border-top-color:#8c36b8;border-right-color:rgba(140,54,184,.5)}
+@media(max-width:760px){
+  html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav{
+    background:#fff;color:#261b30;border:1px solid rgba(66,43,82,.12);
+  }
+  html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a{color:#493653}
+}
