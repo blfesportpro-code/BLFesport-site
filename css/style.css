@@ -7795,3 +7795,179 @@ html.christmas-theme .blf-page-loader:after{
 .prediction-password-help{margin:10px 0 0;color:#a99daf;font-size:10px;line-height:1.5}
 .prediction-password-help a{color:#d7a8f4;text-decoration:underline;text-underline-offset:3px}
 .prediction-password-help a:hover{color:#f0dcff}
+
+/* =========================================================
+   BLFESPORT — FINITION MOBILE GLOBALE (iOS / Android)
+   Couche additive : conserve les styles et fonctionnalités existants.
+   ========================================================= */
+@media (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 78px;
+  }
+
+  body {
+    min-width: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-tap-highlight-color: rgba(179, 75, 255, .16);
+  }
+
+  .site-header {
+    min-height: 70px;
+    height: auto;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+    gap: 8px;
+  }
+
+  .site-header .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .site-header .brand img {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-header .brand > span {
+    min-width: 0;
+  }
+
+  .site-header .brand small {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .site-header .menu-toggle {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: grid;
+    place-content: center;
+    flex: 0 0 46px;
+    border: 1px solid rgba(210, 178, 232, .2);
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .site-header .menu-toggle span {
+    width: 22px;
+    margin: 4px 0;
+  }
+
+  .site-header .blf-user-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  .site-header .main-nav {
+    max-height: calc(100dvh - 78px - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(22px, env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-header .main-nav > a {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    touch-action: manipulation;
+  }
+
+  .site-header .main-nav .nav-cta {
+    justify-content: center;
+  }
+
+  .section-wrap,
+  .profile-shell,
+  main > .section-wrap {
+    min-width: 0;
+    width: calc(100% - 32px);
+  }
+
+  .section-heading,
+  .profile-heading,
+  .match-filters-panel {
+    min-width: 0;
+  }
+
+  .button,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .site-footer {
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header .brand {
+    font-size: 22px;
+  }
+
+  .site-header .brand img {
+    flex-basis: 37px;
+    width: 37px;
+    height: 37px;
+  }
+
+  .site-header .brand small {
+    font-size: 6px;
+    letter-spacing: 1.25px;
+  }
+
+  .site-header .menu-toggle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-basis: 44px;
+  }
+
+  .site-header .blf-user-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .section-wrap,
+  .profile-shell,
+  main > .section-wrap {
+    width: calc(100% - 28px);
+  }
+
+  .profile-page {
+    padding-top: 36px;
+  }
+
+  .profile-panel {
+    padding: 18px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
