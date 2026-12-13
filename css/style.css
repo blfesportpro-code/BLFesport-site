@@ -8108,3 +8108,57 @@ html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{border-col
   }
   html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a{color:#493653}
 }
+
+/* Déclinaison claire de l'édition de Noël : palette festive conservée */
+html[data-color-theme="light"].christmas-theme{
+  color-scheme:light;
+  --bg:#f7f5ef;--panel:#fffdf8;--panel2:#f0ede4;--white:#28231f;
+  --muted:#6d665c;--line:rgba(88,69,42,.16);--silver:#71695d;
+}
+html[data-color-theme="light"].christmas-theme body{background:#f7f5ef;color:#28231f}
+html[data-color-theme="light"].christmas-theme body:before{background:radial-gradient(ellipse at 82% 5%,rgba(164,38,52,.08),transparent 36%),radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.07),transparent 30%)}
+html[data-color-theme="light"].christmas-theme .site-header{background:rgba(255,253,248,.94);border-bottom-color:rgba(88,69,42,.14)}
+html[data-color-theme="light"].christmas-theme .brand small,
+html[data-color-theme="light"].christmas-theme .main-nav>a{color:#655b50}
+html[data-color-theme="light"].christmas-theme .menu-toggle span{background:#3d332b}
+html[data-color-theme="light"].christmas-theme .blf-theme-select{background:#fffdf8;color:#302820;border-color:rgba(135,91,47,.3)}
+html[data-color-theme="light"].christmas-theme .ticker{background:#eee9dd;border-color:rgba(88,69,42,.12)}
+html[data-color-theme="light"].christmas-theme .ticker-track span{color:#4a4034}
+html[data-color-theme="light"].christmas-theme .news-card,
+html[data-color-theme="light"].christmas-theme .roster-card,
+html[data-color-theme="light"].christmas-theme .media-card,
+html[data-color-theme="light"].christmas-theme .staff-card,
+html[data-color-theme="light"].christmas-theme .video-card,
+html[data-color-theme="light"].christmas-theme .partner-card,
+html[data-color-theme="light"].christmas-theme .profile-panel,
+html[data-color-theme="light"].christmas-theme .profile-card,
+html[data-color-theme="light"].christmas-theme .admin-panel,
+html[data-color-theme="light"].christmas-theme .monitor-panel,
+html[data-color-theme="light"].christmas-theme .supporter-card,
+html[data-color-theme="light"].christmas-theme .shop-card,
+html[data-color-theme="light"].christmas-theme .match-filters-panel{
+  background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.16);
+  box-shadow:0 8px 26px rgba(58,42,24,.045);
+}
+html[data-color-theme="light"].christmas-theme .next-match{background:linear-gradient(115deg,#f3eee1,#fffdf8 78%);color:#28231f}
+html[data-color-theme="light"].christmas-theme .rosters-section,
+html[data-color-theme="light"].christmas-theme .staff-section{background:linear-gradient(180deg,transparent,#eee9dd 20%,#eee9dd 80%,transparent)}
+html[data-color-theme="light"].christmas-theme .floating-tag,
+html[data-color-theme="light"].christmas-theme .countdown-unit,
+html[data-color-theme="light"].christmas-theme .video-thumb{background:#f0ece2;color:#302820;border-color:rgba(88,69,42,.16)}
+html[data-color-theme="light"].christmas-theme .hero-description,
+html[data-color-theme="light"].christmas-theme .news-card p,
+html[data-color-theme="light"].christmas-theme .roster-card p,
+html[data-color-theme="light"].christmas-theme .media-card p,
+html[data-color-theme="light"].christmas-theme .staff-card p,
+html[data-color-theme="light"].christmas-theme .video-body p,
+html[data-color-theme="light"].christmas-theme .section-intro,
+html[data-color-theme="light"].christmas-theme .match-detail,
+html[data-color-theme="light"].christmas-theme .match-info,
+html[data-color-theme="light"].christmas-theme .match-note{color:#6d665c}
+html[data-color-theme="light"].christmas-theme input,
+html[data-color-theme="light"].christmas-theme select,
+html[data-color-theme="light"].christmas-theme textarea{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.2)}
+html[data-color-theme="light"].christmas-theme .site-footer{background:#eee9dd;color:#493e32}
+html[data-color-theme="light"].christmas-theme .blf-page-loader{background:#f7f5ef}
+@media(max-width:760px){html[data-color-theme="light"].christmas-theme .site-header .main-nav{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.14)}}
