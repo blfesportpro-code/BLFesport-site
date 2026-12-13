@@ -11,7 +11,7 @@
   <meta name="description" content="Ton espace personnel BLFesport : statistiques, pronostics et classement.">
   <title>Mon profil | BLFesport</title>
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
-  <link rel="stylesheet" href="css/style.css?v=20261213-theme2">
+  <link rel="stylesheet" href="css/style.css?v=20261213-theme3">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="js/profile.js?v=20261209-password-auth1"></script>
   <script defer src="js/profile-nav.js?v=20261203-no-avatar-flash1"></script>
@@ -67,6 +67,25 @@
         <h1>Mon <span>profil</span></h1>
         <p>Retrouve tes pronostics, tes statistiques et ta place dans le classement de la communauté.</p>
       </div>
+
+      <section class="profile-panel profile-appearance-panel" aria-labelledby="appearanceTitle">
+        <div class="christmas-theme-copy">
+          <span class="eyebrow">PERSONNALISATION</span>
+          <h2 id="appearanceTitle">Apparence du site</h2>
+          <p class="profile-muted">Choisis le thème de BLFesport. Le mode automatique suit les préférences de ton appareil.</p>
+        </div>
+        <div class="profile-theme-options" role="group" aria-label="Choisir le thème du site">
+          <button type="button" class="profile-theme-option" data-color-theme-choice="auto" aria-pressed="true">
+            <span class="profile-theme-icon">◐</span><strong>Automatique</strong><small>Selon mon appareil</small>
+          </button>
+          <button type="button" class="profile-theme-option" data-color-theme-choice="light" aria-pressed="false">
+            <span class="profile-theme-icon">☀</span><strong>Clair</strong><small>Fond lumineux</small>
+          </button>
+          <button type="button" class="profile-theme-option" data-color-theme-choice="dark" aria-pressed="false">
+            <span class="profile-theme-icon">☾</span><strong>Sombre</strong><small>Thème historique</small>
+          </button>
+        </div>
+      </section>
 
       <section class="profile-panel christmas-theme-card" aria-labelledby="christmasThemeTitle">
         <div class="christmas-theme-copy">
