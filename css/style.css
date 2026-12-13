@@ -8162,3 +8162,15 @@ html[data-color-theme="light"].christmas-theme textarea{background:#fffdf8;color
 html[data-color-theme="light"].christmas-theme .site-footer{background:#eee9dd;color:#493e32}
 html[data-color-theme="light"].christmas-theme .blf-page-loader{background:#f7f5ef}
 @media(max-width:760px){html[data-color-theme="light"].christmas-theme .site-header .main-nav{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.14)}}
+
+/* Préférences d'apparence — page Mon profil */
+.profile-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.profile-theme-option{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:112px;padding:17px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:var(--white);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.profile-theme-option:hover{border-color:#b34bff;transform:translateY(-2px)}
+.profile-theme-option.is-active{border-color:#b34bff;background:rgba(179,75,255,.10);box-shadow:inset 0 0 0 1px rgba(179,75,255,.22)}
+.profile-theme-icon{font-size:22px;color:#c68bff;line-height:1}
+.profile-theme-option strong{font-size:12px;letter-spacing:.3px}
+.profile-theme-option small{font-size:10px;color:var(--muted);line-height:1.4}
+html[data-color-theme="light"] .profile-theme-option{background:#fff;color:#261b30;border-color:rgba(66,43,82,.15)}
+html[data-color-theme="light"] .profile-theme-option.is-active{background:#f2e8fa;border-color:#8739b8}
+@media(max-width:520px){.profile-theme-options{grid-template-columns:1fr;gap:9px}.profile-theme-option{min-height:0;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding:13px}.profile-theme-icon{grid-row:span 2}.profile-theme-option small{grid-column:2}}
