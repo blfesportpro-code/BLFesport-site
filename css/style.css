@@ -9115,3 +9115,29 @@ html[data-theme-choice="christmas"] .community-sigil .community-logo-dark{displa
 /* AJUSTEMENTS VISUELS — logo communautaire réduit et fond Noël uniforme */
 .community-sigil img{width:66%!important;height:66%!important}
 html.christmas-theme .hero{background:transparent!important;background-image:none!important}
+
+
+/* CORRECTIONS LOGO COMMUNAUTÉ — taille réduite et fond transparent, y compris à Noël */
+.community-panel{grid-template-columns:88px 1fr auto}
+.community-sigil{
+  width:76px;
+  height:76px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  transform:none;
+}
+.community-sigil img{background:transparent}
+html.christmas-theme .community-sigil{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:1000px){
+  .community-panel{grid-template-columns:82px 1fr}
+  .community-sigil{width:70px;height:70px}
+}
+@media(max-width:760px){
+  .community-panel{grid-template-columns:1fr}
+  .community-sigil{width:58px;height:58px}
+}
