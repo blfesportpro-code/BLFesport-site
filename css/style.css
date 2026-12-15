@@ -9143,11 +9143,11 @@ html.christmas-theme .community-sigil{
 }
 
 
-/* NOËL — photo de profil entière et correctement cadrée */
+/* NOËL — cadrage légèrement rapproché pour supprimer les bords visibles */
 html.christmas-theme .profile-user-avatar.has-photo,
 html.christmas-theme .blf-user-avatar.has-photo{
   background-image:var(--profile-avatar-image)!important;
-  background-size:contain!important;
+  background-size:112% 112%!important;
   background-position:center!important;
   background-repeat:no-repeat!important;
 }
