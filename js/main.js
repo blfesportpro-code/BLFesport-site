@@ -1071,7 +1071,7 @@ const STAFF_SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
           const icon = icons[key];
 
           return url
-            ? `<a class="social-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}"><img src="${icon[0]}" alt="${esc(label)}" loading="lazy"></a>`
+            ? `<a class="social-link" data-social="${esc(key)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}"><img src="${icon[0]}" alt="${esc(label)}" loading="lazy"></a>`
             : "";
         })
         .join("");
