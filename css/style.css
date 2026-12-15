@@ -9435,35 +9435,35 @@ html[data-color-theme="light"]:not(.christmas-theme) main>.section-wrap.section-
 
 /* LOGOS BLF DANS LES MATCHS — taille réduite sans toucher aux logos adverses */
 #matchList .match-team-logo img[data-blf-theme-logo]{
-  width:72%!important;
-  height:72%!important;
+  width:80%!important;
+  height:80%!important;
   padding:0!important;
   transform:none!important;
 }
 #homeResultsSection .home-result-team--blf img[data-blf-theme-logo]{
-  width:48px!important;
-  height:48px!important;
-  flex:0 0 48px!important;
+  width:52px!important;
+  height:52px!important;
+  flex:0 0 52px!important;
 }
 #homeResultsGrid .home-result-team--blf img[data-blf-theme-logo]{
-  width:42px!important;
-  height:42px!important;
-  flex:0 0 42px!important;
-}
-.opponent-history-team-blf img[data-blf-theme-logo]{
   width:46px!important;
   height:46px!important;
+  flex:0 0 46px!important;
+}
+.opponent-history-team-blf img[data-blf-theme-logo]{
+  width:50px!important;
+  height:50px!important;
 }
 @media(max-width:760px){
   #homeResultsSection .home-result-team--blf img[data-blf-theme-logo]{
-    width:40px!important;
-    height:40px!important;
-    flex-basis:40px!important;
+    width:44px!important;
+    height:44px!important;
+    flex-basis:44px!important;
   }
 }
 @media(max-width:560px){
   .opponent-history-team-blf img[data-blf-theme-logo]{
-    width:38px!important;
-    height:38px!important;
+    width:42px!important;
+    height:42px!important;
   }
 }
