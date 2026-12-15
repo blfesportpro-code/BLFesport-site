@@ -7974,58 +7974,58 @@ html.christmas-theme .blf-page-loader:after{
 
 
 /* Déclinaison claire de l'édition de Noël : palette festive conservée */
-html[data-color-theme="light"].christmas-theme{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme{
   color-scheme:light;
   --bg:#f7f5ef;--panel:#fffdf8;--panel2:#f0ede4;--white:#28231f;
   --muted:#6d665c;--line:rgba(88,69,42,.16);--silver:#71695d;
 }
-html[data-color-theme="light"].christmas-theme body{background:#f7f5ef;color:#28231f}
-html[data-color-theme="light"].christmas-theme body:before{background:radial-gradient(ellipse at 82% 5%,rgba(164,38,52,.08),transparent 36%),radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.07),transparent 30%)}
-html[data-color-theme="light"].christmas-theme .site-header{background:rgba(255,253,248,.94);border-bottom-color:rgba(88,69,42,.14)}
-html[data-color-theme="light"].christmas-theme .brand small,
-html[data-color-theme="light"].christmas-theme .main-nav>a{color:#655b50}
-html[data-color-theme="light"].christmas-theme .menu-toggle span{background:#3d332b}
-html[data-color-theme="light"].christmas-theme .blf-theme-select{background:#fffdf8;color:#302820;border-color:rgba(135,91,47,.3)}
-html[data-color-theme="light"].christmas-theme .ticker{background:#eee9dd;border-color:rgba(88,69,42,.12)}
-html[data-color-theme="light"].christmas-theme .ticker-track span{color:#4a4034}
-html[data-color-theme="light"].christmas-theme .news-card,
-html[data-color-theme="light"].christmas-theme .roster-card,
-html[data-color-theme="light"].christmas-theme .media-card,
-html[data-color-theme="light"].christmas-theme .staff-card,
-html[data-color-theme="light"].christmas-theme .video-card,
-html[data-color-theme="light"].christmas-theme .partner-card,
-html[data-color-theme="light"].christmas-theme .profile-panel,
-html[data-color-theme="light"].christmas-theme .profile-card,
-html[data-color-theme="light"].christmas-theme .admin-panel,
-html[data-color-theme="light"].christmas-theme .monitor-panel,
-html[data-color-theme="light"].christmas-theme .supporter-card,
-html[data-color-theme="light"].christmas-theme .shop-card,
-html[data-color-theme="light"].christmas-theme .match-filters-panel{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme body{background:#f7f5ef;color:#28231f}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme body:before{background:radial-gradient(ellipse at 82% 5%,rgba(164,38,52,.08),transparent 36%),radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.07),transparent 30%)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-header{background:rgba(255,253,248,.94);border-bottom-color:rgba(88,69,42,.14)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .brand small,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .main-nav>a{color:#655b50}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .menu-toggle span{background:#3d332b}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .blf-theme-select{background:#fffdf8;color:#302820;border-color:rgba(135,91,47,.3)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .ticker{background:#eee9dd;border-color:rgba(88,69,42,.12)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .ticker-track span{color:#4a4034}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .news-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .media-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-filters-panel{
   background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.16);
   box-shadow:0 8px 26px rgba(58,42,24,.045);
 }
-html[data-color-theme="light"].christmas-theme .next-match{background:linear-gradient(115deg,#f3eee1,#fffdf8 78%);color:#28231f}
-html[data-color-theme="light"].christmas-theme .rosters-section,
-html[data-color-theme="light"].christmas-theme .staff-section{background:linear-gradient(180deg,transparent,#eee9dd 20%,#eee9dd 80%,transparent)}
-html[data-color-theme="light"].christmas-theme .floating-tag,
-html[data-color-theme="light"].christmas-theme .countdown-unit,
-html[data-color-theme="light"].christmas-theme .video-thumb{background:#f0ece2;color:#302820;border-color:rgba(88,69,42,.16)}
-html[data-color-theme="light"].christmas-theme .hero-description,
-html[data-color-theme="light"].christmas-theme .news-card p,
-html[data-color-theme="light"].christmas-theme .roster-card p,
-html[data-color-theme="light"].christmas-theme .media-card p,
-html[data-color-theme="light"].christmas-theme .staff-card p,
-html[data-color-theme="light"].christmas-theme .video-body p,
-html[data-color-theme="light"].christmas-theme .section-intro,
-html[data-color-theme="light"].christmas-theme .match-detail,
-html[data-color-theme="light"].christmas-theme .match-info,
-html[data-color-theme="light"].christmas-theme .match-note{color:#6d665c}
-html[data-color-theme="light"].christmas-theme input,
-html[data-color-theme="light"].christmas-theme select,
-html[data-color-theme="light"].christmas-theme textarea{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.2)}
-html[data-color-theme="light"].christmas-theme .site-footer{background:#eee9dd;color:#493e32}
-html[data-color-theme="light"].christmas-theme .blf-page-loader{background:#f7f5ef}
-@media(max-width:760px){html[data-color-theme="light"].christmas-theme .site-header .main-nav{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.14)}}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .next-match{background:linear-gradient(115deg,#f3eee1,#fffdf8 78%);color:#28231f}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .rosters-section,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-section{background:linear-gradient(180deg,transparent,#eee9dd 20%,#eee9dd 80%,transparent)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .floating-tag,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .countdown-unit,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-thumb{background:#f0ece2;color:#302820;border-color:rgba(88,69,42,.16)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .hero-description,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .section-intro,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-info,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-note{color:#6d665c}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme input,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme select,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme textarea{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.2)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-footer{background:#eee9dd;color:#493e32}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .blf-page-loader{background:#f7f5ef}
+@media(max-width:760px){html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-header .main-nav{background:#fffdf8;color:#28231f;border-color:rgba(88,69,42,.14)}}
 
 /* Préférences d'apparence — page Mon profil */
 .profile-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
@@ -8035,8 +8035,8 @@ html[data-color-theme="light"].christmas-theme .blf-page-loader{background:#f7f5
 .profile-theme-icon{font-size:22px;color:#c68bff;line-height:1}
 .profile-theme-option strong{font-size:12px;letter-spacing:.3px}
 .profile-theme-option small{font-size:10px;color:var(--muted);line-height:1.4}
-html[data-color-theme="light"] .profile-theme-option{background:#fff;color:#261b30;border-color:rgba(66,43,82,.15)}
-html[data-color-theme="light"] .profile-theme-option.is-active{background:#f2e8fa;border-color:#8739b8}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-theme-option{background:#fff;color:#261b30;border-color:rgba(66,43,82,.15)}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-theme-option.is-active{background:#f2e8fa;border-color:#8739b8}
 @media(max-width:520px){.profile-theme-options{grid-template-columns:1fr;gap:9px}.profile-theme-option{min-height:0;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding:13px}.profile-theme-icon{grid-row:span 2}.profile-theme-option small{grid-column:2}}
 
 
@@ -8100,7 +8100,7 @@ input,select,textarea{
 }
 .site-footer{border-top:1px solid rgba(195,147,225,.14)}
 /* Thème clair : contraste net, surfaces lisibles, violet en accent */
-html[data-color-theme="light"]:not(.christmas-theme){
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme){
   color-scheme:light;
   --bg:#f1eef5;
   --panel:#ffffff;
@@ -8111,107 +8111,107 @@ html[data-color-theme="light"]:not(.christmas-theme){
   --silver:#5d5366;
   --surface-shadow:0 10px 28px rgba(43,27,56,.07);
 }
-html[data-color-theme="light"]:not(.christmas-theme) body{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) body{
   background:#f1eef5;color:#241b2c;
 }
-html[data-color-theme="light"]:not(.christmas-theme) body:before{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) body:before{
   background:radial-gradient(ellipse at 82% 4%,rgba(137,63,183,.09),transparent 34%),radial-gradient(ellipse at 3% 42%,rgba(112,70,153,.055),transparent 29%);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .site-header{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .site-header{
   background:rgba(255,255,255,.94);
   border-bottom-color:rgba(58,38,72,.12);
   box-shadow:0 6px 24px rgba(43,27,56,.06);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .brand small,
-html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a{color:#665b70}
-html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:hover,
-html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#7428a4}
-html[data-color-theme="light"]:not(.christmas-theme) .menu-toggle span{background:#382644}
-html[data-color-theme="light"]:not(.christmas-theme) .ticker{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .brand small,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .main-nav>a{color:#665b70}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .main-nav>a:hover,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#7428a4}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .menu-toggle span{background:#382644}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .ticker{
   background:#e9e3ef;border-color:rgba(58,38,72,.1)
 }
-html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#403447}
-html[data-color-theme="light"]:not(.christmas-theme) .news-card,
-html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
-html[data-color-theme="light"]:not(.christmas-theme) .media-card,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-card,
-html[data-color-theme="light"]:not(.christmas-theme) .video-card,
-html[data-color-theme="light"]:not(.christmas-theme) .partner-card,
-html[data-color-theme="light"]:not(.christmas-theme) .profile-panel,
-html[data-color-theme="light"]:not(.christmas-theme) .profile-card,
-html[data-color-theme="light"]:not(.christmas-theme) .admin-panel,
-html[data-color-theme="light"]:not(.christmas-theme) .monitor-panel,
-html[data-color-theme="light"]:not(.christmas-theme) .supporter-card,
-html[data-color-theme="light"]:not(.christmas-theme) .shop-card,
-html[data-color-theme="light"]:not(.christmas-theme) .match-filters-panel{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .ticker-track span{color:#403447}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .news-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .media-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .video-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-filters-panel{
   background:#fff;color:#241b2c;border:1px solid rgba(58,38,72,.13);
   box-shadow:0 10px 28px rgba(43,27,56,.065);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
-html[data-color-theme="light"]:not(.christmas-theme) .media-card{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .media-card{
   background:linear-gradient(145deg,#fff,#f8f5fb);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .next-match{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .next-match{
   background:linear-gradient(115deg,#e9def2,#fff 78%);
   color:#241b2c;border-color:rgba(116,40,164,.22);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .rosters-section,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-section{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .rosters-section,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .staff-section{
   background:linear-gradient(180deg,transparent,#e9e3ef 20%,#e9e3ef 80%,transparent);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .floating-tag,
-html[data-color-theme="light"]:not(.christmas-theme) .countdown-unit,
-html[data-color-theme="light"]:not(.christmas-theme) .video-thumb{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .floating-tag,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .countdown-unit,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .video-thumb{
   background:#eee8f3;color:#30223a;border-color:rgba(58,38,72,.14);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .hero-description,
-html[data-color-theme="light"]:not(.christmas-theme) .news-card p,
-html[data-color-theme="light"]:not(.christmas-theme) .roster-card p,
-html[data-color-theme="light"]:not(.christmas-theme) .media-card p,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-card p,
-html[data-color-theme="light"]:not(.christmas-theme) .video-body p,
-html[data-color-theme="light"]:not(.christmas-theme) .section-intro,
-html[data-color-theme="light"]:not(.christmas-theme) .match-detail,
-html[data-color-theme="light"]:not(.christmas-theme) .match-info,
-html[data-color-theme="light"]:not(.christmas-theme) .match-note,
-html[data-color-theme="light"]:not(.christmas-theme) .muted-label,
-html[data-color-theme="light"]:not(.christmas-theme) .section-index,
-html[data-color-theme="light"]:not(.christmas-theme) .stat-box span{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .hero-description,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .section-intro,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-info,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-note,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .muted-label,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .section-index,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .stat-box span{
   color:#62586b;
 }
-html[data-color-theme="light"]:not(.christmas-theme) .match-list,
-html[data-color-theme="light"]:not(.christmas-theme) .match-row,
-html[data-color-theme="light"]:not(.christmas-theme) .stats-row,
-html[data-color-theme="light"]:not(.christmas-theme) .stat-box{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-list,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-row,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .stats-row,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .stat-box{
   border-color:rgba(58,38,72,.14);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .match-date,
-html[data-color-theme="light"]:not(.christmas-theme) .match-status,
-html[data-color-theme="light"]:not(.christmas-theme) .button-ghost{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-date,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .match-status,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .button-ghost{
   color:#493653;
 }
-html[data-color-theme="light"]:not(.christmas-theme) input,
-html[data-color-theme="light"]:not(.christmas-theme) select,
-html[data-color-theme="light"]:not(.christmas-theme) textarea{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) input,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) select,
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) textarea{
   background:#fff;color:#241b2c;border-color:rgba(58,38,72,.2);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .site-footer{
   background:#e9e3ef;color:#403447;
 }
-html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#70269f}
-html[data-color-theme="light"]:not(.christmas-theme) .blf-page-loader{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .site-footer a{color:#70269f}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .blf-page-loader{
   background:radial-gradient(ellipse at 50% 42%,rgba(104,39,161,.12),transparent 42%),#f1eef5;
 }
-html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-mark img{filter:drop-shadow(0 0 14px rgba(126,55,167,.25))}
-html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{border-color:rgba(125,53,167,.14);border-top-color:#8c36b8;border-right-color:rgba(140,54,184,.5)}
-html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .blf-loader-mark img{filter:drop-shadow(0 0 14px rgba(126,55,167,.25))}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .blf-loader-ring{border-color:rgba(125,53,167,.14);border-top-color:#8c36b8;border-right-color:rgba(140,54,184,.5)}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .site-header .main-nav{
   background:#fff;color:#241b2c;border-color:rgba(58,38,72,.12);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a{color:#493653}
-html[data-color-theme="light"]:not(.christmas-theme) .profile-theme-option{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .site-header .main-nav>a{color:#493653}
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .profile-theme-option{
   background:#fff;color:#241b2c;border-color:rgba(58,38,72,.15);
 }
-html[data-color-theme="light"]:not(.christmas-theme) .profile-theme-option.is-active{
+html[data-color-theme="light"]:not(.christmas-theme):not(.christmas-theme) .profile-theme-option.is-active{
   background:#eee3f6;border-color:#8739b8;
 }
 /* Fin de l'identité visuelle unifiée */
@@ -8221,10 +8221,10 @@ html[data-color-theme="light"]:not(.christmas-theme) .profile-theme-option.is-ac
    BLFESPORT — MODE CLAIR COMPLET (inclut l'édition de Noël)
    Corrige les composants qui conservaient leurs surfaces sombres.
    ========================================================= */
-html[data-color-theme="light"]{
+html[data-color-theme="light"]:not(.christmas-theme){
   color-scheme:light;
 }
-html[data-color-theme="light"].christmas-theme{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme{
   --bg:#f5f2eb;
   --panel:#fffdf8;
   --panel2:#eee8dd;
@@ -8237,288 +8237,288 @@ html[data-color-theme="light"].christmas-theme{
   --pink:#98723a;
   --surface-shadow:0 10px 26px rgba(62,47,30,.07);
 }
-html[data-color-theme="light"] body{
+html[data-color-theme="light"]:not(.christmas-theme) body{
   background:#f3f0f6;
   color:#29232f;
 }
-html[data-color-theme="light"].christmas-theme body{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme body{
   background:#f5f2eb;
   color:#29251f;
 }
-html[data-color-theme="light"] body:before{
+html[data-color-theme="light"]:not(.christmas-theme) body:before{
   background:
     radial-gradient(ellipse at 82% 4%,rgba(137,63,183,.075),transparent 34%),
     radial-gradient(ellipse at 3% 42%,rgba(112,70,153,.045),transparent 29%);
 }
-html[data-color-theme="light"].christmas-theme body:before{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme body:before{
   background:
     radial-gradient(ellipse at 82% 4%,rgba(164,38,52,.07),transparent 36%),
     radial-gradient(ellipse at 4% 42%,rgba(31,111,72,.055),transparent 30%),
     radial-gradient(ellipse at 50% 100%,rgba(193,145,67,.045),transparent 45%);
 }
-html[data-color-theme="light"] .site-header{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header{
   background:rgba(255,255,255,.96);
   color:#29232f;
   border-bottom:1px solid rgba(58,38,72,.12);
   box-shadow:0 5px 20px rgba(43,27,56,.055);
 }
-html[data-color-theme="light"].christmas-theme .site-header{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-header{
   background:rgba(255,253,248,.97);
   border-bottom-color:rgba(88,69,42,.15);
   box-shadow:0 5px 20px rgba(58,42,24,.055);
 }
-html[data-color-theme="light"] .brand,
-html[data-color-theme="light"] .brand>span,
-html[data-color-theme="light"] .main-nav>a,
-html[data-color-theme="light"] .site-header .menu-toggle{
+html[data-color-theme="light"]:not(.christmas-theme) .brand,
+html[data-color-theme="light"]:not(.christmas-theme) .brand>span,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a,
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .menu-toggle{
   color:#33283c;
 }
-html[data-color-theme="light"] .brand small,
-html[data-color-theme="light"] .main-nav>a{color:#65596d}
-html[data-color-theme="light"] .main-nav>a:hover,
-html[data-color-theme="light"] .main-nav>a.active:not(.nav-cta){color:#7428a4}
-html[data-color-theme="light"] .menu-toggle span{background:#382644}
-html[data-color-theme="light"].christmas-theme .brand small,
-html[data-color-theme="light"].christmas-theme .main-nav>a{color:#655b50}
-html[data-color-theme="light"].christmas-theme .main-nav>a:hover,
-html[data-color-theme="light"].christmas-theme .main-nav>a.active:not(.nav-cta){color:#8f2938}
-html[data-color-theme="light"] .site-header .main-nav{
+html[data-color-theme="light"]:not(.christmas-theme) .brand small,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a{color:#65596d}
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:hover,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#7428a4}
+html[data-color-theme="light"]:not(.christmas-theme) .menu-toggle span{background:#382644}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .brand small,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .main-nav>a{color:#655b50}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .main-nav>a:hover,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .main-nav>a.active:not(.nav-cta){color:#8f2938}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav{
   background:#fff;
   color:#29232f;
   border-color:rgba(58,38,72,.12);
 }
-html[data-color-theme="light"].christmas-theme .site-header .main-nav{background:#fffdf8;color:#29251f}
-html[data-color-theme="light"] .christmas-garland{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-header .main-nav{background:#fffdf8;color:#29251f}
+html[data-color-theme="light"]:not(.christmas-theme) .christmas-garland{
   color:#74582c;
   background:linear-gradient(90deg,#f1e8dc,#e8eee6 50%,#f1e8dc);
   border-bottom-color:rgba(135,104,57,.2);
   box-shadow:0 3px 12px rgba(58,42,24,.045);
 }
-html[data-color-theme="light"] .christmas-theme-control{
+html[data-color-theme="light"]:not(.christmas-theme) .christmas-theme-control{
   color:#514437;
   background:#fffdf8;
   border-color:rgba(135,104,57,.22);
 }
-html[data-color-theme="light"] .christmas-theme-control strong{color:#286443}
-html[data-color-theme="light"] .hero,
-html[data-color-theme="light"] .section,
-html[data-color-theme="light"] .community,
-html[data-color-theme="light"] .predictions-section{
+html[data-color-theme="light"]:not(.christmas-theme) .christmas-theme-control strong{color:#286443}
+html[data-color-theme="light"]:not(.christmas-theme) .hero,
+html[data-color-theme="light"]:not(.christmas-theme) .section,
+html[data-color-theme="light"]:not(.christmas-theme) .community,
+html[data-color-theme="light"]:not(.christmas-theme) .predictions-section{
   color:#29232f;
 }
-html[data-color-theme="light"] .hero h1,
-html[data-color-theme="light"] .section-heading h2,
-html[data-color-theme="light"] .community h2,
-html[data-color-theme="light"] .hero-lead{
+html[data-color-theme="light"]:not(.christmas-theme) .hero h1,
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2,
+html[data-color-theme="light"]:not(.christmas-theme) .community h2,
+html[data-color-theme="light"]:not(.christmas-theme) .hero-lead{
   color:#29232f;
 }
-html[data-color-theme="light"] .hero-description,
-html[data-color-theme="light"] .section-heading p,
-html[data-color-theme="light"] .section-intro,
-html[data-color-theme="light"] .community p{color:#655b6e}
-html[data-color-theme="light"] .hero-grid{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-description,
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading p,
+html[data-color-theme="light"]:not(.christmas-theme) .section-intro,
+html[data-color-theme="light"]:not(.christmas-theme) .community p{color:#655b6e}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-grid{
   opacity:.22;
   background-image:linear-gradient(rgba(107,67,133,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(107,67,133,.07) 1px,transparent 1px);
 }
-html[data-color-theme="light"] .hero-orbit{border-color:rgba(126,65,161,.18)}
-html[data-color-theme="light"] .floating-tag{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-orbit{border-color:rgba(126,65,161,.18)}
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag{
   background:rgba(255,255,255,.94);
   color:#33283c;
   border:1px solid rgba(58,38,72,.13);
   box-shadow:0 8px 22px rgba(43,27,56,.07);
 }
-html[data-color-theme="light"] .floating-tag small{color:#74677c}
-html[data-color-theme="light"].christmas-theme .floating-tag{
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag small{color:#74677c}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .floating-tag{
   background:rgba(255,253,248,.96);
   color:#29251f;
   border-color:rgba(88,69,42,.16);
 }
-html[data-color-theme="light"] .ticker{
+html[data-color-theme="light"]:not(.christmas-theme) .ticker{
   background:#e9e3ef;
   border-color:rgba(58,38,72,.1);
 }
-html[data-color-theme="light"].christmas-theme .ticker{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .ticker{
   background:linear-gradient(90deg,#f1e7e2,#e7eee6,#f1e7e2);
   border-color:rgba(88,69,42,.14);
 }
-html[data-color-theme="light"] .ticker-track span{color:#403447}
-html[data-color-theme="light"].christmas-theme .ticker-track span{color:#493e32}
-html[data-color-theme="light"] .news-card,
-html[data-color-theme="light"] .roster-card,
-html[data-color-theme="light"] .media-card,
-html[data-color-theme="light"] .video-card,
-html[data-color-theme="light"] .staff-card,
-html[data-color-theme="light"] .partner-card,
-html[data-color-theme="light"] .profile-panel,
-html[data-color-theme="light"] .profile-card,
-html[data-color-theme="light"] .admin-panel,
-html[data-color-theme="light"] .monitor-panel,
-html[data-color-theme="light"] .supporter-card,
-html[data-color-theme="light"] .shop-card,
-html[data-color-theme="light"] .match-filters-panel,
-html[data-color-theme="light"] .community-panel,
-html[data-color-theme="light"] .match-card,
-html[data-color-theme="light"] .match-row,
-html[data-color-theme="light"] .competition-card,
-html[data-color-theme="light"] .prediction-panel,
-html[data-color-theme="light"] .prediction-account,
-html[data-color-theme="light"] .prediction-profile-recovery,
-html[data-color-theme="light"] .recovery-restore-card,
-html[data-color-theme="light"] .prediction-rules>span,
-html[data-color-theme="light"] .prediction-guest-cta{
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#403447}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .ticker-track span{color:#493e32}
+html[data-color-theme="light"]:not(.christmas-theme) .news-card,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card,
+html[data-color-theme="light"]:not(.christmas-theme) .video-card,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme) .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme) .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme) .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-filters-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .community-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .match-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-row,
+html[data-color-theme="light"]:not(.christmas-theme) .competition-card,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-account,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-profile-recovery,
+html[data-color-theme="light"]:not(.christmas-theme) .recovery-restore-card,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-rules>span,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-guest-cta{
   background:#fff;
   background-image:none;
   color:#29232f;
   border-color:rgba(58,38,72,.14);
   box-shadow:0 8px 24px rgba(43,27,56,.055);
 }
-html[data-color-theme="light"].christmas-theme .news-card,
-html[data-color-theme="light"].christmas-theme .roster-card,
-html[data-color-theme="light"].christmas-theme .media-card,
-html[data-color-theme="light"].christmas-theme .video-card,
-html[data-color-theme="light"].christmas-theme .staff-card,
-html[data-color-theme="light"].christmas-theme .partner-card,
-html[data-color-theme="light"].christmas-theme .profile-panel,
-html[data-color-theme="light"].christmas-theme .profile-card,
-html[data-color-theme="light"].christmas-theme .admin-panel,
-html[data-color-theme="light"].christmas-theme .monitor-panel,
-html[data-color-theme="light"].christmas-theme .supporter-card,
-html[data-color-theme="light"].christmas-theme .shop-card,
-html[data-color-theme="light"].christmas-theme .match-filters-panel,
-html[data-color-theme="light"].christmas-theme .community-panel,
-html[data-color-theme="light"].christmas-theme .match-card,
-html[data-color-theme="light"].christmas-theme .match-row,
-html[data-color-theme="light"].christmas-theme .competition-card,
-html[data-color-theme="light"].christmas-theme .prediction-panel,
-html[data-color-theme="light"].christmas-theme .prediction-account,
-html[data-color-theme="light"].christmas-theme .prediction-profile-recovery,
-html[data-color-theme="light"].christmas-theme .recovery-restore-card,
-html[data-color-theme="light"].christmas-theme .prediction-rules>span,
-html[data-color-theme="light"].christmas-theme .prediction-guest-cta{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .news-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .media-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-filters-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .community-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-row,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .competition-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-panel,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-account,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-profile-recovery,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .recovery-restore-card,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-rules>span,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-guest-cta{
   background:#fffdf8;
   background-image:none;
   color:#29251f;
   border-color:rgba(88,69,42,.16);
   box-shadow:0 8px 24px rgba(58,42,24,.05);
 }
-html[data-color-theme="light"] .news-card p,
-html[data-color-theme="light"] .roster-card p,
-html[data-color-theme="light"] .media-card p,
-html[data-color-theme="light"] .video-body p,
-html[data-color-theme="light"] .staff-card p,
-html[data-color-theme="light"] .profile-panel p,
-html[data-color-theme="light"] .match-detail,
-html[data-color-theme="light"] .match-info,
-html[data-color-theme="light"] .match-note,
-html[data-color-theme="light"] .prediction-match-meta,
-html[data-color-theme="light"] .prediction-privacy,
-html[data-color-theme="light"] .prediction-footnote,
-html[data-color-theme="light"] .muted-label,
-html[data-color-theme="light"] .section-index{
+html[data-color-theme="light"]:not(.christmas-theme) .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel p,
+html[data-color-theme="light"]:not(.christmas-theme) .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme) .match-info,
+html[data-color-theme="light"]:not(.christmas-theme) .match-note,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-match-meta,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-privacy,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-footnote,
+html[data-color-theme="light"]:not(.christmas-theme) .muted-label,
+html[data-color-theme="light"]:not(.christmas-theme) .section-index{
   color:#655b6e;
 }
-html[data-color-theme="light"].christmas-theme .news-card p,
-html[data-color-theme="light"].christmas-theme .roster-card p,
-html[data-color-theme="light"].christmas-theme .media-card p,
-html[data-color-theme="light"].christmas-theme .video-body p,
-html[data-color-theme="light"].christmas-theme .staff-card p,
-html[data-color-theme="light"].christmas-theme .profile-panel p,
-html[data-color-theme="light"].christmas-theme .match-detail,
-html[data-color-theme="light"].christmas-theme .match-info,
-html[data-color-theme="light"].christmas-theme .match-note,
-html[data-color-theme="light"].christmas-theme .prediction-match-meta,
-html[data-color-theme="light"].christmas-theme .prediction-privacy,
-html[data-color-theme="light"].christmas-theme .prediction-footnote,
-html[data-color-theme="light"].christmas-theme .muted-label,
-html[data-color-theme="light"].christmas-theme .section-index{color:#6d6256}
-html[data-color-theme="light"] .next-match{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .profile-panel p,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-info,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .match-note,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-match-meta,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-privacy,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .prediction-footnote,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .muted-label,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .section-index{color:#6d6256}
+html[data-color-theme="light"]:not(.christmas-theme) .next-match{
   background:linear-gradient(120deg,#eee5f4,#fff 78%);
   color:#29232f;
   border-color:rgba(116,40,164,.2);
 }
-html[data-color-theme="light"].christmas-theme .next-match{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .next-match{
   background:linear-gradient(120deg,#f3e8df,#fffdf8 78%);
   color:#29251f;
   border-color:rgba(135,41,56,.2);
 }
-html[data-color-theme="light"] .rosters-section,
-html[data-color-theme="light"] .staff-section{
+html[data-color-theme="light"]:not(.christmas-theme) .rosters-section,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-section{
   background:linear-gradient(180deg,transparent,#ece6f1 20%,#ece6f1 80%,transparent);
 }
-html[data-color-theme="light"].christmas-theme .rosters-section,
-html[data-color-theme="light"].christmas-theme .staff-section{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .rosters-section,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .staff-section{
   background:linear-gradient(180deg,transparent,#eee9df 20%,#eee9df 80%,transparent);
 }
-html[data-color-theme="light"] .floating-tag,
-html[data-color-theme="light"] .countdown-unit,
-html[data-color-theme="light"] .video-thumb,
-html[data-color-theme="light"] .stat-box,
-html[data-color-theme="light"] .proof-item{
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag,
+html[data-color-theme="light"]:not(.christmas-theme) .countdown-unit,
+html[data-color-theme="light"]:not(.christmas-theme) .video-thumb,
+html[data-color-theme="light"]:not(.christmas-theme) .stat-box,
+html[data-color-theme="light"]:not(.christmas-theme) .proof-item{
   background:#eee8f3;
   color:#30223a;
   border-color:rgba(58,38,72,.14);
 }
-html[data-color-theme="light"].christmas-theme .floating-tag,
-html[data-color-theme="light"].christmas-theme .countdown-unit,
-html[data-color-theme="light"].christmas-theme .video-thumb,
-html[data-color-theme="light"].christmas-theme .stat-box,
-html[data-color-theme="light"].christmas-theme .proof-item{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .floating-tag,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .countdown-unit,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .video-thumb,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .stat-box,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .proof-item{
   background:#f0ece2;
   color:#302820;
   border-color:rgba(88,69,42,.15);
 }
-html[data-color-theme="light"] input,
-html[data-color-theme="light"] select,
-html[data-color-theme="light"] textarea{
+html[data-color-theme="light"]:not(.christmas-theme) input,
+html[data-color-theme="light"]:not(.christmas-theme) select,
+html[data-color-theme="light"]:not(.christmas-theme) textarea{
   background:#fff;
   color:#29232f;
   border-color:rgba(58,38,72,.2);
 }
-html[data-color-theme="light"].christmas-theme input,
-html[data-color-theme="light"].christmas-theme select,
-html[data-color-theme="light"].christmas-theme textarea{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme input,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme select,
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme textarea{
   background:#fffdf8;
   color:#29251f;
   border-color:rgba(88,69,42,.2);
 }
-html[data-color-theme="light"] input::placeholder,
-html[data-color-theme="light"] textarea::placeholder{color:#887d90;opacity:1}
-html[data-color-theme="light"] .button-ghost{
+html[data-color-theme="light"]:not(.christmas-theme) input::placeholder,
+html[data-color-theme="light"]:not(.christmas-theme) textarea::placeholder{color:#887d90;opacity:1}
+html[data-color-theme="light"]:not(.christmas-theme) .button-ghost{
   background:#fff;
   color:#493653;
   border-color:rgba(58,38,72,.22);
 }
-html[data-color-theme="light"].christmas-theme .button-ghost{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .button-ghost{
   background:#fffdf8;
   color:#514437;
   border-color:rgba(88,69,42,.22);
 }
-html[data-color-theme="light"] .site-footer{
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
   background:#e9e3ef;
   color:#403447;
   border-top-color:rgba(58,38,72,.12);
 }
-html[data-color-theme="light"].christmas-theme .site-footer{
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-footer{
   background:#eee9df;
   color:#493e32;
   border-top-color:rgba(88,69,42,.14);
 }
-html[data-color-theme="light"] .site-footer a{color:#70269f}
-html[data-color-theme="light"].christmas-theme .site-footer a{color:#8f2938}
-html[data-color-theme="light"] .blf-page-loader{background:#f3f0f6;color:#29232f}
-html[data-color-theme="light"].christmas-theme .blf-page-loader{background:#f5f2eb;color:#29251f}
-html[data-color-theme="light"] .blf-loader-ring{border-color:rgba(125,53,167,.14);border-top-color:#8c36b8;border-right-color:rgba(140,54,184,.5)}
-html[data-color-theme="light"].christmas-theme .blf-loader-ring{border-color:rgba(135,104,57,.16);border-top-color:#a53242;border-right-color:#286443}
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#70269f}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-footer a{color:#8f2938}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-page-loader{background:#f3f0f6;color:#29232f}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .blf-page-loader{background:#f5f2eb;color:#29251f}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{border-color:rgba(125,53,167,.14);border-top-color:#8c36b8;border-right-color:rgba(140,54,184,.5)}
+html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .blf-loader-ring{border-color:rgba(135,104,57,.16);border-top-color:#a53242;border-right-color:#286443}
 @media(max-width:760px){
-  html[data-color-theme="light"] .site-header .main-nav{background:#fff;color:#29232f}
-  html[data-color-theme="light"].christmas-theme .site-header .main-nav{background:#fffdf8;color:#29251f}
+  html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav{background:#fff;color:#29232f}
+  html[data-color-theme="light"]:not(.christmas-theme).christmas-theme .site-header .main-nav{background:#fffdf8;color:#29251f}
 }
 
 
 /* =========================================================
    BLFESPORT — FINITION FINALE DU MODE CLAIR SUR TOUT LE SITE
    ========================================================= */
-html[data-color-theme="light"]{
+html[data-color-theme="light"]:not(.christmas-theme){
   --bg:#f4f4f6;
   --panel:#ffffff;
   --panel2:#e9e9ee;
@@ -8531,166 +8531,166 @@ html[data-color-theme="light"]{
   --pink:#a64be0;
   --surface-shadow:0 10px 28px rgba(28,20,36,.075);
 }
-html[data-color-theme="light"] body{
+html[data-color-theme="light"]:not(.christmas-theme) body{
   background:#f4f4f6!important;
   color:#211c27!important;
 }
-html[data-color-theme="light"] body:before{
+html[data-color-theme="light"]:not(.christmas-theme) body:before{
   opacity:.45!important;
   background:
     radial-gradient(ellipse at 82% 7%,rgba(126,48,178,.055),transparent 34%),
     radial-gradient(ellipse at 5% 48%,rgba(75,62,91,.025),transparent 31%)!important;
 }
-html[data-color-theme="light"] .site-header{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header{
   min-height:74px;
   background:#fff!important;
   border-bottom:1px solid #e4e0e8!important;
   box-shadow:0 4px 18px rgba(30,22,38,.07)!important;
 }
-html[data-color-theme="light"] .brand,
-html[data-color-theme="light"] .brand>span{color:#211c27!important}
-html[data-color-theme="light"] .brand small,
-html[data-color-theme="light"] .main-nav>a{color:#514958!important}
-html[data-color-theme="light"] .main-nav>a:hover,
-html[data-color-theme="light"] .main-nav>a.active:not(.nav-cta){color:#7626ad!important}
-html[data-color-theme="light"] .nav-cta,
-html[data-color-theme="light"] .button-primary{
+html[data-color-theme="light"]:not(.christmas-theme) .brand,
+html[data-color-theme="light"]:not(.christmas-theme) .brand>span{color:#211c27!important}
+html[data-color-theme="light"]:not(.christmas-theme) .brand small,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a{color:#514958!important}
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:hover,
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#7626ad!important}
+html[data-color-theme="light"]:not(.christmas-theme) .nav-cta,
+html[data-color-theme="light"]:not(.christmas-theme) .button-primary{
   color:#fff!important;
   background:linear-gradient(115deg,#7020a8,#8b32c7 58%,#a34be0)!important;
   border:1px solid rgba(89,28,132,.18)!important;
   box-shadow:0 6px 18px rgba(104,35,153,.22)!important;
 }
-html[data-color-theme="light"] .nav-cta *,
-html[data-color-theme="light"] .button-primary *{color:#fff!important}
-html[data-color-theme="light"] .button-ghost{
+html[data-color-theme="light"]:not(.christmas-theme) .nav-cta *,
+html[data-color-theme="light"]:not(.christmas-theme) .button-primary *{color:#fff!important}
+html[data-color-theme="light"]:not(.christmas-theme) .button-ghost{
   color:#33283b!important;
   background:#fff!important;
   border:1px solid #d8d1df!important;
   box-shadow:0 3px 10px rgba(30,22,38,.035);
 }
-html[data-color-theme="light"] .hero{
+html[data-color-theme="light"]:not(.christmas-theme) .hero{
   background:linear-gradient(115deg,#f8f7fa 0%,#f0eef3 58%,#f7f6f8 100%)!important;
   color:#211c27!important;
 }
-html[data-color-theme="light"] .hero:before{
+html[data-color-theme="light"]:not(.christmas-theme) .hero:before{
   background:
     linear-gradient(132deg,transparent 0 8%,rgba(119,42,178,.075) 8.2% 10%,transparent 10.2% 18%),
     linear-gradient(312deg,transparent 0 12%,rgba(119,42,178,.065) 12.2% 14%,transparent 14.2% 25%),
     radial-gradient(ellipse at 76% 48%,rgba(128,54,183,.10),transparent 52%)!important;
 }
-html[data-color-theme="light"] .hero:after{
+html[data-color-theme="light"]:not(.christmas-theme) .hero:after{
   opacity:.17!important;
 }
-html[data-color-theme="light"] .hero h1{color:#211c27!important}
-html[data-color-theme="light"] .hero h1 span{
+html[data-color-theme="light"]:not(.christmas-theme) .hero h1{color:#211c27!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero h1 span{
   color:#8128bd!important;
   -webkit-text-stroke-color:#8128bd!important;
   text-shadow:none!important;
 }
-html[data-color-theme="light"] .hero-lead{color:#302738!important}
-html[data-color-theme="light"] .hero-description,
-html[data-color-theme="light"] .section-heading p,
-html[data-color-theme="light"] .section-intro,
-html[data-color-theme="light"] .community p{color:#5d5664!important}
-html[data-color-theme="light"] .eyebrow,
-html[data-color-theme="light"] .match-kicker{color:#7626ad!important}
-html[data-color-theme="light"] .hero-orbit{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-lead{color:#302738!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-description,
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading p,
+html[data-color-theme="light"]:not(.christmas-theme) .section-intro,
+html[data-color-theme="light"]:not(.christmas-theme) .community p{color:#5d5664!important}
+html[data-color-theme="light"]:not(.christmas-theme) .eyebrow,
+html[data-color-theme="light"]:not(.christmas-theme) .match-kicker{color:#7626ad!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-orbit{
   border-color:rgba(112,38,166,.30)!important;
   box-shadow:0 0 0 1px rgba(112,38,166,.06),0 0 42px rgba(112,38,166,.055)!important;
 }
-html[data-color-theme="light"] .hero-grid{opacity:.13!important}
-html[data-color-theme="light"] .floating-tag{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-grid{opacity:.13!important}
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag{
   background:#fff!important;
   color:#29222f!important;
   border:1px solid #ded7e4!important;
   box-shadow:0 8px 22px rgba(28,20,36,.09)!important;
 }
-html[data-color-theme="light"] .floating-tag small{color:#665c6d!important}
-html[data-color-theme="light"] .ticker{
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag small{color:#665c6d!important}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker{
   background:#e8e5eb!important;
   border-top:1px solid #d9d4df!important;
   border-bottom:1px solid #d9d4df!important;
 }
-html[data-color-theme="light"] .ticker-track span{color:#302738!important}
-html[data-color-theme="light"] .ticker-track b{color:#8128bd!important}
-html[data-color-theme="light"] .section,
-html[data-color-theme="light"] .community,
-html[data-color-theme="light"] .predictions-section{color:#211c27!important}
-html[data-color-theme="light"] .section-heading h2,
-html[data-color-theme="light"] .community h2{color:#211c27!important}
-html[data-color-theme="light"] .section-heading h2 span,
-html[data-color-theme="light"] .community h2 span{color:#8128bd!important}
-html[data-color-theme="light"] .news-card,
-html[data-color-theme="light"] .roster-card,
-html[data-color-theme="light"] .media-card,
-html[data-color-theme="light"] .video-card,
-html[data-color-theme="light"] .staff-card,
-html[data-color-theme="light"] .partner-card,
-html[data-color-theme="light"] .profile-panel,
-html[data-color-theme="light"] .profile-card,
-html[data-color-theme="light"] .admin-panel,
-html[data-color-theme="light"] .monitor-panel,
-html[data-color-theme="light"] .supporter-card,
-html[data-color-theme="light"] .shop-card,
-html[data-color-theme="light"] .match-filters-panel,
-html[data-color-theme="light"] .community-panel,
-html[data-color-theme="light"] .match-card,
-html[data-color-theme="light"] .match-row,
-html[data-color-theme="light"] .competition-card,
-html[data-color-theme="light"] .prediction-panel,
-html[data-color-theme="light"] .prediction-account,
-html[data-color-theme="light"] .prediction-profile-recovery,
-html[data-color-theme="light"] .recovery-restore-card,
-html[data-color-theme="light"] .prediction-rules>span,
-html[data-color-theme="light"] .prediction-guest-cta{
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#302738!important}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track b{color:#8128bd!important}
+html[data-color-theme="light"]:not(.christmas-theme) .section,
+html[data-color-theme="light"]:not(.christmas-theme) .community,
+html[data-color-theme="light"]:not(.christmas-theme) .predictions-section{color:#211c27!important}
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2,
+html[data-color-theme="light"]:not(.christmas-theme) .community h2{color:#211c27!important}
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2 span,
+html[data-color-theme="light"]:not(.christmas-theme) .community h2 span{color:#8128bd!important}
+html[data-color-theme="light"]:not(.christmas-theme) .news-card,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card,
+html[data-color-theme="light"]:not(.christmas-theme) .video-card,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme) .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme) .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme) .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-filters-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .community-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .match-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-row,
+html[data-color-theme="light"]:not(.christmas-theme) .competition-card,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-account,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-profile-recovery,
+html[data-color-theme="light"]:not(.christmas-theme) .recovery-restore-card,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-rules>span,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-guest-cta{
   background:#fff!important;
   background-image:none!important;
   color:#29232f!important;
   border-color:#e2dce7!important;
   box-shadow:0 8px 24px rgba(28,20,36,.055)!important;
 }
-html[data-color-theme="light"] .next-match{
+html[data-color-theme="light"]:not(.christmas-theme) .next-match{
   background:linear-gradient(120deg,#eee8f3,#fff 78%)!important;
   color:#29232f!important;
   border-color:#d8c8e4!important;
 }
-html[data-color-theme="light"] .news-card p,
-html[data-color-theme="light"] .roster-card p,
-html[data-color-theme="light"] .media-card p,
-html[data-color-theme="light"] .video-body p,
-html[data-color-theme="light"] .staff-card p,
-html[data-color-theme="light"] .profile-panel p,
-html[data-color-theme="light"] .match-detail,
-html[data-color-theme="light"] .match-info,
-html[data-color-theme="light"] .match-note,
-html[data-color-theme="light"] .prediction-match-meta,
-html[data-color-theme="light"] .prediction-privacy,
-html[data-color-theme="light"] .prediction-footnote{color:#5e5865!important}
-html[data-color-theme="light"] input,
-html[data-color-theme="light"] select,
-html[data-color-theme="light"] textarea{
+html[data-color-theme="light"]:not(.christmas-theme) .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .video-body p,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card p,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel p,
+html[data-color-theme="light"]:not(.christmas-theme) .match-detail,
+html[data-color-theme="light"]:not(.christmas-theme) .match-info,
+html[data-color-theme="light"]:not(.christmas-theme) .match-note,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-match-meta,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-privacy,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-footnote{color:#5e5865!important}
+html[data-color-theme="light"]:not(.christmas-theme) input,
+html[data-color-theme="light"]:not(.christmas-theme) select,
+html[data-color-theme="light"]:not(.christmas-theme) textarea{
   color:#29232f!important;
   background:#fff!important;
   border-color:#d8d1df!important;
 }
-html[data-color-theme="light"] input::placeholder,
-html[data-color-theme="light"] textarea::placeholder{color:#77707d!important;opacity:1}
-html[data-color-theme="light"] .site-footer{
+html[data-color-theme="light"]:not(.christmas-theme) input::placeholder,
+html[data-color-theme="light"]:not(.christmas-theme) textarea::placeholder{color:#77707d!important;opacity:1}
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
   background:#e9e6ed!important;
   color:#39313f!important;
   border-top:1px solid #d9d3df!important;
 }
-html[data-color-theme="light"] .site-footer a{color:#7020a8!important}
-html[data-color-theme="light"] .christmas-theme-control-wrap{color:#33283b}
-html[data-color-theme="light"] .christmas-theme-control{
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#7020a8!important}
+html[data-color-theme="light"]:not(.christmas-theme) .christmas-theme-control-wrap{color:#33283b}
+html[data-color-theme="light"]:not(.christmas-theme) .christmas-theme-control{
   background:#fff!important;
   color:#403647!important;
   border:1px solid #ded7e4!important;
   box-shadow:0 4px 14px rgba(28,20,36,.06);
 }
-html[data-color-theme="light"] .blf-page-loader{background:#f4f4f6!important;color:#211c27!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-page-loader{background:#f4f4f6!important;color:#211c27!important}
 @media(max-width:760px){
-  html[data-color-theme="light"] .site-header .main-nav{
+  html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav{
     background:#fff!important;
     color:#211c27!important;
     border-color:#e2dce7!important;
@@ -8702,7 +8702,7 @@ html[data-color-theme="light"] .blf-page-loader{background:#f4f4f6!important;col
    BLFESPORT — CORRECTION CIBLÉE DU MODE CLAIR
    Ajustements issus du contrôle visuel de la page d'accueil.
    ========================================================= */
-html[data-color-theme="light"]{
+html[data-color-theme="light"]:not(.christmas-theme){
   --bg:#f1f1f3;
   --panel:#ffffff;
   --panel2:#e8e8ec;
@@ -8713,131 +8713,131 @@ html[data-color-theme="light"]{
   --purple2:#69209d;
   --silver:#5d5762;
 }
-html[data-color-theme="light"] body{
+html[data-color-theme="light"]:not(.christmas-theme) body{
   background:#f1f1f3!important;
   color:#211d25!important;
 }
 /* Header : liens lisibles et CTA réellement blanc sur violet */
-html[data-color-theme="light"] .site-header{background:#fff!important}
-html[data-color-theme="light"] .site-header .main-nav>a:not(.nav-cta){color:#48414d!important}
-html[data-color-theme="light"] .site-header .main-nav>a.active:not(.nav-cta),
-html[data-color-theme="light"] .site-header .main-nav>a:hover:not(.nav-cta){color:#7626ad!important}
-html[data-color-theme="light"] .site-header .main-nav .nav-cta,
-html[data-color-theme="light"] .site-header .main-nav .nav-cta:visited{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header{background:#fff!important}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a:not(.nav-cta){color:#48414d!important}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a.active:not(.nav-cta),
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav>a:hover:not(.nav-cta){color:#7626ad!important}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav .nav-cta,
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav .nav-cta:visited{
   color:#fff!important;
   background:linear-gradient(110deg,#7020a8,#8b32c7)!important;
   border:1px solid #7020a8!important;
   box-shadow:0 5px 15px rgba(112,32,168,.2)!important;
 }
-html[data-color-theme="light"] .site-header .main-nav .nav-cta *,
-html[data-color-theme="light"] .site-header .main-nav .nav-cta span,
-html[data-color-theme="light"] .site-header .main-nav .nav-cta svg{color:#fff!important;fill:currentColor!important}
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav .nav-cta *,
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav .nav-cta span,
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .main-nav .nav-cta svg{color:#fff!important;fill:currentColor!important}
 /* Hero : conserve la vraie identité du titre (seconde ligne en contour) */
-html[data-color-theme="light"] .hero{
+html[data-color-theme="light"]:not(.christmas-theme) .hero{
   background:linear-gradient(120deg,#f7f7f8 0%,#f0eff2 54%,#f6f5f7 100%)!important;
   color:#211d25!important;
 }
-html[data-color-theme="light"] .hero h1{color:#211d25!important}
-html[data-color-theme="light"] .hero h1 span{
+html[data-color-theme="light"]:not(.christmas-theme) .hero h1{color:#211d25!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero h1 span{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
   -webkit-text-stroke:2px #923bd0!important;
   text-shadow:none!important;
 }
-html[data-color-theme="light"] .hero-lead{color:#29232e!important}
-html[data-color-theme="light"] .hero-description{color:#57515d!important}
-html[data-color-theme="light"] .hero .button-primary,
-html[data-color-theme="light"] .hero .button-primary *,
-html[data-color-theme="light"] .hero .button-primary:visited{color:#fff!important}
-html[data-color-theme="light"] .hero .button-primary{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-lead{color:#29232e!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-description{color:#57515d!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero .button-primary,
+html[data-color-theme="light"]:not(.christmas-theme) .hero .button-primary *,
+html[data-color-theme="light"]:not(.christmas-theme) .hero .button-primary:visited{color:#fff!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero .button-primary{
   background:linear-gradient(110deg,#7020a8,#9134ce)!important;
   border:1px solid #7020a8!important;
 }
-html[data-color-theme="light"] .hero .button-ghost{
+html[data-color-theme="light"]:not(.christmas-theme) .hero .button-ghost{
   background:#fff!important;color:#302837!important;border:1px solid #d5d0da!important;
 }
 /* Visuel du logo : aucun panneau rectangulaire ajouté derrière */
-html[data-color-theme="light"] .hero-visual{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-visual{
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
 }
-html[data-color-theme="light"] .hero-logo-frame{background:transparent!important}
-html[data-color-theme="light"] .hero-logo-frame img{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-logo-frame{background:transparent!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-logo-frame img{
   filter:drop-shadow(0 12px 24px rgba(70,35,94,.20))!important;
 }
-html[data-color-theme="light"] .logo-glow{
+html[data-color-theme="light"]:not(.christmas-theme) .logo-glow{
   background:radial-gradient(ellipse at center,rgba(142,55,198,.22),rgba(142,55,198,.08) 42%,transparent 72%)!important;
   opacity:.72!important;
 }
-html[data-color-theme="light"] .hero-logo-frame:before{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-logo-frame:before{
   border-color:rgba(125,43,177,.42)!important;
   box-shadow:0 0 32px rgba(125,43,177,.10),inset 0 0 24px rgba(125,43,177,.045)!important;
 }
-html[data-color-theme="light"] .hero-orbit{border-color:rgba(108,43,153,.32)!important}
-html[data-color-theme="light"] .hero-grid{
+html[data-color-theme="light"]:not(.christmas-theme) .hero-orbit{border-color:rgba(108,43,153,.32)!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-grid{
   opacity:.09!important;
   background-image:linear-gradient(rgba(86,55,105,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(86,55,105,.09) 1px,transparent 1px)!important;
 }
-html[data-color-theme="light"] .floating-tag{
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag{
   background:#fff!important;color:#29232f!important;
   border:1px solid #ddd7e3!important;
   box-shadow:0 8px 20px rgba(35,25,45,.09)!important;
 }
-html[data-color-theme="light"] .floating-tag small{color:#655c6b!important}
-html[data-color-theme="light"] .hero-proof .proof-item{background:transparent!important;box-shadow:none!important}
-html[data-color-theme="light"] .hero-proof .proof-item strong{color:#29232f!important}
-html[data-color-theme="light"] .hero-proof .proof-item span{color:#625a68!important}
+html[data-color-theme="light"]:not(.christmas-theme) .floating-tag small{color:#655c6b!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-proof .proof-item{background:transparent!important;box-shadow:none!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-proof .proof-item strong{color:#29232f!important}
+html[data-color-theme="light"]:not(.christmas-theme) .hero-proof .proof-item span{color:#625a68!important}
 /* Bandeau intermédiaire : séparation nette, pas de voile pastel */
-html[data-color-theme="light"] .ticker{
+html[data-color-theme="light"]:not(.christmas-theme) .ticker{
   background:#e7e5e9!important;
   border-top:1px solid #d6d2da!important;
   border-bottom:1px solid #d6d2da!important;
 }
-html[data-color-theme="light"] .ticker-track span{color:#332d38!important}
-html[data-color-theme="light"] .ticker-track b{color:#8128bd!important}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#332d38!important}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track b{color:#8128bd!important}
 /* Sections et cartes : blanc/gris neutre, contrastes constants */
-html[data-color-theme="light"] .section,
-html[data-color-theme="light"] .community,
-html[data-color-theme="light"] .predictions-section{background-color:transparent;color:#211d25}
-html[data-color-theme="light"] .section-heading h2,
-html[data-color-theme="light"] .community h2{color:#211d25!important}
-html[data-color-theme="light"] .section-heading h2 span,
-html[data-color-theme="light"] .community h2 span{color:#8128bd!important}
-html[data-color-theme="light"] .news-card,
-html[data-color-theme="light"] .roster-card,
-html[data-color-theme="light"] .media-card,
-html[data-color-theme="light"] .video-card,
-html[data-color-theme="light"] .staff-card,
-html[data-color-theme="light"] .partner-card,
-html[data-color-theme="light"] .profile-panel,
-html[data-color-theme="light"] .profile-card,
-html[data-color-theme="light"] .admin-panel,
-html[data-color-theme="light"] .monitor-panel,
-html[data-color-theme="light"] .supporter-card,
-html[data-color-theme="light"] .shop-card,
-html[data-color-theme="light"] .match-filters-panel,
-html[data-color-theme="light"] .community-panel,
-html[data-color-theme="light"] .match-card,
-html[data-color-theme="light"] .match-row,
-html[data-color-theme="light"] .competition-card,
-html[data-color-theme="light"] .prediction-panel{
+html[data-color-theme="light"]:not(.christmas-theme) .section,
+html[data-color-theme="light"]:not(.christmas-theme) .community,
+html[data-color-theme="light"]:not(.christmas-theme) .predictions-section{background-color:transparent;color:#211d25}
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2,
+html[data-color-theme="light"]:not(.christmas-theme) .community h2{color:#211d25!important}
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2 span,
+html[data-color-theme="light"]:not(.christmas-theme) .community h2 span{color:#8128bd!important}
+html[data-color-theme="light"]:not(.christmas-theme) .news-card,
+html[data-color-theme="light"]:not(.christmas-theme) .roster-card,
+html[data-color-theme="light"]:not(.christmas-theme) .media-card,
+html[data-color-theme="light"]:not(.christmas-theme) .video-card,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-card,
+html[data-color-theme="light"]:not(.christmas-theme) .partner-card,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-card,
+html[data-color-theme="light"]:not(.christmas-theme) .admin-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .monitor-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .supporter-card,
+html[data-color-theme="light"]:not(.christmas-theme) .shop-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-filters-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .community-panel,
+html[data-color-theme="light"]:not(.christmas-theme) .match-card,
+html[data-color-theme="light"]:not(.christmas-theme) .match-row,
+html[data-color-theme="light"]:not(.christmas-theme) .competition-card,
+html[data-color-theme="light"]:not(.christmas-theme) .prediction-panel{
   background:#fff!important;color:#29232f!important;
   border-color:#ded9e2!important;
   box-shadow:0 7px 22px rgba(32,24,40,.055)!important;
 }
-html[data-color-theme="light"] .site-footer{
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
   background:#e8e6eb!important;color:#39323f!important;border-top:1px solid #d7d2dc!important;
 }
-html[data-color-theme="light"] input,
-html[data-color-theme="light"] select,
-html[data-color-theme="light"] textarea{
+html[data-color-theme="light"]:not(.christmas-theme) input,
+html[data-color-theme="light"]:not(.christmas-theme) select,
+html[data-color-theme="light"]:not(.christmas-theme) textarea{
   background:#fff!important;color:#29232f!important;border-color:#d5cfdb!important;
 }
 
 
 /* BLFESPORT — FINITION MODE CLAIR : HERO PLEINE LARGEUR + LOGO HEADER */
-html[data-color-theme="light"] .hero{
+html[data-color-theme="light"]:not(.christmas-theme) .hero{
   width:100%!important;
   max-width:none!important;
   margin-left:0!important;
@@ -8847,7 +8847,7 @@ html[data-color-theme="light"] .hero{
   background:transparent!important;
   overflow:visible!important;
 }
-html[data-color-theme="light"] .hero:before{
+html[data-color-theme="light"]:not(.christmas-theme) .hero:before{
   left:50%!important;
   right:auto!important;
   width:100vw!important;
@@ -8859,7 +8859,7 @@ html[data-color-theme="light"] .hero:before{
     radial-gradient(ellipse at 70% 48%,rgba(128,54,183,.075),transparent 52%),
     linear-gradient(120deg,#f6f6f7 0%,#efedf2 54%,#f5f4f6 100%)!important;
 }
-html[data-color-theme="light"] .site-header .brand img{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .brand img{
   width:60px!important;
   height:60px!important;
   flex:0 0 60px!important;
@@ -8871,21 +8871,21 @@ html[data-color-theme="light"] .site-header .brand img{
   visibility:visible!important;
   background:transparent!important;
 }
-html[data-color-theme="light"] .site-header .brand{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .brand{
   gap:9px!important;
 }
 @media(max-width:520px){
-  html[data-color-theme="light"] .site-header .brand img{
+  html[data-color-theme="light"]:not(.christmas-theme) .site-header .brand img{
     width:48px!important;height:48px!important;flex-basis:48px!important;
   }
-  html[data-color-theme="light"] .hero{
+  html[data-color-theme="light"]:not(.christmas-theme) .hero{
     padding-left:20px!important;padding-right:20px!important;
   }
 }
 
 
 /* MODE CLAIR — logo BLF en noir, mode sombre inchangé */
-html[data-color-theme="light"] .site-header .brand img{
+html[data-color-theme="light"]:not(.christmas-theme) .site-header .brand img{
   filter:brightness(0) saturate(100%)!important;
   opacity:1!important;
 }
@@ -8904,8 +8904,8 @@ html:not([data-color-theme="light"]) .site-header .brand img{
   vertical-align:middle;margin-right:8px;flex:0 0 auto;
 }
 .discord-footer-logo-light{display:none}
-html[data-color-theme="light"] .discord-footer-logo-light{display:inline-block}
-html[data-color-theme="light"] .discord-footer-logo-dark{display:none}
+html[data-color-theme="light"]:not(.christmas-theme) .discord-footer-logo-light{display:inline-block}
+html[data-color-theme="light"]:not(.christmas-theme) .discord-footer-logo-dark{display:none}
 html:not([data-color-theme="light"]) .discord-footer-logo-dark{display:inline-block}
 
 
@@ -9036,3 +9036,11 @@ html.christmas-theme .blf-page-loader{background:#08140e!important;color:#f5eee0
     border-color:rgba(218,184,113,.25)!important;
   }
 }
+
+
+/* NOËL : logos identiques quel que soit le thème clair/sombre */
+html.christmas-theme .site-header .brand img{
+  filter:brightness(0) invert(1)!important;
+}
+html.christmas-theme .discord-footer-logo-light{display:none!important}
+html.christmas-theme .discord-footer-logo-dark{display:inline-block!important}
