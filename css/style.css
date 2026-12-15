@@ -9480,3 +9480,39 @@ html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-resu
   color:#33283b!important;
 }
 
+/* MODE CLAIR — même pastille violette claire pour tous les logos des matchs d'accueil */
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsSection .home-result-team--blf>img[data-blf-theme-logo],
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-team--blf>img[data-blf-theme-logo]{
+  box-sizing:border-box!important;
+  padding:7px!important;
+  border:1px solid #d9bce9!important;
+  border-radius:50%!important;
+  background:#f2e8f8!important;
+  object-fit:contain!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsSection .home-result-opponent-logo-button,
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-opponent-logo-button{
+  box-sizing:border-box!important;
+  border:1px solid #d9bce9!important;
+  border-radius:50%!important;
+  background:#f2e8f8!important;
+  box-shadow:inset 0 0 0 1px rgba(135,51,185,.04)!important;
+  overflow:hidden!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsSection .home-result-opponent-logo-button img,
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-opponent-logo-button img{
+  box-sizing:border-box!important;
+  padding:6px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  object-fit:contain!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsSection .home-result-opponent-logo-button .home-result-monogram,
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-opponent-logo-button .home-result-monogram{
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  color:#762ba5!important;
+}
+
