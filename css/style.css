@@ -9151,3 +9151,127 @@ html.christmas-theme .blf-user-avatar.has-photo{
   background-position:center!important;
   background-repeat:no-repeat!important;
 }
+
+
+/* MODE CLAIR — finitions violettes BLF : pronostics, résultats, rosters, actualités */
+html[data-color-theme="light"]:not(.christmas-theme){
+  --purple:#8b35bd;--purple2:#63218f;--pink:#b66be0;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-main,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-side,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard-content,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-account,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-recovery,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-guest-cta{
+  background:#fff!important;background-image:none!important;color:#302638!important;
+  border:1px solid #e1d3eb!important;border-radius:11px!important;
+  box-shadow:0 7px 22px rgba(67,35,86,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-panel-heading h3,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-name strong,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-team-choice strong{color:#302638!important}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-panel-heading small,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-number,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-points{color:#8430b6!important}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rules>span,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-match-card,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-row{
+  background:#fff!important;color:#554b5e!important;border:1px solid #e4d8ec!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-match-card.is-selected,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-row.is-top{
+  background:#f8f0fc!important;border-color:#a85bd0!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-team-choice,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-team-choice.opponent{
+  background:#fff!important;color:#302638!important;border:1px solid #e1d3eb!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-team-choice:hover:not(:disabled),
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-team-choice.is-selected{
+  background:#f5eafa!important;border-color:#8733b9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-match-meta,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-match-bottom,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-privacy,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-footnote,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-name small{color:#716778!important}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard-more,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard-toggle,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-account-toggle{
+  color:#762ba5!important;background:#f5eafa!important;border:1px solid #ddc3eb!important;
+}
+
+/* Résultats */
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-card{
+  background:linear-gradient(145deg,#fff,#fbf8fd)!important;color:#292330!important;
+  border:1px solid #e2d6eb!important;border-radius:12px!important;
+  box-shadow:0 7px 22px rgba(67,35,86,.07)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-card:before{
+  background:linear-gradient(90deg,transparent,#8733b9 24%,#c18bdd 50%,#8733b9 76%,transparent)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-competition,
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-team strong{color:#33283b!important}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-score{
+  background:#f3e7fa!important;border:1px solid #ddc5eb!important;color:#742ba4!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-footer{color:#716778!important;border-top:1px solid #eee5f2!important}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-roster{color:#7730a5!important;background:#f4eafa!important}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-status.win{color:#187448!important;background:#eaf7ef!important}
+html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-result-status.loss{color:#a83242!important;background:#fff0f1!important}
+
+/* Rosters et cartes joueurs */
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-card{
+  background:linear-gradient(145deg,#fff,#fbf8fd)!important;color:#292330!important;
+  border:1px solid #e2d6eb!important;box-shadow:0 7px 22px rgba(67,35,86,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-card h3,
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-card>p{color:#33283b!important}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-subtitle,
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-foot{color:#796783!important}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-emblem,
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-status,
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .roster-game{
+  color:#762ba5!important;background:#f3e8fa!important;border:1px solid #ddc6eb!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .players-wrap{
+  background:#f7f3fa!important;color:#33283b!important;border:1px solid #e6dceb!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .players-wrap h4{color:#762ba5!important;border-color:#e5d8ed!important}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .player-chip{
+  background:#fff!important;color:#302638!important;border:1px solid #e3d8e9!important;
+  border-left:3px solid #8733b9!important;box-shadow:0 2px 8px rgba(67,35,86,.045)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .player-chip strong{color:#302638!important}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .player-chip small{color:#796d80!important}
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .player-chip-clickable:hover,
+html[data-color-theme="light"]:not(.christmas-theme) #rosterGrid .player-chip-clickable:focus-visible{
+  background:#f8effd!important;border-color:#c49bd9!important;border-left-color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .team-features .page-feature{
+  background:linear-gradient(145deg,#fff,#f8f3fb)!important;color:#302638!important;
+  border:1px solid #e2d6eb!important;box-shadow:0 6px 20px rgba(67,35,86,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .team-features .page-feature h3,
+html[data-color-theme="light"]:not(.christmas-theme) .team-features .page-feature p{color:#302638!important}
+
+/* Actualités : titres et textes lisibles */
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-card{
+  background:linear-gradient(145deg,#fff,#fbf8fd)!important;color:#292330!important;
+  border:1px solid #e2d6eb!important;box-shadow:0 7px 22px rgba(67,35,86,.055)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-card h3{
+  color:#292330!important;-webkit-text-fill-color:#292330!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-card p,
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-bottom{color:#62586a!important}
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-meta,
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .category-pill,
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-arrow{color:#762ba5!important}
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .category-pill,
+html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-arrow{background:#f4eafa!important;border-color:#e0cbed!important}
+
+/* Accents violets visibles en mode Clair */
+html[data-color-theme="light"]:not(.christmas-theme) .eyebrow,
+html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2 span,
+html[data-color-theme="light"]:not(.christmas-theme) .section-index{color:#8733b9!important}
