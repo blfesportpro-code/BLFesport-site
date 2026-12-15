@@ -9061,3 +9061,21 @@ html.christmas-theme .site-header .brand img{
 }
 html.christmas-theme .discord-footer-logo-light{display:none!important}
 html.christmas-theme .discord-footer-logo-dark{display:inline-block!important}
+
+
+/* Bouton rapide Noël — présent sur toutes les pages */
+.blf-christmas-quick-toggle{
+  position:fixed!important;right:22px!important;bottom:22px!important;z-index:90!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:46px!important;padding:0 17px!important;border:1px solid rgba(218,184,112,.58)!important;
+  border-radius:999px!important;background:linear-gradient(115deg,#702432,#174b35)!important;
+  color:#fff8e9!important;font:800 11px Inter,Arial,sans-serif!important;letter-spacing:.35px!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.28)!important;cursor:pointer!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.blf-christmas-quick-toggle:hover{transform:translateY(-2px)!important;box-shadow:0 11px 30px rgba(0,0,0,.36)!important}
+.blf-christmas-quick-toggle.is-enabled{border-color:#d8bd7d!important;background:linear-gradient(115deg,#174b35,#702432)!important}
+.blf-christmas-quick-toggle span:first-child{font-size:17px!important;line-height:1!important}
+@media(max-width:600px){
+  .blf-christmas-quick-toggle{right:12px!important;bottom:12px!important;min-height:43px!important;padding:0 14px!important}
+}
