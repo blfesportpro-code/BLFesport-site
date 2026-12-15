@@ -9431,3 +9431,39 @@ html[data-color-theme="light"]:not(.christmas-theme) main>.section-wrap.section-
   background:#7020a8!important;
   border-color:#7020a8!important;
 }
+
+
+/* LOGOS BLF DANS LES MATCHS — taille réduite sans toucher aux logos adverses */
+#matchList .match-team-logo img[data-blf-theme-logo]{
+  width:72%!important;
+  height:72%!important;
+  padding:0!important;
+  transform:none!important;
+}
+#homeResultsSection .home-result-team--blf img[data-blf-theme-logo]{
+  width:48px!important;
+  height:48px!important;
+  flex:0 0 48px!important;
+}
+#homeResultsGrid .home-result-team--blf img[data-blf-theme-logo]{
+  width:42px!important;
+  height:42px!important;
+  flex:0 0 42px!important;
+}
+.opponent-history-team-blf img[data-blf-theme-logo]{
+  width:46px!important;
+  height:46px!important;
+}
+@media(max-width:760px){
+  #homeResultsSection .home-result-team--blf img[data-blf-theme-logo]{
+    width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+  }
+}
+@media(max-width:560px){
+  .opponent-history-team-blf img[data-blf-theme-logo]{
+    width:38px!important;
+    height:38px!important;
+  }
+}
