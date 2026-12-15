@@ -8889,3 +8889,10 @@ html[data-color-theme="light"] .site-header .brand img{
   filter:brightness(0) saturate(100%)!important;
   opacity:1!important;
 }
+
+
+/* Logo BLF header : noir en clair, blanc par défaut et en sombre */
+html:not([data-color-theme="light"]) .site-header .brand img{
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+}
