@@ -9091,3 +9091,14 @@ html[data-theme-choice="christmas"] .site-footer .footer-brand img{
   filter:brightness(0) invert(1)!important;
   opacity:1!important;
 }
+
+
+/* ICONE DISCORD SUR LES BOUTONS D'ACTION */
+.button .discord-button-icon{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  flex:0 0 18px;
+  vertical-align:middle;
+  color:currentColor;
+}
