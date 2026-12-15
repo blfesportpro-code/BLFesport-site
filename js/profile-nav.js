@@ -16,11 +16,13 @@
     const {data}=await client.from("profiles").select("pseudo,avatar_url").eq("id",user.id).maybeSingle();
     if(data?.avatar_url){
       label.textContent="";
+      link.classList.add("has-photo");
       link.style.setProperty("--profile-avatar-image",'url("'+data.avatar_url.replace(/["\\]/g,"")+'")');
       link.style.backgroundImage='url("'+data.avatar_url.replace(/["\\]/g,"")+'")';
       link.style.backgroundSize="cover";
       link.style.backgroundPosition="center";
     }else{
+      link.classList.remove("has-photo");
       link.style.backgroundImage="";
       label.textContent=(data?.pseudo||user.email||"BLF").trim().slice(0,2).toUpperCase();
     }
