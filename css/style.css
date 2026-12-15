@@ -9167,12 +9167,12 @@ html[data-color-theme="light"]:not(.christmas-theme){
   --muted:#596675!important;
   --line:rgba(35,52,70,.16)!important;
   --silver:#596675!important;
-  --purple:#245f96!important;
-  --purple2:#174b78!important;
-  --pink:#4b83b6!important;
+  --purple:#8128bd!important;
+  --purple2:#69209d!important;
+  --pink:#a64be0!important;
   --surface-shadow:0 8px 24px rgba(28,43,59,.07)!important;
-  --light-accent:#245f96!important;
-  --light-accent-dark:#174b78!important;
+  --light-accent:#8128bd!important;
+  --light-accent-dark:#69209d!important;
   --light-border:#d9e1e9!important;
   --light-text:#202a35!important;
   --light-muted:#596675!important;
@@ -9185,8 +9185,8 @@ html[data-color-theme="light"]:not(.christmas-theme) body:before{
   opacity:0!important;
   background:none!important;
 }
-html[data-color-theme="light"]:not(.christmas-theme) a{color:#245f96}
-html[data-color-theme="light"]:not(.christmas-theme) a:hover{color:#174b78}
+html[data-color-theme="light"]:not(.christmas-theme) a{color:#8128bd}
+html[data-color-theme="light"]:not(.christmas-theme) a:hover{color:#69209d}
 html[data-color-theme="light"]:not(.christmas-theme) .site-header{
   background:rgba(255,255,255,.97)!important;
   border-bottom:1px solid #dfe5eb!important;
@@ -9197,21 +9197,21 @@ html[data-color-theme="light"]:not(.christmas-theme) .brand>span{color:#202a35!i
 html[data-color-theme="light"]:not(.christmas-theme) .brand small,
 html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:not(.nav-cta){color:#465362!important}
 html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a:hover:not(.nav-cta),
-html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .main-nav>a.active:not(.nav-cta){color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .nav-cta,
 html[data-color-theme="light"]:not(.christmas-theme) .button-primary,
 html[data-color-theme="light"]:not(.christmas-theme) .admin-actions .button-primary{
   color:#fff!important;
-  background:linear-gradient(115deg,#174b78,#286da8)!important;
-  border:1px solid #174b78!important;
-  box-shadow:0 5px 14px rgba(23,75,120,.16)!important;
+  background:linear-gradient(115deg,#69209d,#8b32c7)!important;
+  border:1px solid #69209d!important;
+  box-shadow:0 5px 14px rgba(112,32,168,.16)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .nav-cta *,
 html[data-color-theme="light"]:not(.christmas-theme) .button-primary *{color:#fff!important}
 html[data-color-theme="light"]:not(.christmas-theme) .button-primary:hover,
 html[data-color-theme="light"]:not(.christmas-theme) .nav-cta:hover{
-  background:#123e65!important;
-  border-color:#123e65!important;
+  background:#501879!important;
+  border-color:#501879!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .button-ghost,
 html[data-color-theme="light"]:not(.christmas-theme) .button-secondary{
@@ -9222,7 +9222,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .button-secondary{
 }
 html[data-color-theme="light"]:not(.christmas-theme) .button-ghost:hover,
 html[data-color-theme="light"]:not(.christmas-theme) .button-secondary:hover{
-  color:#174b78!important;
+  color:#69209d!important;
   background:#f1f5f8!important;
   border-color:#9eb3c7!important;
 }
@@ -9232,8 +9232,8 @@ html[data-color-theme="light"]:not(.christmas-theme) .hero{
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero:before{
   background:
-    linear-gradient(130deg,transparent 0 12%,rgba(36,95,150,.035) 12.2% 14%,transparent 14.2% 26%),
-    radial-gradient(ellipse at 75% 48%,rgba(36,95,150,.055),transparent 54%)!important;
+    linear-gradient(130deg,transparent 0 12%,rgba(129,40,189,.035) 12.2% 14%,transparent 14.2% 26%),
+    radial-gradient(ellipse at 75% 48%,rgba(129,40,189,.055),transparent 54%)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero:after{opacity:.08!important}
 html[data-color-theme="light"]:not(.christmas-theme) .hero h1,
@@ -9241,7 +9241,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .hero-lead{color:#202a35!im
 html[data-color-theme="light"]:not(.christmas-theme) .hero h1 span{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
-  -webkit-text-stroke:2px #245f96!important;
+  -webkit-text-stroke:2px #8128bd!important;
   text-shadow:none!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero-description,
@@ -9249,21 +9249,21 @@ html[data-color-theme="light"]:not(.christmas-theme) .section-heading p,
 html[data-color-theme="light"]:not(.christmas-theme) .section-intro,
 html[data-color-theme="light"]:not(.christmas-theme) .community p{color:#596675!important}
 html[data-color-theme="light"]:not(.christmas-theme) .eyebrow,
-html[data-color-theme="light"]:not(.christmas-theme) .match-kicker{color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .match-kicker{color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .hero-orbit{
-  border-color:rgba(36,95,150,.25)!important;
-  box-shadow:0 0 0 1px rgba(36,95,150,.035)!important;
+  border-color:rgba(129,40,189,.25)!important;
+  box-shadow:0 0 0 1px rgba(129,40,189,.035)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero-grid{
   opacity:.08!important;
   background-image:linear-gradient(rgba(50,75,100,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(50,75,100,.08) 1px,transparent 1px)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero-logo-frame:before{
-  border-color:rgba(36,95,150,.22)!important;
-  box-shadow:0 0 22px rgba(36,95,150,.045),inset 0 0 18px rgba(36,95,150,.025)!important;
+  border-color:rgba(129,40,189,.22)!important;
+  box-shadow:0 0 22px rgba(129,40,189,.045),inset 0 0 18px rgba(129,40,189,.025)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .logo-glow{
-  background:radial-gradient(ellipse at center,rgba(36,95,150,.10),transparent 70%)!important;
+  background:radial-gradient(ellipse at center,rgba(129,40,189,.10),transparent 70%)!important;
   opacity:.45!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .hero-logo-frame img{
@@ -9280,7 +9280,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .ticker{
   border-color:#d8e0e8!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .ticker-track span{color:#344252!important}
-html[data-color-theme="light"]:not(.christmas-theme) .ticker-track b{color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .ticker-track b{color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .section,
 html[data-color-theme="light"]:not(.christmas-theme) .community,
 html[data-color-theme="light"]:not(.christmas-theme) .predictions-section{
@@ -9290,7 +9290,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .predictions-section{
 html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2,
 html[data-color-theme="light"]:not(.christmas-theme) .community h2{color:#202a35!important}
 html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2 span,
-html[data-color-theme="light"]:not(.christmas-theme) .community h2 span{color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .community h2 span{color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .rosters-section,
 html[data-color-theme="light"]:not(.christmas-theme) .staff-section,
 html[data-color-theme="light"]:not(.christmas-theme) .shop-section{
@@ -9370,7 +9370,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .stat-box,
 html[data-color-theme="light"]:not(.christmas-theme) .countdown-unit,
 html[data-color-theme="light"]:not(.christmas-theme) .proof-item{
   background:#edf2f6!important;
-  color:#245f96!important;
+  color:#8128bd!important;
   border-color:#d7e1ea!important;
   box-shadow:none!important;
 }
@@ -9381,7 +9381,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .important-pill{
 html[data-color-theme="light"]:not(.christmas-theme) .roster-emblem,
 html[data-color-theme="light"]:not(.christmas-theme) .staff-avatar{
   background:linear-gradient(145deg,#e7eef4,#f6f8fa)!important;
-  color:#245f96!important;
+  color:#8128bd!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .stats-period{
   color:#344252!important;background:#fff!important;border-color:#cfd8e2!important;
@@ -9391,7 +9391,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .admin-editor{
   color:#263443!important;background:#f8fafc!important;border-color:#cfd8e2!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .stats-config button{
-  background:#245f96!important;color:#fff!important;
+  background:#8128bd!important;color:#fff!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .stats-card small,
 html[data-color-theme="light"]:not(.christmas-theme) .stats-platform dt,
@@ -9402,7 +9402,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .stats-platform dd,
 html[data-color-theme="light"]:not(.christmas-theme) .stats-bar b,
 html[data-color-theme="light"]:not(.christmas-theme) .stats-table td{color:#263443!important}
 html[data-color-theme="light"]:not(.christmas-theme) .stats-bar i{
-  background:linear-gradient(180deg,#4b83b6,#245f96)!important;
+  background:linear-gradient(180deg,#a64be0,#8128bd)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .stats-bars,
 html[data-color-theme="light"]:not(.christmas-theme) .stats-table th,
@@ -9414,7 +9414,7 @@ html[data-color-theme="light"]:not(.christmas-theme) .stats-empty{
 html[data-color-theme="light"]:not(.christmas-theme) .admin-warning{
   color:#79551d!important;background:#fff8e9!important;border-color:#e8d5ad!important;
 }
-html[data-color-theme="light"]:not(.christmas-theme) .admin-status{color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .admin-status{color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .admin-list strong{color:#263443!important}
 html[data-color-theme="light"]:not(.christmas-theme) .monitor-metric small{color:#596675!important}
 html[data-color-theme="light"]:not(.christmas-theme) .monitor-metric strong{color:#263443!important}
@@ -9435,21 +9435,21 @@ html[data-color-theme="light"]:not(.christmas-theme) textarea::placeholder{color
 html[data-color-theme="light"]:not(.christmas-theme) input:focus,
 html[data-color-theme="light"]:not(.christmas-theme) select:focus,
 html[data-color-theme="light"]:not(.christmas-theme) textarea:focus{
-  border-color:#4b83b6!important;
-  box-shadow:0 0 0 3px rgba(36,95,150,.12)!important;
+  border-color:#a64be0!important;
+  box-shadow:0 0 0 3px rgba(129,40,189,.12)!important;
   outline:none!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .site-footer{
   background:#e9eef3!important;color:#344252!important;border-top:1px solid #d8e0e8!important;
 }
-html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#245f96!important}
+html[data-color-theme="light"]:not(.christmas-theme) .site-footer a{color:#8128bd!important}
 html[data-color-theme="light"]:not(.christmas-theme) .blf-page-loader{
   background:#f4f6f8!important;color:#202a35!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{
-  border-color:rgba(36,95,150,.14)!important;
-  border-top-color:#245f96!important;
-  border-right-color:rgba(36,95,150,.45)!important;
+  border-color:rgba(129,40,189,.14)!important;
+  border-top-color:#8128bd!important;
+  border-right-color:rgba(129,40,189,.45)!important;
 }
 html[data-color-theme="light"]:not(.christmas-theme) .community-sigil{
   background:transparent!important;border:0!important;box-shadow:none!important;
