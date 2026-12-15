@@ -53,6 +53,9 @@
   }
 
   syncChristmasGarland(document.documentElement.classList.contains("christmas-theme"));
+  document.addEventListener("blf:themechange", event => {
+    syncChristmasGarland(event.detail?.isChristmas === true);
+  });
   window.setInterval(() => {
     if (document.documentElement.classList.contains("christmas-theme")) updateChristmasCountdown();
   }, 1000);
