@@ -24,14 +24,44 @@
       button.setAttribute("aria-pressed", String(active));
       button.classList.toggle("is-active", active);
     });
+    const quick = document.getElementById("blfChristmasQuickToggle");
+    if (quick) {
+      const enabled = choice === "christmas";
+      quick.classList.toggle("is-enabled", enabled);
+      quick.setAttribute("aria-pressed", String(enabled));
+      quick.setAttribute("aria-label", enabled ? "Désactiver le thème de Noël" : "Activer le thème de Noël");
+      quick.querySelector(".blf-christmas-quick-label").textContent = enabled ? "Quitter Noël" : "Mode Noël";
+    }
+  };
+
+  const createQuickToggle = () => {
+    if (document.getElementById("blfChristmasQuickToggle")) return;
+    const quick = document.createElement("button");
+    quick.type = "button";
+    quick.id = "blfChristmasQuickToggle";
+    quick.className = "blf-christmas-quick-toggle";
+    quick.innerHTML = '<span aria-hidden="true">🎄</span><span class="blf-christmas-quick-label">Mode Noël</span>';
+    quick.addEventListener("click", () => {
+      choice = choice === "christmas" ? "dark" : "christmas";
+      try { localStorage.setItem(KEY, choice); } catch (_) {}
+      apply();
+    });
+    document.body.appendChild(quick);
+    apply();
   };
 
   apply();
   document.addEventListener("click", event => {
-    const button = event.target.closest("[data-color-theme-choice]");
+    const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+    const button = target && target.closest("[data-color-theme-choice]");
     if (!button) return;
     choice = valid(button.dataset.colorThemeChoice);
     try { localStorage.setItem(KEY, choice); } catch (_) {}
     apply();
   });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createQuickToggle, { once: true });
+  } else {
+    createQuickToggle();
+  }
 })();
