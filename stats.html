@@ -88,7 +88,7 @@
  const fmt = n => Number(n || 0).toLocaleString("fr-FR");
  const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const delta = (value, suffix="%") => value == null ? "—" : (Number(value)>0?"+":"") + fmt(value) + suffix;
- function setStatus(message, error=false){$("status").textContent=message;$("status").style.color=error?"#b42318":"#526273";}
+ function setStatus(message, error=false){$("status").textContent=message;$("status").style.color=error?"#ffaaaa":"#c7b5d2";}
  function render(data){
   const p=data.current||{},prev=data.previous;
   $("periodLabel").textContent=p.name||"AUCUNE PÉRIODE";
