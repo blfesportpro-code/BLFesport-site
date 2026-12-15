@@ -32,6 +32,7 @@
       quick.setAttribute("aria-label", enabled ? "Désactiver le thème de Noël" : "Activer le thème de Noël");
       quick.querySelector(".blf-christmas-quick-label").textContent = enabled ? "Quitter Noël" : "Mode Noël";
     }
+    document.dispatchEvent(new CustomEvent("blf:themechange", { detail: { choice, isChristmas } }));
   };
 
   const createQuickToggle = () => {
