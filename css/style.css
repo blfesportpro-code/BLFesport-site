@@ -9528,3 +9528,15 @@ html[data-theme-choice="light"] .site-footer .social-link[data-social="x"]{
   background:#f2e8f8!important;
   border-color:#d9bce9!important;
 }
+
+
+/* MODE CLAIR — contraste fiable des logos sociaux blancs dans les pieds de page */
+html[data-color-theme="light"] .social-links .social-link[data-social="tiktok"] img,
+html[data-color-theme="light"] .social-links .social-link[data-social="x"] img{
+  filter:brightness(0) saturate(100%)!important;
+}
+html[data-color-theme="light"] .social-links .social-link[data-social="tiktok"],
+html[data-color-theme="light"] .social-links .social-link[data-social="x"]{
+  background:#f2e8f8!important;
+  border-color:#d9bce9!important;
+}
