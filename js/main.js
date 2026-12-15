@@ -5,70 +5,30 @@
 
   // La position de défilement n'est plus mémorisée : chaque actualisation repart en haut.
 
-  // Thème de Noël : disponible automatiquement chaque année du 1er au 30 décembre inclus.
+  // Décorations de Noël : elles suivent le troisième thème choisi dans Mon profil.
   const christmasNow = new Date();
   const christmasYear = christmasNow.getFullYear();
-  const CHRISTMAS_THEME_KEY = `blfesport_christmas_theme_${christmasYear}`;
   const christmasStart = new Date(christmasYear, 11, 1, 0, 0, 0, 0);
   const christmasEnd = new Date(christmasYear, 11, 31, 0, 0, 0, 0);
   const christmasAvailable = christmasNow >= christmasStart && christmasNow < christmasEnd;
-  const setChristmasTheme = enabled => {
-    const active = christmasAvailable && enabled;
-    document.documentElement.classList.toggle("christmas-theme", active);
-    document.documentElement.dataset.christmasTheme = active ? "on" : "off";
-    const toggle = document.querySelector("#christmasThemeToggle");
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", String(active));
-      toggle.disabled = !christmasAvailable;
-      toggle.setAttribute("aria-label", christmasAvailable
-        ? (active ? "Désactiver le mode Noël" : "Activer le mode Noël")
-        : "Le thème de Noël est terminé pour cette année");
-      const state = toggle.querySelector("[data-theme-state]");
-      if (state) state.textContent = christmasAvailable ? (active ? "Activé" : "Désactivé") : "Terminé";
-      toggle.classList.toggle("is-enabled", active);
 
-    }
-    syncChristmasGarland(active);
-  };
-
-  let christmasThemeEnabled = christmasAvailable;
-  try {
-    const savedPreference = localStorage.getItem(CHRISTMAS_THEME_KEY);
-    if (christmasAvailable && savedPreference !== null) {
-      christmasThemeEnabled = savedPreference === "true";
-    } else if (!christmasAvailable) {
-      localStorage.removeItem(CHRISTMAS_THEME_KEY);
-    }
-  } catch (error) {
-    console.warn("Préférence du thème de Noël inaccessible :", error);
-  }
-  setChristmasTheme(christmasThemeEnabled);
-
-  // Décorations et compte à rebours visibles uniquement si le thème est activé.
   function syncChristmasGarland(active) {
     const existing = document.querySelector(".christmas-garland");
-    const control = document.querySelector(".christmas-theme-control-wrap");
     const header = document.querySelector(".site-header");
     if (!active || !christmasAvailable) {
       if (existing) existing.remove();
-      if (control && header) header.insertAdjacentElement("afterend", control);
       return;
     }
-    let garland = existing;
-    if (!garland) {
-      garland = document.createElement("div");
+    if (!existing && header) {
+      const garland = document.createElement("div");
       garland.className = "christmas-garland";
       garland.setAttribute("aria-label", "Décorations de Noël BLFesport");
       garland.innerHTML = '<span class="christmas-countdown-label">NOËL DANS</span><strong class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Compte à rebours avant Noël">Chargement…</strong>';
-      if (header) header.insertAdjacentElement("afterend", garland);
-    }
-    if (control && garland.nextElementSibling !== control) {
-      garland.insertAdjacentElement("afterend", control);
+      header.insertAdjacentElement("afterend", garland);
     }
     updateChristmasCountdown();
   }
 
-  // Compte à rebours jusqu'au 25 décembre à minuit (heure locale du visiteur).
   function updateChristmasCountdown() {
     const host = document.querySelector("#christmasCountdown");
     if (!host) return;
@@ -91,22 +51,11 @@
       : `${pad(hours)} H  ${pad(minutes)} MIN  ${pad(seconds)} S`;
     host.setAttribute("aria-label", `Noël dans ${days} jours, ${hours} heures, ${minutes} minutes et ${seconds} secondes`);
   }
-  updateChristmasCountdown();
+
+  syncChristmasGarland(document.documentElement.classList.contains("christmas-theme"));
   window.setInterval(() => {
     if (document.documentElement.classList.contains("christmas-theme")) updateChristmasCountdown();
   }, 1000);
-
-  document.addEventListener("click", event => {
-    const toggle = event.target.closest("#christmasThemeToggle");
-    if (!toggle || !christmasAvailable) return;
-    christmasThemeEnabled = !christmasThemeEnabled;
-    setChristmasTheme(christmasThemeEnabled);
-    try {
-      localStorage.setItem(CHRISTMAS_THEME_KEY, String(christmasThemeEnabled));
-    } catch (error) {
-      console.warn("Impossible d'enregistrer le thème de Noël :", error);
-    }
-  });
 
   const data = window.BLF_DATA || {};
   const $ = (selector, root = document) => root.querySelector(selector);
