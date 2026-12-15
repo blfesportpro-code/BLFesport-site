@@ -8898,15 +8898,32 @@ html:not([data-color-theme="light"]) .site-header .brand img{
 }
 
 
-/* Logos BLF monochromes dans les appels Discord en bas de page */
+/* LOGOS DISCORD DES BAS DE PAGE — couleurs selon les 3 thèmes */
 .discord-footer-logo{
-  width:22px;height:16px;object-fit:contain;display:inline-block;
-  vertical-align:middle;margin-right:8px;flex:0 0 auto;
+  width:22px!important;
+  height:16px!important;
+  object-fit:contain!important;
+  display:none!important;
+  vertical-align:middle!important;
+  margin-right:8px!important;
+  flex:0 0 auto!important;
 }
-.discord-footer-logo-light{display:none}
-html[data-color-theme="light"]:not(.christmas-theme) .discord-footer-logo-light{display:inline-block}
-html[data-color-theme="light"]:not(.christmas-theme) .discord-footer-logo-dark{display:none}
-html:not([data-color-theme="light"]) .discord-footer-logo-dark{display:inline-block}
+/* Clair : logo noir */
+html[data-theme-choice="light"] .discord-footer-logo-light{
+  display:inline-block!important;
+}
+html[data-theme-choice="light"] .discord-footer-logo-dark{
+  display:none!important;
+}
+/* Sombre et Noël : logo blanc */
+html[data-theme-choice="dark"] .discord-footer-logo-light,
+html[data-theme-choice="christmas"] .discord-footer-logo-light{
+  display:none!important;
+}
+html[data-theme-choice="dark"] .discord-footer-logo-dark,
+html[data-theme-choice="christmas"] .discord-footer-logo-dark{
+  display:inline-block!important;
+}
 
 
 /* =========================================================
