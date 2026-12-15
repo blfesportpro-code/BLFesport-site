@@ -688,7 +688,7 @@ const renderMatchRows = items => items.map(match => {
     <div class="match-row${match.status === "finished" && match.result ? " has-match-flame" : ""}" data-match-key="${esc(matchKey)}">
       <div class="match-date">${esc(["Roster A", "Roster B", "Roster STAR", "Roster C", "ROSTER DREAM"].includes(match.roster) ? formatDateTime(match.date) : formatDate(match.date))}</div>
       <div class="match-teams">
-        <div class="match-team-logo"><img src="assets/blflogoneww.png" alt="BLFesport"></div>
+        <div class="match-team-logo"><img data-blf-theme-logo src="${blfMatchLogo()}" alt="BLFesport"></div>
         <div class="match-team-name">
           <strong>BLFesport</strong><span>VS</span>
           <strong>${esc(match.opponent || "Adversaire à confirmer")}</strong>
