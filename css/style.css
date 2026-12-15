@@ -9110,3 +9110,8 @@ html[data-theme-choice="christmas"] .site-footer .footer-brand img{
 html[data-theme-choice="light"] .community-sigil .community-logo-light{display:block!important}
 html[data-theme-choice="dark"] .community-sigil .community-logo-dark,
 html[data-theme-choice="christmas"] .community-sigil .community-logo-dark{display:block!important}
+
+
+/* AJUSTEMENTS VISUELS — logo communautaire réduit et fond Noël uniforme */
+.community-sigil img{width:66%!important;height:66%!important}
+html.christmas-theme .hero{background:transparent!important;background-image:none!important}
