@@ -9143,8 +9143,11 @@ html.christmas-theme .community-sigil{
 }
 
 
-/* NOËL — conserver les photos de profil malgré le fond décoratif du thème */
+/* NOËL — photo de profil entière et correctement cadrée */
 html.christmas-theme .profile-user-avatar.has-photo,
 html.christmas-theme .blf-user-avatar.has-photo{
   background-image:var(--profile-avatar-image)!important;
+  background-size:contain!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
 }
