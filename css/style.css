@@ -9275,37 +9275,3 @@ html[data-color-theme="light"]:not(.christmas-theme) #newsGrid .news-arrow{backg
 html[data-color-theme="light"]:not(.christmas-theme) .eyebrow,
 html[data-color-theme="light"]:not(.christmas-theme) .section-heading h2 span,
 html[data-color-theme="light"]:not(.christmas-theme) .section-index{color:#8733b9!important}
-
-
-/* MODE CLAIR — cadrage du podium du classement des pronostics */
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard-content{
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  overflow:hidden!important;
-  padding:10px 12px 12px!important;
-}
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard .prediction-rank-row{
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:12px 9px!important;
-  grid-template-columns:28px minmax(0,1fr) auto!important;
-  column-gap:9px!important;
-  border-radius:9px!important;
-}
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-leaderboard .prediction-rank-row.is-top{
-  overflow:hidden!important;
-}
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-name,
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-name strong{
-  min-width:0!important;
-  overflow-wrap:anywhere!important;
-}
-html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-points{
-  white-space:nowrap!important;
-  padding-left:4px!important;
-}
