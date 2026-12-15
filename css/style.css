@@ -8896,3 +8896,14 @@ html:not([data-color-theme="light"]) .site-header .brand img{
   filter:brightness(0) invert(1)!important;
   opacity:1!important;
 }
+
+
+/* Logos BLF monochromes dans les appels Discord en bas de page */
+.discord-footer-logo{
+  width:22px;height:16px;object-fit:contain;display:inline-block;
+  vertical-align:middle;margin-right:8px;flex:0 0 auto;
+}
+.discord-footer-logo-light{display:none}
+html[data-color-theme="light"] .discord-footer-logo-light{display:inline-block}
+html[data-color-theme="light"] .discord-footer-logo-dark{display:none}
+html:not([data-color-theme="light"]) .discord-footer-logo-dark{display:inline-block}
