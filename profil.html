@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100b16">
-  <script src="js/theme.js?v=20261213-theme2"></script>
+  <script src="js/theme.js?v=20261215-three-themes1"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BLFesport">
@@ -51,16 +51,7 @@
     <a class="blf-user-avatar blf-user-avatar-link" id="blfUserAvatarLink" href="profil.html" aria-label="Mon profil" hidden><span id="blfUserAvatarLinkLabel">BLF</span></a>
   </header>
 
-  <div class="christmas-theme-control-wrap christmas-theme-control-floating" aria-label="Préférences d’affichage">
-    <button type="button" class="christmas-theme-control" id="christmasThemeToggle" aria-pressed="true" aria-label="Désactiver le mode Noël">
-      <span aria-hidden="true">🎄</span>
-      <span>ACTIVER NOËL</span>
-      <strong data-theme-state>Activé</strong>
-    </button>
-  </div>
-
-
-  <main class="profile-page">
+<main class="profile-page">
     <div class="profile-shell">
       <div class="profile-heading">
         <span class="eyebrow">BLFESPORT · ESPACE PERSONNEL</span>
@@ -72,31 +63,22 @@
         <div class="christmas-theme-copy">
           <span class="eyebrow">PERSONNALISATION</span>
           <h2 id="appearanceTitle">Apparence du site</h2>
-          <p class="profile-muted">Choisis le thème de BLFesport. Le mode automatique suit les préférences de ton appareil.</p>
+          <p class="profile-muted">Choisis l’un des trois thèmes de BLFesport. Ton choix sera conservé sur cet appareil.</p>
         </div>
         <div class="profile-theme-options" role="group" aria-label="Choisir le thème du site">
-          <button type="button" class="profile-theme-option" data-color-theme-choice="auto" aria-pressed="true">
-            <span class="profile-theme-icon">◐</span><strong>Automatique</strong><small>Selon mon appareil</small>
-          </button>
           <button type="button" class="profile-theme-option" data-color-theme-choice="light" aria-pressed="false">
             <span class="profile-theme-icon">☀</span><strong>Clair</strong><small>Fond lumineux</small>
           </button>
           <button type="button" class="profile-theme-option" data-color-theme-choice="dark" aria-pressed="false">
-            <span class="profile-theme-icon">☾</span><strong>Sombre</strong><small>Thème historique</small>
+            <span class="profile-theme-icon">☾</span><strong>Sombre</strong><small>Thème classique</small>
+          </button>
+          <button type="button" class="profile-theme-option" data-color-theme-choice="christmas" aria-pressed="false">
+            <span class="profile-theme-icon">🎄</span><strong>Noël</strong><small>Édition festive</small>
           </button>
         </div>
       </section>
 
-      <section class="profile-panel christmas-theme-card" aria-labelledby="christmasThemeTitle">
-        <div class="christmas-theme-copy">
-          <span class="eyebrow">ÉDITION LIMITÉE · DÉCEMBRE</span>
-          <h2 id="christmasThemeTitle">Thème de <span>Noël</span></h2>
-          <p class="profile-muted">Fais passer BLFesport en mode fêtes : ambiance hivernale, neige et couleurs de Noël sur toutes les pages.</p>
-        </div>
-
-      </section>
-
-      <section class="profile-panel profile-auth" id="profileAuthPanel">
+<section class="profile-panel profile-auth" id="profileAuthPanel">
         <span class="eyebrow">TON COMPTE BLFESPORT</span>
         <h2>Connecte-toi à ton espace</h2>
         <p class="profile-muted">Connecte-toi à ton compte BLFesport avec ton adresse e-mail et ton mot de passe.</p>
