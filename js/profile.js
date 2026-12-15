@@ -33,7 +33,7 @@
     ["#profileAvatar","#profileAvatarPreview"].forEach(sel=>{
       const el=$(sel); if(!el) return;
       el.textContent="";
-      el.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
+      el.style.setProperty("background-image",url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "none","important");
       el.style.backgroundSize="cover";
       el.style.backgroundPosition="center";
       el.style.backgroundRepeat="no-repeat";
@@ -43,7 +43,7 @@
     const headerLink=$("#blfUserAvatarLink");
     const headerLabel=$("#blfUserAvatarLinkLabel");
     if(headerLink){
-      headerLink.style.backgroundImage=url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "";
+      headerLink.style.setProperty("background-image",url ? 'url("'+String(url).replace(/["\\]/g,"")+'")' : "none","important");
       headerLink.style.backgroundSize="cover";
       headerLink.style.backgroundPosition="center";
       headerLink.classList.toggle("has-photo",Boolean(url));
