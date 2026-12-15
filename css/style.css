@@ -9141,3 +9141,10 @@ html.christmas-theme .community-sigil{
   .community-panel{grid-template-columns:1fr}
   .community-sigil{width:58px;height:58px}
 }
+
+
+/* NOËL — conserver les photos de profil malgré le fond décoratif du thème */
+html.christmas-theme .profile-user-avatar.has-photo,
+html.christmas-theme .blf-user-avatar.has-photo{
+  background-image:var(--profile-avatar-image)!important;
+}
