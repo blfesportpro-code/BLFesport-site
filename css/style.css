@@ -9102,3 +9102,11 @@ html[data-theme-choice="christmas"] .site-footer .footer-brand img{
   vertical-align:middle;
   color:currentColor;
 }
+
+
+/* LOGO BLF DU BLOC COMMUNAUTÉ — noir en clair, blanc en sombre et Noël */
+.community-sigil .community-logo-light,
+.community-sigil .community-logo-dark{display:none!important}
+html[data-theme-choice="light"] .community-sigil .community-logo-light{display:block!important}
+html[data-theme-choice="dark"] .community-sigil .community-logo-dark,
+html[data-theme-choice="christmas"] .community-sigil .community-logo-dark{display:block!important}
