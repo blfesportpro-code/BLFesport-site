@@ -7,6 +7,18 @@
   const SCRIM_API =
   "https://blfesport-scrim-results.enzo-reuziault.workers.dev/api/matches";
   const $ = selector => document.querySelector(selector);
+  const blfMatchLogo = () =>
+    document.documentElement.dataset.themeChoice === "light"
+      ? "assets/blflogoblack.svg"
+      : "assets/blflogowhite.svg";
+  const syncBlfMatchLogos = () => {
+    const src = blfMatchLogo();
+    document.querySelectorAll("img[data-blf-theme-logo]").forEach(img => {
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    });
+  };
+  document.addEventListener("blf:themechange", syncBlfMatchLogos);
+
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
   const supabase = window.BLF_SUPABASE_CLIENT || (window.BLF_SUPABASE_CLIENT = window.supabase?.createClient
@@ -458,7 +470,7 @@ function renderMatchDetails(match) {
       return `<article class="opponent-history-row ${resultClass}">
         <div class="opponent-history-date"><span>DATE DU MATCH</span><strong>${esc(formatDateTime(match.date))}</strong></div>
         <div class="opponent-history-matchup">
-          <div class="opponent-history-team opponent-history-team-blf"><img src="assets/blflogoneww.png" alt="BLFesport"><strong>BLF</strong></div>
+          <div class="opponent-history-team opponent-history-team-blf"><img data-blf-theme-logo src="${blfMatchLogo()}" alt="BLFesport"><strong>BLF</strong></div>
           <div class="opponent-history-score"><strong>${resultScore}</strong><span>VS</span></div>
           <div class="opponent-history-team opponent-history-team-opponent"><img src="${esc(getOpponentLogo(match))}" alt="" onerror="this.onerror=null;this.src='assets/nologo.png';"><strong>${esc(match.opponent || opponentName)}</strong></div>
         </div>
@@ -836,7 +848,7 @@ toggle.style.display = upcomingRows.length > 3 || pastRows.length > 3 ? "" : "no
               </div>
               <div class="home-result-teams">
                 <div class="home-result-team home-result-team--blf">
-                  <img src="assets/blflogoneww.png" alt="Logo BLFesport">
+                  <img data-blf-theme-logo src="${blfMatchLogo()}" alt="Logo BLFesport">
                   <strong>BLFesport</strong>
                 </div>
                 <div class="home-result-score">${esc(score)}</div>
