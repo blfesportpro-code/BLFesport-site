@@ -9537,6 +9537,7 @@ html[data-color-theme="light"] .social-links .social-link[data-social="x"] img{
 }
 html[data-color-theme="light"] .social-links .social-link[data-social="tiktok"],
 html[data-color-theme="light"] .social-links .social-link[data-social="x"]{
-  background:#f2e8f8!important;
-  border-color:#d9bce9!important;
+  background:transparent!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
 }
