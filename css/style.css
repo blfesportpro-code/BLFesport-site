@@ -8882,3 +8882,10 @@ html[data-color-theme="light"] .site-header .brand{
     padding-left:20px!important;padding-right:20px!important;
   }
 }
+
+
+/* MODE CLAIR — logo BLF en noir, mode sombre inchangé */
+html[data-color-theme="light"] .site-header .brand img{
+  filter:brightness(0) saturate(100%)!important;
+  opacity:1!important;
+}
