@@ -9079,3 +9079,15 @@ html.christmas-theme .discord-footer-logo-dark{display:inline-block!important}
 @media(max-width:600px){
   .blf-christmas-quick-toggle{right:12px!important;bottom:12px!important;min-height:43px!important;padding:0 14px!important}
 }
+
+
+/* LOGO BLFESPORT DU VRAI PIED DE PAGE — couleur selon le thème */
+html[data-theme-choice="light"] .site-footer .footer-brand img{
+  filter:brightness(0) saturate(100%)!important;
+  opacity:1!important;
+}
+html[data-theme-choice="dark"] .site-footer .footer-brand img,
+html[data-theme-choice="christmas"] .site-footer .footer-brand img{
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+}
