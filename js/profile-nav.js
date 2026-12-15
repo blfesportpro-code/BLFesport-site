@@ -16,6 +16,7 @@
     const {data}=await client.from("profiles").select("pseudo,avatar_url").eq("id",user.id).maybeSingle();
     if(data?.avatar_url){
       label.textContent="";
+      link.style.setProperty("--profile-avatar-image",'url("'+data.avatar_url.replace(/["\\]/g,"")+'")');
       link.style.backgroundImage='url("'+data.avatar_url.replace(/["\\]/g,"")+'")';
       link.style.backgroundSize="cover";
       link.style.backgroundPosition="center";
