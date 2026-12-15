@@ -9516,3 +9516,15 @@ html[data-color-theme="light"]:not(.christmas-theme) #homeResultsGrid .home-resu
   color:#762ba5!important;
 }
 
+
+
+/* MODE CLAIR — rendre visibles les logos blancs des réseaux sociaux dans tous les pieds de page */
+html[data-theme-choice="light"] .site-footer .social-link[data-social="tiktok"] img,
+html[data-theme-choice="light"] .site-footer .social-link[data-social="x"] img{
+  filter:brightness(0) saturate(100%)!important;
+}
+html[data-theme-choice="light"] .site-footer .social-link[data-social="tiktok"],
+html[data-theme-choice="light"] .site-footer .social-link[data-social="x"]{
+  background:#f2e8f8!important;
+  border-color:#d9bce9!important;
+}
