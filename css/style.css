@@ -10008,3 +10008,31 @@ html[data-color-theme="light"]:not(.christmas-theme) .decal-download:hover{
 html[data-color-theme="light"]:not(.christmas-theme) .decal-content small{
   color:#625b68!important;
 }
+
+
+/* MODE CLAIR — trois cartes « À chacun sa façon de soutenir » */
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature{
+  color:#302a35!important;
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #ded9e2!important;
+  box-shadow:0 8px 22px rgba(32,24,40,.055)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature:before{
+  background:linear-gradient(90deg,rgba(139,53,189,.55),rgba(139,53,189,.08))!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature-index{
+  color:#762ba5!important;
+  background:#f3eafa!important;
+  border:1px solid #e2d0ee!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature h3{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature p{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feature:hover{
+  border-color:#b987d4!important;
+  box-shadow:0 12px 28px rgba(112,32,168,.09)!important;
+}
