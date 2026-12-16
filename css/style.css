@@ -9882,10 +9882,13 @@ html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel p{
 }
 
 
-/* MODE CLAIR — logo de la carte « En coulisse » en noir */
-html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-mark img{
-  filter:brightness(0) saturate(100%)!important;
-}
+/* Logo de la carte « En coulisse » selon le thème */
+.staff-intro-mark .staff-logo-light{display:none!important}
+.staff-intro-mark .staff-logo-dark{display:block!important}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-mark .staff-logo-light{display:block!important}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-mark .staff-logo-dark{display:none!important}
+html.christmas-theme .staff-intro-mark .staff-logo-light{display:none!important}
+html.christmas-theme .staff-intro-mark .staff-logo-dark{display:block!important}
 
 
 /* MODE CLAIR — cartes et fenêtre de profil du staff */
