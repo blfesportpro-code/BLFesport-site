@@ -10288,7 +10288,7 @@ html[data-color-theme="light"]:not(.christmas-theme) #predictionLeaderboardProfi
 html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-mark img.blf-loader-logo-light{
   width:68px!important;
   height:68px!important;
-  transform:translateX(-4px);
+  transform:translateX(-6px);
 }
 html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-ring{
   border-color:rgba(0,0,0,.12)!important;
