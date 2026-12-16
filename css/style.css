@@ -9856,3 +9856,27 @@ html[data-color-theme="light"]:not(.christmas-theme) .social-goal-progress span{
 html[data-color-theme="light"]:not(.christmas-theme) .social-goal-bottom strong{
   color:#7020a8!important;
 }
+
+
+/* MODE CLAIR — encart « En coulisses » de la page Staff */
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel{
+  color:#29232f!important;
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #ded9e2!important;
+  box-shadow:0 8px 22px rgba(32,24,40,.055)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-mark{
+  background:#f5eef9!important;
+  border:1px solid #dfcce9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel h3{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel h3 span,
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel .eyebrow{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel p{
+  color:#625b68!important;
+}
