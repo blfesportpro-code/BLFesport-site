@@ -9678,3 +9678,80 @@ html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-loader{
 }
 html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-error>span{color:#762ba5!important}
 html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-error h2{color:#29232f!important}
+
+
+/* MODE CLAIR — TEXTES DES CARTES DE MATCH SUR COMPÉTITIONS */
+/* Titres des groupes et textes principaux */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .competition-match-group-heading h3{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .competition-match-group-heading p{
+  color:#6b6270!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-date,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-team-name,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-team-name strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-team-name span{
+  color:#762ba5!important;
+}
+/* Informations secondaires et badges */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-extra{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-extra span{
+  color:#625b68!important;
+  background:#f8f6fa!important;
+  border-color:#e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-status{
+  color:#514957!important;
+  background:#f8f6fa!important;
+  border-color:#e2dce7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-status.win{
+  color:#176b43!important;background:#edf8f1!important;border-color:#b9dfc8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-status.loss{
+  color:#a23535!important;background:#fff1f1!important;border-color:#edc4c4!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-status.draw{
+  color:#7020a8!important;background:#f5eef9!important;border-color:#d9c6e7!important;
+}
+/* Bouton de détails */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-toggle{
+  color:#7020a8!important;background:#f5eef9!important;border-color:#d9c6e7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-toggle:hover{
+  color:#fff!important;background:#7020a8!important;border-color:#7020a8!important;
+}
+/* Panneau développé : tous les textes restent lisibles */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-panel{
+  color:#302a35!important;background:#faf9fb!important;border-color:#e2d9e8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-topline,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-topline span,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-status{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-simple-result strong,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary strong,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary small,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section h4,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game>span,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-player-name,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-unavailable{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary>span,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-player-name{
+  background:#fff!important;border-color:#e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section{
+  border-color:#e5deea!important;
+}
