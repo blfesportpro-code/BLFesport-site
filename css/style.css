@@ -9792,3 +9792,28 @@ html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-but
   filter:none!important;
   opacity:1!important;
 }
+
+
+/* STATISTIQUES DE COMPETITION — contrastes adaptés aux thèmes Clair et Noël */
+html[data-color-theme="light"]:not(.christmas-theme) #seasonStats .stat-box strong{
+  color:#7020a8!important;
+  text-shadow:none!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #seasonStats .stat-box span{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #seasonStats .stat-box{
+  background:#f8f6fa!important;
+  border-color:#e5deea!important;
+}
+html.christmas-theme #seasonStats .stat-box strong{
+  color:#f0d08c!important;
+  text-shadow:0 0 12px rgba(218,184,113,.12)!important;
+}
+html.christmas-theme #seasonStats .stat-box span{
+  color:#e2e8dc!important;
+}
+html.christmas-theme #seasonStats .stat-box{
+  background:linear-gradient(145deg,rgba(143,41,56,.16),rgba(35,99,66,.18))!important;
+  border-color:rgba(218,184,113,.28)!important;
+}
