@@ -9972,17 +9972,3 @@ html[data-color-theme="light"]:not(.christmas-theme) #staffProfileModal .predict
   border-color:#7020a8!important;
 }
 
-
-/* Carte « En coulisse » — textes adaptés à chaque thème */
-.staff-intro-panel .eyebrow,
-.staff-intro-panel h3,
-.staff-intro-panel h3 span,
-.staff-intro-panel p{
-  color:#fff!important;
-}
-html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel .eyebrow,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel h3,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel h3 span,
-html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel p{
-  color:#202027!important;
-}
