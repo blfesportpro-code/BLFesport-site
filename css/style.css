@@ -7729,7 +7729,7 @@ html:not(.christmas-theme) body:not(.page-medias) .hero:after{
 }
 .blf-page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .blf-loader-mark{position:relative;width:116px;height:116px;display:grid;place-items:center}
-.blf-loader-mark img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(177,93,255,.55));animation:blfLoaderPulse 1.15s ease-in-out infinite}
+.blf-loader-mark img{width:72px;height:72px;object-fit:contain;animation:blfLoaderPulse 1.15s ease-in-out infinite}.blf-loader-logo-light{display:none!important}.blf-loader-logo-dark{display:block!important;filter:drop-shadow(0 0 18px rgba(177,93,255,.55))}.blf-loader-logo-light{filter:drop-shadow(0 0 14px rgba(126,55,167,.22))}html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-logo-light{display:block!important}html[data-color-theme="light"]:not(.christmas-theme) .blf-loader-logo-dark{display:none!important}
 .blf-loader-ring{position:absolute;inset:0;border:2px solid rgba(173,112,244,.15);border-top-color:#bd75ff;border-right-color:rgba(189,117,255,.55);border-radius:50%;animation:blfLoaderSpin .85s linear infinite;box-shadow:0 0 24px rgba(145,65,218,.12)}
 @keyframes blfLoaderSpin{to{transform:rotate(360deg)}}
 @keyframes blfLoaderPulse{0%,100%{transform:scale(.94);opacity:.82}50%{transform:scale(1.06);opacity:1}}
