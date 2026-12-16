@@ -10036,3 +10036,11 @@ html[data-color-theme="light"]:not(.christmas-theme) .supporters-ways .page-feat
   border-color:#b987d4!important;
   box-shadow:0 12px 28px rgba(112,32,168,.09)!important;
 }
+
+
+/* MODE CLAIR — cadre violet clair autour du visuel Decal */
+html[data-color-theme="light"]:not(.christmas-theme) .decal-preview{
+  background:#f3eafa!important;
+  border:2px solid #c99be8!important;
+  box-shadow:0 0 0 4px rgba(139,53,189,.08),0 8px 24px rgba(32,24,40,.07)!important;
+}
