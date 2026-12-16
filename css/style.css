@@ -9609,3 +9609,72 @@ html[data-color-theme="light"]:not(.christmas-theme) #nextMatch .countdown-unit 
 html[data-color-theme="light"]:not(.christmas-theme) #nextMatch .countdown-wrap .match-note{
   color:#625b68!important;
 }
+
+
+/* MODE CLAIR — FICHES PLAYER IDENTITY DES JOUEURS DES ROSTERS */
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-overlay{
+  background:rgba(35,27,42,.48)!important;backdrop-filter:blur(9px)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-modal{
+  color:#302a35!important;background:#fff!important;background-image:none!important;
+  border:1px solid #ded6e5!important;box-shadow:0 24px 70px rgba(35,24,44,.22)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-cover{
+  background:radial-gradient(ellipse at 86% 18%,rgba(139,53,189,.12),transparent 48%),linear-gradient(110deg,#f5f1f7,#eee8f2 70%,#f8f6fa)!important;
+  border-bottom:1px solid #e4dbe9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-cover:after{
+  border-color:rgba(139,53,189,.18)!important;
+  box-shadow:0 0 0 18px rgba(139,53,189,.025),0 0 0 38px rgba(139,53,189,.018)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-cover-mark{color:rgba(112,32,168,.13)!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-kicker,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-roster,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-divider span,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-field small,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-field-icon,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-footer-mark i{color:#762ba5!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-avatar{
+  border-color:#fff!important;background:#f0e7f6!important;color:#7020a8!important;
+  box-shadow:0 0 0 1px #d9c6e7,0 8px 22px rgba(35,24,44,.12)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-heading h2{color:#29232f!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-handle,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-no-tracker,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-footer-mark{color:#6b6270!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-divider i{
+  background:linear-gradient(90deg,rgba(139,53,189,.38),transparent)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-field{
+  background:#f8f6fa!important;border:1px solid #e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-field-icon{
+  background:#f1e8f7!important;border:1px solid #e0cfea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-field p{color:#302a35!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-empty,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-loading,
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-error p{color:#625b68!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-empty{
+  background:#faf9fb!important;border-color:#e2d9e8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-actions{
+  background:#faf9fb!important;border-top:1px solid #e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-close{
+  color:#514957!important;background:#fff!important;border:1px solid #ded7e4!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-close:hover{
+  color:#fff!important;background:#7020a8!important;border-color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-tracker{
+  color:#7020a8!important;background:#f5eef9!important;border:1px solid #d9c6e7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-tracker:hover{
+  color:#fff!important;background:#7020a8!important;border-color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-loader{
+  border-color:#e6d9ee!important;border-top-color:#8b35bd!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-error>span{color:#762ba5!important}
+html[data-color-theme="light"]:not(.christmas-theme) .blf-profile-error h2{color:#29232f!important}
