@@ -10126,3 +10126,147 @@ html[data-color-theme="light"]:not(.christmas-theme) .shop-coming-panel>.button:
   background:#5d188f!important;
   border-color:#5d188f!important;
 }
+
+
+/* MODE CLAIR — harmonisation complète de la page Mon profil */
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page{
+  color:#302a35!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-heading h1,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-auth h2,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-section-title,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-user-meta h2{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-heading h1 span,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .eyebrow,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-section-title{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-heading p,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-muted,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-user-meta p,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-row small{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-label{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-input{
+  color:#29232f!important;
+  background:#fff!important;
+  border:1px solid #d9d2df!important;
+  box-shadow:inset 0 1px 2px rgba(32,24,40,.025)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-input::placeholder{
+  color:#89818e!important;
+  opacity:1!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-input:focus{
+  border-color:#9b59bf!important;
+  outline:2px solid rgba(139,53,189,.13)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page input[type="file"]::file-selector-button{
+  color:#7020a8!important;
+  background:#f5eef9!important;
+  border:1px solid #d9c6e7!important;
+  border-radius:4px!important;
+  padding:7px 10px!important;
+  margin-right:10px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-auth-modes button{
+  color:#625b68!important;
+  background:#f8f6fa!important;
+  border:1px solid #e3dce8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-auth-modes button.is-active{
+  color:#7020a8!important;
+  background:#f3eafa!important;
+  border-color:#c99be8!important;
+  box-shadow:inset 0 0 0 1px rgba(139,53,189,.08)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-message{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-actions .button-primary,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page #profileUploadAvatar,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page #profileSavePseudo,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page #profileSaveNewPassword{
+  color:#fff!important;
+  background:#7020a8!important;
+  border-color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-actions .button-ghost{
+  color:#7020a8!important;
+  background:#f7f2fa!important;
+  border:1px solid #dfcde9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-actions .button-ghost:hover{
+  color:#fff!important;
+  background:#7020a8!important;
+  border-color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-role-badge,
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .blf-role-badge{
+  color:#7020a8!important;
+  background:#f3eafa!important;
+  border:1px solid #dfc9ed!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-stats .profile-stat{
+  color:#625b68!important;
+  background:#faf9fb!important;
+  border:1px solid #e5deea!important;
+  box-shadow:0 4px 12px rgba(32,24,40,.035)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-stat strong{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-stat span{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-divider{
+  background:#e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-row{
+  color:#302a35!important;
+  background:#faf9fb!important;
+  border:1px solid #e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-row strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-choice{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-result{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-result.is-win{
+  color:#176b43!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-history-result.is-loss{
+  color:#a23535!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-theme-option{
+  color:#29232f!important;
+  background:#fff!important;
+  border:1px solid #ded9e2!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-theme-option strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-theme-option small{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-theme-option .profile-theme-icon{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page .profile-theme-option.is-active{
+  background:#f5eef9!important;
+  border-color:#c99be8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .profile-page #profileOtp{
+  color:#29232f!important;
+  background:#fff!important;
+  border-color:#c99be8!important;
+}
