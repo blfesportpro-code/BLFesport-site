@@ -9541,3 +9541,38 @@ html[data-color-theme="light"] .social-links .social-link[data-social="x"]{
   border-color:var(--line)!important;
   box-shadow:none!important;
 }
+
+
+/* MODE CLAIR — CARTE PLAYER IDENTITY : surfaces claires, accents violets BLF */
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-dashboard,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-identity{
+  color:#29232f!important;
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #ded9e2!important;
+  box-shadow:0 8px 22px rgba(32,24,40,.055)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-title h3{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-connected{
+  color:#7020a8!important;
+  background:#f6f0fa!important;
+  border-color:#d9c6e7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-stats>div{
+  background:#f8f6fa!important;
+  border:1px solid #e5deea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-stats strong{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-stats small,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-history,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-identity small{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-profile-history h4,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-identity label{
+  color:#7020a8!important;
+}
