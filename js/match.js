@@ -42,8 +42,8 @@
   }
   function updateFlameButtons() {
     const christmasMode = document.documentElement.classList.contains("christmas-theme");
-    const reactionEmoji = "🔥";
-    const reactionName = "flamme";
+    const reactionEmoji = christmasMode ? "❄️" : "🔥";
+    const reactionName = christmasMode ? "flocon" : "flamme";
     document.querySelectorAll(".match-flame-button").forEach(button => {
       const key = button.dataset.flameKey;
       const count = flameCounts.get(key) || 0;
@@ -58,7 +58,7 @@
   async function handleFlameClick(button) {
     const key = button.dataset.flameKey;
     if (!flameSession) {
-      button.title = "Connecte-toi à ton compte BLFesport pour envoyer une flamme.";
+      button.title = "Connecte-toi à ton compte BLFesport pour envoyer " + (document.documentElement.classList.contains("christmas-theme") ? "un flocon." : "une flamme.");
       window.location.href = "profil.html";
       return;
     }
