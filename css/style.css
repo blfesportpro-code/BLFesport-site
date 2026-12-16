@@ -10044,3 +10044,16 @@ html[data-color-theme="light"]:not(.christmas-theme) .decal-preview{
   border:2px solid #c99be8!important;
   box-shadow:0 0 0 4px rgba(139,53,189,.08),0 8px 24px rgba(32,24,40,.07)!important;
 }
+
+
+/* MODE CLAIR — fond neutre derrière les images des articles Boutique */
+html[data-color-theme="light"]:not(.christmas-theme) #shopGrid .shop-image{
+  background:#f3f1f5!important;
+  background-image:none!important;
+  color:#762ba5!important;
+  border-right:1px solid #e3dce8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #shopGrid .shop-image img{
+  background:transparent!important;
+  object-fit:contain!important;
+}
