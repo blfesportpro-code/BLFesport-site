@@ -10270,3 +10270,15 @@ html[data-color-theme="light"]:not(.christmas-theme) .profile-page #profileOtp{
   background:#fff!important;
   border-color:#c99be8!important;
 }
+
+
+/* MODE CLAIR — badges de rôle du classement des pronostics sur l'accueil */
+html[data-color-theme="light"]:not(.christmas-theme) #predictionCenter .prediction-rank-name .blf-role-badge,
+html[data-color-theme="light"]:not(.christmas-theme) #predictionLeaderboardProfileModal .blf-role-badge{
+  color:#7020a8!important;
+  background:#f3eafa!important;
+  background-image:none!important;
+  border:1px solid #c99be8!important;
+  box-shadow:0 1px 3px rgba(112,32,168,.08)!important;
+  text-shadow:none!important;
+}
