@@ -9880,3 +9880,9 @@ html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel .eyebrow
 html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-panel p{
   color:#625b68!important;
 }
+
+
+/* MODE CLAIR — logo de la carte « En coulisse » en noir */
+html[data-color-theme="light"]:not(.christmas-theme) .staff-intro-mark img{
+  filter:brightness(0) saturate(100%)!important;
+}
