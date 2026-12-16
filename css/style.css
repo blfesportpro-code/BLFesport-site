@@ -9817,3 +9817,42 @@ html.christmas-theme #seasonStats .stat-box{
   background:linear-gradient(145deg,rgba(143,41,56,.16),rgba(35,99,66,.18))!important;
   border-color:rgba(218,184,113,.28)!important;
 }
+
+
+/* MODE CLAIR — objectifs communauté de la page Médias */
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-card{
+  color:#29232f!important;
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #ded9e2!important;
+  box-shadow:0 8px 22px rgba(32,24,40,.055)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-card:before{
+  background:#7020a8!important;
+  opacity:1!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-icon{
+  color:#7020a8!important;
+  background:#f5eef9!important;
+  border-color:#dfcce9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-network,
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-numbers strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-numbers span,
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-bottom span,
+html[data-color-theme="light"]:not(.christmas-theme) .social-goals-note,
+html[data-color-theme="light"]:not(.christmas-theme) .social-goals-heading>div>p{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-progress{
+  background:#e9e5ec!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-progress span{
+  background:#7020a8!important;
+  box-shadow:none!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .social-goal-bottom strong{
+  color:#7020a8!important;
+}
