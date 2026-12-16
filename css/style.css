@@ -9755,3 +9755,32 @@ html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-player-na
 html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section{
   border-color:#e5deea!important;
 }
+
+
+/* MODE CLAIR — compteur et texte des réactions flamme */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-button{
+  color:#8a4b18!important;
+  background:#fff6ec!important;
+  border-color:#efcfad!important;
+  filter:none!important;
+  box-shadow:0 2px 7px rgba(139,75,24,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-button .match-flame-count{
+  color:#8a4b18!important;
+  font-weight:900!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-button .match-flame-emoji{
+  filter:none!important;
+  opacity:1!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-button:hover{
+  color:#71390e!important;
+  background:#ffeddc!important;
+  border-color:#e8b982!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-flame-button.is-active{
+  color:#71390e!important;
+  background:#ffe5c9!important;
+  border-color:#e8a45d!important;
+  filter:none!important;
+}
