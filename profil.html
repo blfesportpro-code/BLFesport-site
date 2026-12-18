@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BLFesport">
-  <meta name="description" content="Ton espace personnel BLFesport : statistiques, pronostics et classement.">
+  <meta name="description" content="Ton espace personnel BLFesport : personnalise ton profil et ta photo.">
   <title>Mon profil | BLFesport</title>
   <link rel="icon" type="image/png" href="assets/blflogoneww.png">
   <link rel="stylesheet" href="css/style.css?v=20261216-profile-text-audit1">
@@ -56,7 +56,7 @@
       <div class="profile-heading">
         <span class="eyebrow">BLFESPORT · ESPACE PERSONNEL</span>
         <h1>Mon <span>profil</span></h1>
-        <p>Retrouve tes pronostics, tes statistiques et ta place dans le classement de la communauté.</p>
+        <p>Gère ton compte BLFesport, ton pseudo et ta photo de profil.</p>
       </div>
 
       <section class="profile-panel profile-appearance-panel" aria-labelledby="appearanceTitle">
@@ -93,7 +93,7 @@
         <div class="profile-actions">
           <button class="button button-primary" type="button" id="profilePasswordSubmit">SE CONNECTER</button>
           <button class="button button-ghost" type="button" id="profilePasswordReset">MOT DE PASSE OUBLIÉ ?</button>
-          <a class="button button-ghost" href="index.html#predictionCenter">RETOUR AUX PRONOSTICS</a>
+          <a class="button button-ghost" href="index.html">RETOUR À L’ACCUEIL</a>
         </div>
         <p class="profile-message" id="profileAuthMessage" role="status" aria-live="polite">Entre tes identifiants pour accéder à ton espace personnel.</p>
       </section>
@@ -140,24 +140,10 @@
         <div class="profile-actions">
           <button class="button button-primary" type="button" id="profileSavePseudo">ENREGISTRER MON PSEUDO</button>
           <button class="button button-ghost" type="button" id="profileSignOut">SE DÉCONNECTER</button>
-          <a class="button button-ghost" href="index.html#predictionCenter">RETOUR AUX PRONOSTICS</a>
+          <a class="button button-ghost" href="index.html">RETOUR À L’ACCUEIL</a>
         </div>
         <p class="profile-message" id="profileSaveMessage" role="status" aria-live="polite"></p>
 
-        <div class="profile-divider"></div>
-        <div class="profile-section-title">Mes statistiques</div>
-        <div class="profile-stats">
-          <div class="profile-stat"><strong id="profilePoints">0</strong><span>POINTS</span></div>
-          <div class="profile-stat"><strong id="profileCount">0</strong><span>PRONOSTICS</span></div>
-          <div class="profile-stat"><strong id="profileWins">0</strong><span>BONS RÉSULTATS</span></div>
-          <div class="profile-stat"><strong id="profileRate">0%</strong><span>RÉUSSITE</span></div>
-          <div class="profile-stat"><strong id="profileRank">—</strong><span>CLASSEMENT</span></div>
-        </div>
-
-        <div class="profile-history">
-          <div class="profile-section-title">Historique des pronostics</div>
-          <div class="profile-history-list" id="profileHistory"><p class="profile-muted">Chargement de ton historique…</p></div>
-        </div>
       </section>
     </div>
   </main>
