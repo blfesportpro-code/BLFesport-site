@@ -537,10 +537,14 @@ function renderMatchDetails(match) {
 
     const now = new Date();
 
-    const upcoming = matches.filter(match =>
-      match.status !== "finished" &&
-      new Date(match.date) >= now
-    );
+    const upcoming = matches
+      .filter(match =>
+        match.status !== "finished" &&
+        new Date(match.date) >= now
+      )
+      .sort((a, b) =>
+        new Date(a.date).getTime() - new Date(b.date).getTime()
+      );
 
     const next = upcoming[0];
     const host = $("#nextMatch");
