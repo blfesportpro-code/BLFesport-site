@@ -111,6 +111,7 @@
       setAvatar(profile?.avatar_url||"");
 
     }catch(e){
+      saveSay(e.message||"Impossible de charger ton profil.");
     }
   }
 
