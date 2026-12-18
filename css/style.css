@@ -10531,3 +10531,52 @@ html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-result.dr
     padding:12px!important;
   }
 }
+
+
+/* =========================================
+   ÉVÉNEMENT EN COURS — THÈME CLAIR
+   ========================================= */
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-box {
+  color: #242033;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(151, 75, 220, 0.13), transparent 43%),
+    linear-gradient(135deg, #ffffff 0%, #f7f3fb 100%);
+  border: 1px solid rgba(126, 67, 170, 0.24);
+  border-left: 4px solid #9252c7;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(47, 28, 64, 0.08);
+}
+
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-label {
+  color: #7540a5;
+}
+
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-dot {
+  background: #8d4fc2;
+  box-shadow: 0 0 12px rgba(141, 79, 194, 0.48);
+}
+
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-box h2 {
+  color: #211a2b;
+}
+
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-box p {
+  color: #5f5669;
+}
+
+html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-time {
+  color: #7540a5;
+  border-top: 1px solid rgba(126, 67, 170, 0.16);
+  padding-top: 14px;
+}
+
+@media (max-width: 760px) {
+  html[data-color-theme="light"]:not(.christmas-theme) .live-event-section {
+    padding: 36px 0;
+  }
+
+  html[data-color-theme="light"]:not(.christmas-theme) .live-event-section .live-event-box {
+    padding: 22px 18px;
+    border-radius: 13px;
+  }
+}
