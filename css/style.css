@@ -10282,3 +10282,133 @@ html[data-color-theme="light"]:not(.christmas-theme) #predictionLeaderboardProfi
   box-shadow:0 1px 3px rgba(112,32,168,.08)!important;
   text-shadow:none!important;
 }
+
+
+/* MODE CLAIR — rediffusions et détails des matchs */
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay{
+  width:min(100%,420px)!important;
+  max-width:420px!important;
+  min-width:0!important;
+  gap:14px!important;
+  margin:14px 0 8px!important;
+  padding:12px!important;
+  color:#302a35!important;
+  background:#fff!important;
+  border:1px solid #ded5e6!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 16px rgba(42,25,55,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay:hover{
+  background:#faf6fc!important;
+  border-color:#b987d4!important;
+  box-shadow:0 8px 20px rgba(112,32,168,.10)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay img{
+  width:clamp(105px,28%,150px)!important;
+  flex:0 0 auto!important;
+  border-radius:7px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay>span{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  color:#542078!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  letter-spacing:.8px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay .replay-play{
+  color:#762ba5!important;
+  font-size:19px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-content{
+  width:100%!important;
+  min-width:0!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-panel{
+  margin:10px 0 14px!important;
+  padding:18px!important;
+  color:#302a35!important;
+  background:linear-gradient(145deg,#fff,#faf7fc)!important;
+  border:1px solid #ded5e6!important;
+  border-radius:12px!important;
+  box-shadow:0 7px 20px rgba(42,25,55,.06)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-topline{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-status{
+  color:#7020a8!important;
+  background:#f3eafa!important;
+  border:1px solid #e2d0ee!important;
+  border-radius:5px!important;
+  padding:5px 8px!important;
+  font-size:9px!important;
+  font-weight:800!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-simple-result strong{
+  color:#29232f!important;
+  font-size:18px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary{
+  gap:12px 20px!important;
+  padding:14px!important;
+  background:#f7f3fa!important;
+  border:1px solid #e8dfed!important;
+  border-radius:9px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary small,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section h4{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary strong{
+  color:#302a35!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section{
+  margin-top:16px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-section h4{
+  margin:0 0 10px!important;
+  font-size:10px!important;
+  letter-spacing:1px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-players span,
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-unavailable{
+  color:#514957!important;
+  background:#f7f3fa!important;
+  border:1px solid #e5dbea!important;
+  border-radius:6px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game{
+  color:#514957!important;
+  background:#f8f5fa!important;
+  border:1px solid #e5dbea!important;
+  border-radius:8px!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game>span:first-child{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-game>strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-game-ot{
+  color:#8a5a17!important;
+}
+@media(max-width:600px){
+  html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay{
+    width:100%!important;
+    padding:9px!important;
+    gap:10px!important;
+  }
+  html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-replay img{
+    width:112px!important;
+  }
+  html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-panel{
+    padding:13px!important;
+  }
+  html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-details-summary{
+    padding:11px!important;
+    gap:10px!important;
+  }
+}
