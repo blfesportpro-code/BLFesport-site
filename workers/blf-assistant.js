@@ -170,6 +170,15 @@ export default {
       return json({ error: "Le service IA n'est pas encore configuré sur Cloudflare." }, 503, origin);
     }
 
+    const contentType = (request.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+    if (contentType !== "application/json") {
+      return json({ error: "Le format de la requête doit être JSON." }, 415, origin);
+    }
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > 8192) {
+      return json({ error: "La requête est trop volumineuse." }, 413, origin);
+    }
+
     let body;
     try { body = await request.json(); } catch { return json({ error: "Message invalide." }, 400, origin); }
     const message = String(body?.message || "").trim();
