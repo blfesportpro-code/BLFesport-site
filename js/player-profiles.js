@@ -11,7 +11,7 @@
   const validUrl = value => {
     try {
       const url = new URL(value);
-      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+      return url.protocol === "https:" ? url.href : "";
     } catch {
       return "";
     }
