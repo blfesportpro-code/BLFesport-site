@@ -1,7 +1,6 @@
 /* BLFesport — profil, pseudo verrouillé et photo de profil */
 (() => {
   "use strict";
-  const API = "https://blfesport-airtable-api.enzo-reuziault.workers.dev/api/predictions";
   const SUPABASE_URL = "https://qaamyuiwhnarkrpmfahk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HHMdnbjXq7BzmG4ApQRyYA_8jg3SH0s";
   const AVATAR_BUCKET = "profile-avatars";
@@ -28,7 +27,6 @@
 
   const say = m => { if(authMessage) authMessage.textContent=m; };
   const saveSay = m => { if(saveMessage) saveMessage.textContent=m; };
-  const dateLabel = v => { const d=new Date(v); return Number.isNaN(d.getTime()) ? "Date non renseignée" : new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"short",year:"numeric"}).format(d); };
   const setAvatar = url => {
     ["#profileAvatar","#profileAvatarPreview"].forEach(sel=>{
       const el=$(sel); if(!el) return;
@@ -99,40 +97,9 @@
     dashboard?.classList.toggle("profile-hidden",!connected);
     if(!connected) return;
     $("#profileEmailLabel") && ($("#profileEmailLabel").textContent=session.user.email||"");
-    const historyHost=$("#profileHistory");
-    if(historyHost) historyHost.innerHTML='<p class="profile-muted">Chargement de ton historique…</p>';
     try{
       let {data:profile,error}=await client.from("profiles").select("id,pseudo,avatar_url").eq("id",session.user.id).maybeSingle();
       if(error) throw error;
-      if(!profile){
-        let legacyPseudo="";
-        try { legacyPseudo=localStorage.getItem("blfesport_prediction_pseudo")||""; } catch {}
-        // Si le navigateur ne possède plus l'ancien pseudo, tente de le récupérer
-        // depuis les pronostics historiques associés au compte.
-        if(!legacyPseudo){
-          try {
-            const legacyResponse=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
-            const legacyPayload=await legacyResponse.json();
-            if(legacyResponse.ok && Array.isArray(legacyPayload.myPredictions)){
-              legacyPseudo=String(legacyPayload.myPredictions.map(x=>x.pseudo||"").find(Boolean)||"").trim();
-            }
-          } catch {}
-        }
-        if(legacyPseudo){
-          const inserted=await client.from("profiles").insert({id:session.user.id,pseudo:legacyPseudo.trim()}).select("id,pseudo,avatar_url").single();
-          if(inserted.error && inserted.error.code!=="23505") throw inserted.error;
-          if(inserted.data) profile=inserted.data;
-          else {
-            const retry=await client.from("profiles").select("id,pseudo,avatar_url").eq("id",session.user.id).single();
-            if(retry.error) throw retry.error;
-            profile=retry.data;
-          }
-        }
-      }
-      const response=await fetch(API,{cache:"no-store",headers:{authorization:"Bearer "+session.access_token}});
-      const payload=await response.json();
-      if(!response.ok) throw new Error(payload.error||"Impossible de charger tes statistiques.");
-      const predictions=Array.isArray(payload.myPredictions)?payload.myPredictions:[];
       currentProfile=profile||null;
       const pseudo=profile?.pseudo||"";
       if(pseudoInput){pseudoInput.value=pseudo;pseudoInput.readOnly=Boolean(pseudo);pseudoInput.disabled=Boolean(pseudo);}
@@ -142,25 +109,8 @@
       $("#profileDisplayName") && ($("#profileDisplayName").textContent=pseudo||"Mon profil");
       updateRoleBadge(pseudo);
       setAvatar(profile?.avatar_url||"");
-      const points=predictions.reduce((s,x)=>s+(Number(x.points)||0),0);
-      const wins=predictions.filter(x=>String(x.status||"").toLowerCase()==="gagné").length;
-      const losses=predictions.filter(x=>String(x.status||"").toLowerCase()==="perdu").length;
-      const completed=wins+losses, rate=completed?Math.round(wins/completed*100):0;
-      const leaderboard=Array.isArray(payload.leaderboard)?payload.leaderboard:[];
-      const rank=leaderboard.find(x=>String(x.pseudo||"").toLowerCase()===pseudo.toLowerCase());
-      $("#profilePoints") && ($("#profilePoints").textContent=String(points));
-      $("#profileCount") && ($("#profileCount").textContent=String(predictions.length));
-      $("#profileWins") && ($("#profileWins").textContent=String(wins));
-      $("#profileRate") && ($("#profileRate").textContent=rate+"%");
-      $("#profileRank") && ($("#profileRank").textContent=rank?.rank?"#"+rank.rank:"—");
-      if(!predictions.length){if(historyHost) historyHost.innerHTML='<p class="profile-muted">Aucun pronostic enregistré pour le moment.</p>';}
-      else if(historyHost) historyHost.innerHTML=predictions.map(x=>{
-        const opponent=String(x.opponent||x.matchId||"Match").replace(/\s*\([^)]*\)/g,"").trim();
-        const status=String(x.status||"En attente"), cls=status.toLowerCase()==="gagné"?"is-win":status.toLowerCase()==="perdu"?"is-loss":"";
-        return '<div class="profile-history-row"><span><strong>'+esc(opponent)+'</strong><small>'+esc(dateLabel(x.date))+'</small></span><span class="profile-history-choice">'+(x.winner==="blf"?"BLFesport":esc(opponent))+'</span><b class="profile-history-result '+cls+'">'+esc(status)+' · '+(Number(x.points)||0)+' pt</b></div>';
-      }).join("");
+
     }catch(e){
-      if(historyHost) historyHost.innerHTML='<p class="profile-muted">'+esc(e.message||"Erreur de chargement.")+'</p>';
     }
   }
 
@@ -209,7 +159,7 @@
   $("#profileSignOut")?.addEventListener("click",async()=>{
     const {error}=await client.auth.signOut();
     if(error) saveSay(error.message);
-    else{currentSession=null;currentProfile=null;dashboard?.classList.add("profile-hidden");authPanel?.classList.remove("profile-hidden");say("Tu es déconnecté. Les pronostics publics restent accessibles.");}
+    else{currentSession=null;currentProfile=null;dashboard?.classList.add("profile-hidden");authPanel?.classList.remove("profile-hidden");say("Tu es déconnecté.");}
   });
   if(!client){say("Le service de connexion n'a pas pu être chargé. Actualise la page.");return;}
   client.auth.getSession().then(({data,error})=>{if(error)say(error.message);loadProfile(data?.session||null);});
