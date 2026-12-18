@@ -178,6 +178,20 @@ export default {
     }
 
     const limiter = (key) => env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName(key));
+
+    // CORS ne bloque pas les appels directs : limite aussi chaque adresse IP.
+    const clientIp = request.headers.get("CF-Connecting-IP") || "";
+    if (clientIp) {
+      const clientLimit = await limiter("ip:" + clientIp).fetch("https://limiter/check");
+      const clientResult = await clientLimit.json();
+      if (!clientResult.allowed) {
+        return json({
+          error: clientResult.reason || "Trop de messages depuis cette connexion. Réessaie plus tard.",
+          retryAfter: clientResult.retryAfter || 60
+        }, 429, origin);
+      }
+    }
+
     const globalLimit = await limiter("global").fetch("https://limiter/check?global=1");
     const globalResult = await globalLimit.json();
     if (!globalResult.allowed) {
