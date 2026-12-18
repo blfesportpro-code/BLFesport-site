@@ -10412,3 +10412,122 @@ html[data-color-theme="light"]:not(.christmas-theme) #matchList .match-game-ot{
     gap:10px!important;
   }
 }
+
+
+/* MODE CLAIR — dossiers de confrontations */
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-backdrop{
+  background:rgba(35,27,42,.48)!important;
+  backdrop-filter:blur(8px);
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-dialog{
+  color:#302a35!important;
+  background:linear-gradient(145deg,#fff 0%,#faf7fc 100%)!important;
+  border:1px solid #ded5e6!important;
+  box-shadow:0 24px 75px rgba(35,24,44,.22)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-header{
+  background:linear-gradient(110deg,#f5edf9,#fff 72%)!important;
+  border-bottom:1px solid #e8deee!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-hero-logos{
+  background:linear-gradient(145deg,#f3eafa,#fff)!important;
+  border:1px solid #e2d0ee!important;
+  box-shadow:0 6px 18px rgba(80,45,100,.07)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-hero-logos img,
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-team img{
+  filter:none!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-hero-logos .opponent-history-opponent-logo,
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-team-opponent img{
+  background:#f7f3fa!important;
+  border-color:#e2d5e9!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-hero-logos>span,
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-score span{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-header h2{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-header h2 span{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-header p{
+  color:#625b68!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-total{
+  background:#f3eafa!important;
+  border:1px solid #e2d0ee!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-total strong{
+  color:#7020a8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-total span{
+  color:#62516d!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-close{
+  color:#514957!important;
+  background:#fff!important;
+  border:1px solid #e2dce7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-close:hover{
+  color:#7020a8!important;
+  background:#f5eef9!important;
+  border-color:#cba9df!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-row{
+  background:linear-gradient(110deg,#faf7fc,#fff 70%)!important;
+  border:1px solid #e5dbea!important;
+  box-shadow:0 4px 13px rgba(42,25,55,.045)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-row:hover{
+  background:linear-gradient(110deg,#f7effb,#fff 72%)!important;
+  border-color:#c9a6dd!important;
+  box-shadow:0 8px 20px rgba(112,32,168,.08)!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-date{
+  color:#302a35!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-date span{
+  color:#762ba5!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-team strong{
+  color:#302a35!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-score strong{
+  color:#29232f!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-meta span{
+  color:#5c5263!important;
+  background:#f7f3fa!important;
+  border:1px solid #e5dbea!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-result{
+  background:#f7f3fa!important;
+  color:#514957!important;
+  border-color:#e2dce7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-result.win{
+  color:#176b43!important;
+  background:#edf8f1!important;
+  border-color:#b9dfc8!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-result.loss{
+  color:#a52e38!important;
+  background:#fff1f1!important;
+  border-color:#f0c4c7!important;
+}
+html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-result.draw{
+  color:#7020a8!important;
+  background:#f3eafa!important;
+  border-color:#e2d0ee!important;
+}
+@media(max-width:560px){
+  html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-dialog{
+    border-radius:16px!important;
+  }
+  html[data-color-theme="light"]:not(.christmas-theme) .opponent-history-row{
+    padding:12px!important;
+  }
+}
